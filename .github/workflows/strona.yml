@@ -1,0 +1,41 @@
+# Buduje stronę z „Moich aut” (zbuduj.py) i publikuje ją na GitHub Pages: po każdej zmianie w repozytorium i co godzinę
+# (auto zaznaczone „Na stronie” pojawia się samo, sprzedane znika). Zdjęcia trzymane w pamięci podręcznej Actions,
+# żeby nie pobierać ich co godzinę od nowa z Supabase (limit transferu).
+name: Strona
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: strona
+  cancel-in-progress: false
+jobs:
+  buduj:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publikacja.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow==11.0.0
+      - uses: actions/cache@v4
+        with:
+          path: www/zdjecia
+          key: zdjecia-${{ github.run_id }}
+          restore-keys: zdjecia-
+      - run: python zbuduj.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+      - id: publikacja
+        uses: actions/deploy-pages@v4

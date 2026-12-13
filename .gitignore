@@ -1,0 +1,6 @@
+# wynik budowania (publikuje GitHub Actions)
+www/
+__pycache__/
+# stara wersja strony (przed generatorem zbuduj.py)
+index.html
+auta.js
