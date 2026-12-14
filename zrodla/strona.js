@@ -85,7 +85,7 @@ for (const f of $$("form[data-typ]")) f.addEventListener("submit", async e => {
 // ---------- kalkulator importu (strona /kalkulator-importu-z-usa/) ----------
 // Te same obliczenia co zakładka „Dla klienta” w panelu kosztów (obliczenia.js): trasa przez Gdynię, odprawa na firmę z VAT.
 // Dopłaty dla klienta jak KLIENT w rozszerzenie/panel.js; transport z Gdyni + tłumaczenie + przegląd razem 1200 zł.
-const KLIENT = { oplaty: 150, transport: 250, prowizja: 3000 }, DILER = 150, ODPRAWA_G = 2000, PL_RAZEM = 1200, VAT = 23;  // cło z pola „Kraj produkcji”: 10% albo 0% (auta z USA od 07.2026, rozp. UE 2026/1455)
+const KLIENT = { oplaty: 150, transport: 250, prowizja: 3000 }, DILER = 150, ODPRAWA_G = 2000, PL_RAZEM = 1200, CLO = 10, VAT = 23;
 const kalk = $("#kalkulator");
 if (kalk && typeof KALK !== "undefined") {
   const pole = n => kalk.elements[n];
@@ -105,7 +105,7 @@ if (kalk && typeof KALK !== "undefined") {
       return;
     }
     const oplaty = oplatyAukcyjne(KALK.oplaty[pole("aukcja").value], cena, "live");
-    const t = obliczTrase({ cena, oplaty, diler: DILER + KLIENT.oplaty + KLIENT.transport, ladowy: transport, morski: 0, kurs, cloPct: parseFloat(pole("clo").value),
+    const t = obliczTrase({ cena, oplaty, diler: DILER + KLIENT.oplaty + KLIENT.transport, ladowy: transport, morski: 0, kurs, cloPct: CLO,
       akcyzaPct: parseFloat(pole("akcyza").value), vatPct: VAT, odprawa: ODPRAWA_G, vatOdprawyPct: VAT, transportPl: PL_RAZEM, tlumaczenie: 0, przeglad: 0,
       prowizja: KLIENT.prowizja });
     const sumaOplat = oplaty.reduce((s, [, k]) => s + k, 0);
@@ -115,7 +115,7 @@ if (kalk && typeof KALK !== "undefined") {
       ${w("Opłaty aukcyjne i obsługa dilera w USA", sumaOplat + DILER + KLIENT.oplaty, "$")}
       ${w("Transport do portu w USA i statkiem do Gdyni", transport + KLIENT.transport, "$")}
       ${w(`Razem w USA (kurs ${kurs.toFixed(4)} zł)`, t.usaPln)}
-      ${w(`Cło ${pole("clo").value}%`, t.clo)}
+      ${w("Cło 10%", t.clo)}
       ${w("Akcyza", t.akcyza)}
       ${w("VAT 23%", t.vat)}
       ${w("Odprawa i rozładunek kontenera w Gdyni (z VAT)", t.odprawa + t.vatOdprawy)}
@@ -150,7 +150,7 @@ if (okazje) {
       <div class="car-body">
         <div><h3>${esc(nazwa)} <span class="muted">${esc(l.wersja)}</span></h3><div class="spec">${esc(spec)}</div></div>
         <dl>${wiersz("Przebieg", l.przebieg ? l.przebieg + " tys. km" : "")}${wiersz("Uszkodzenie", l.uszkodzenie)}${wiersz("Stan", l.stan)}${wiersz("Lokalizacja", l.lokalizacja)}</dl>
-        ${l.cena ? `<div class="ceny"><div class="cena"><span>Pod domem</span><b>${esc(l.cena)}</b></div><small>szacunkowo, po wszystkich opłatach z akcyzą</small></div>` : `<div class="cena-tel">Cena na telefon</div>`}
+        ${l.cena ? `<div class="ceny"><div class="cena"><span>Pod domem</span><b>${esc(l.cena)}</b></div><small>szacunkowo, pod domem: z akcyzą, wszystkimi opłatami i naszą prowizją</small></div>` : `<div class="cena-tel">Cena na telefon</div>`}
         <div class="actions"><a class="btn btn-primary" href="tel:${TEL}">Zadzwoń</a><a class="btn btn-line" href="https://wa.me/48736768158?text=${encodeURIComponent(`Dzień dobry, pytam o okazję z licytacji: ${nazwa} ${l.rok || ""}${data ? ", licytacja " + data : ""}`)}" target="_blank" rel="noopener">Zapytaj</a></div>
       </div></article>`;
   }).join("");

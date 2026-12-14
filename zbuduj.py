@@ -24,15 +24,14 @@ SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI
 
 FIRMA = {
     "nazwa": "Fordy z USA sp. z o.o.",
-    "biuro": "Ośno 22F, gm. Aleksandrów Kujawski",          # od użytkownika („chyba 22F”) – do potwierdzenia
-    "siedziba": "ul. Księżycowa 13, 87-700 Aleksandrów Kujawski",  # KRS
+    "adres": "Ośno 48F, 87-700 Aleksandrów Kujawski",  # od użytkownika (2026-12-14)
     "nip": "891-164-01-45", "krs": "0001082100", "regon": "527515928",
     "tel": "+48736768158", "tel_ladny": "736 768 158", "osoba": "Daniel",
     "fb": "https://www.facebook.com/importautzameryki",
     "messenger": "https://m.me/importautzameryki",
     "whatsapp": "https://wa.me/48736768158",
 }
-MAPA = "https://www.google.com/maps/search/?api=1&query=" + urllib.request.quote("Ośno 22F Aleksandrów Kujawski")
+MAPA = "https://www.google.com/maps/search/?api=1&query=" + urllib.request.quote("Ośno 48F, 87-700 Aleksandrów Kujawski")
 # Opinie klientów do pokazania na stronie (z Facebooka / Google): {"tekst": …, "kto": …, "gwiazdki": 5}. Pusta = tylko link.
 OPINIE = []
 
@@ -190,7 +189,7 @@ MODELE = [
      "silniki": [("2.3 EcoBoost", "ok. 300 KM", "18,6%"), ("3.0 V6 EcoBoost (ST, Platinum)", "ok. 365–400 KM", "18,6%"), ("3.3 V6 Hybrid", "ok. 318 KM", "9,3%")],
      "uwagi": "Explorer od 2020 r. ma napęd na tył lub AWD i trzy rzędy siedzeń. Hybryda ma niższą akcyzę niż wersje benzynowe."},
     {"slug": "ford-escape-z-usa", "nazwa": "Ford Escape", "wzor": r"\bESCAPE\b",
-     "lead": "Ford Escape to amerykański odpowiednik Kugi, produkowany w USA (od lipca 2026 r. możliwe cło 0%). Części i serwis są w Polsce łatwo dostępne, a wersje z silnikiem do 2,0 l mają niską akcyzę – to jeden z najtańszych w sprowadzeniu Fordów z USA.",
+     "lead": "Ford Escape to amerykański odpowiednik Kugi. Części i serwis są w Polsce łatwo dostępne, a wersje z silnikiem do 2,0 l mają niską akcyzę – to jeden z najtańszych w sprowadzeniu Fordów z USA.",
      "silniki": [("1.5 EcoBoost", "ok. 180 KM", "3,1%"), ("2.0 EcoBoost", "ok. 250 KM", "3,1%"), ("2.5 Hybrid", "ok. 200 KM", "9,3%")],
      "uwagi": "Escape to bliźniak Kugi od 2013 r., a od 2020 r. odpowiada Kudze III. Wersja 2.0 EcoBoost z AWD jest mocniejsza niż większość Kug sprzedawanych w Europie."},
     {"slug": "ford-mustang-z-usa", "nazwa": "Ford Mustang", "wzor": r"\bMUSTANG\b(?!.*MACH)",
@@ -198,7 +197,7 @@ MODELE = [
      "silniki": [("2.3 EcoBoost", "ok. 310–315 KM", "18,6%"), ("5.0 V8 (GT, Dark Horse)", "ok. 435–500 KM", "18,6%")],
      "uwagi": "Oba silniki mają pojemność powyżej 2,0 l, więc akcyza wynosi 18,6%. Różnica w cenie na aukcji między EcoBoostem a GT bywa mniejsza niż w Polsce."},
     {"slug": "ford-mustang-mach-e-z-usa", "nazwa": "Ford Mustang Mach-E", "wzor": r"MACH",
-     "lead": "Mustang Mach-E to elektryczny SUV Forda. Auta elektryczne nie płacą akcyzy, co mocno obniża koszt sprowadzenia. Mach-E jest produkowany w Meksyku, więc cło wynosi 10%.",
+     "lead": "Mustang Mach-E to elektryczny SUV Forda. Auta elektryczne nie płacą akcyzy, co mocno obniża koszt sprowadzenia.",
      "silniki": [("Elektryczny, standard range", "ok. 266–290 KM", "0%"), ("Elektryczny, extended range", "ok. 290–346 KM", "0%"), ("GT", "ok. 480 KM", "0%")],
      "uwagi": "Przed zakupem sprawdzamy, czy auto ma europejskie gniazdo ładowania albo co trzeba wymienić, żeby ładować je w Polsce."},
     {"slug": "ford-f-150-z-usa", "nazwa": "Ford F-150", "wzor": r"F-?150",
@@ -233,7 +232,7 @@ FAQ = [
     ("Jak wygląda import auta na zamówienie?",
      "<p>Ustalamy model, wersję i budżet, wyszukujemy auta na aukcjach Copart i IAAI i przed licytacją podajemy pełny koszt z dostawą. Licytujemy przez licencjonowane konto dilera w USA. Po wygranej zajmujemy się transportem, odprawą i – na życzenie – naprawą.</p>"),
     ("Ile kosztuje sprowadzenie auta z USA?",
-     "<p>Do ceny auta dochodzą opłaty aukcyjne, transport do Polski, cło, akcyza (3,1% dla silników do 2,0 l, 18,6% powyżej) i VAT 23%. Cło wynosi 10%, a dla aut wyprodukowanych w USA od lipca 2026 r. może wynosić 0% (po udokumentowaniu pochodzenia). Policz to sam w naszym <a href=\"{baza}kalkulator-importu-z-usa/\">kalkulatorze importu</a>.</p>"),
+     "<p>Do ceny auta dochodzą opłaty aukcyjne, transport do Polski, cło 10%, akcyza (3,1% dla silników do 2,0 l, 18,6% powyżej) i VAT 23%. Policz to sam w naszym <a href=\"{baza}kalkulator-importu-z-usa/\">kalkulatorze importu</a>.</p>"),
     ("Czy auto z USA można zarejestrować w Polsce?",
      "<p>Tak. Do rejestracji potrzebne są przetłumaczone dokumenty z USA, dowód odprawy i opłacenia akcyzy, badanie techniczne i ubezpieczenie OC. Nie da się zarejestrować auta z tytułem „junk”, „parts only” ani „certificate of destruction”. Auta „na gotowo” oddajemy z kompletem dokumentów.</p>"),
     ("Czy można obejrzeć auto na miejscu?",
@@ -258,7 +257,7 @@ def ld(obj):
 
 def sprzedawca():
     return {"@type": "AutoDealer", "name": "Fordy z USA", "legalName": FIRMA["nazwa"], "telephone": FIRMA["tel"],
-            "address": {"@type": "PostalAddress", "streetAddress": "Ośno 22F", "addressLocality": "Aleksandrów Kujawski", "addressCountry": "PL"},
+            "address": {"@type": "PostalAddress", "streetAddress": "Ośno 48F", "postalCode": "87-700", "addressLocality": "Aleksandrów Kujawski", "addressCountry": "PL"},
             "taxID": FIRMA["nip"].replace("-", ""), "sameAs": [FIRMA["fb"]], **({"url": ADRES + "/"} if ADRES else {})}
 
 
@@ -329,8 +328,7 @@ def kontakt(baza):
     <div class="actions"><a class="btn btn-wa" href="{FIRMA['whatsapp']}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a>
       <a class="btn btn-ghost" href="{FIRMA['messenger']}" target="_blank" rel="noopener">Messenger</a>
       <a class="btn btn-ghost" href="{FIRMA['fb']}" target="_blank" rel="noopener">Facebook</a></div>
-    <address><b>{FIRMA['nazwa']}</b><br>Biuro: <a href="{MAPA}" target="_blank" rel="noopener">{FIRMA['biuro']}</a><br>
-      Siedziba: {FIRMA['siedziba']}<br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}</address>
+    <address><b>{FIRMA['nazwa']}</b><br><a href="{MAPA}" target="_blank" rel="noopener">{FIRMA['adres']}</a><br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}</address>
   </div>
   <div>
     <h3 style="font-size:1.5rem;text-transform:uppercase;margin-bottom:8px">Oddzwonimy</h3>
@@ -570,7 +568,7 @@ def strona_modelu(m, auta):
     tabela = "".join(f"<tr><td>{e(s)}</td><td>{e(k)}</td><td>{e(ak)}</td></tr>" for s, k, ak in m["silniki"])
     faq = [
         (f"Ile kosztuje {m['nazwa']} z USA?",
-         f"<p>Koszt to cena na aukcji plus opłaty aukcyjne, transport, cło (10%, a dla aut wyprodukowanych w USA możliwe 0%), akcyza i VAT 23%. Akcyza zależy od silnika – patrz tabela wyżej. Dokładną kwotę dla konkretnego egzemplarza policzysz w <a href=\"{{baza}}kalkulator-importu-z-usa/\">kalkulatorze importu</a> albo podamy ją przed licytacją.</p>"),
+         f"<p>Koszt to cena na aukcji plus opłaty aukcyjne, transport, cło 10%, akcyza i VAT 23%. Akcyza zależy od silnika – patrz tabela wyżej. Dokładną kwotę dla konkretnego egzemplarza policzysz w <a href=\"{{baza}}kalkulator-importu-z-usa/\">kalkulatorze importu</a> albo podamy ją przed licytacją.</p>"),
         (f"Jak długo czeka się na {m['nazwa']} z USA?",
          "<p>Od licytacji do odbioru w Polsce zwykle 6–10 tygodni. Auta z naszej oferty w transporcie mają podaną przewidywaną datę przyjazdu.</p>"),
         (f"Czy {m['nazwa']} z USA ma dokumenty do rejestracji w Polsce?",
@@ -606,7 +604,7 @@ def strona_kalkulatora():
     akcyzy = [("3.1", "do 2,0 l – akcyza 3,1%"), ("18.6", "powyżej 2,0 l – 18,6%"), ("1.55", "hybryda do 2,0 l – 1,55%"),
               ("9.3", "hybryda 2,0–3,5 l – 9,3%"), ("0", "elektryczny lub plug-in do 2,0 l – 0%")]
     faq = [
-        ("Jak liczy się cło przy imporcie auta z USA?", "<p>Cło wynosi 10% wartości celnej, czyli ceny auta z opłatami aukcyjnymi i transportem do portu w Europie. Od 1 lipca 2026 r. do końca 2029 r. auta <b>wyprodukowane w USA</b> mogą mieć cło 0% (rozporządzenie UE 2026/1455) – trzeba udokumentować pochodzenie. Auta zbudowane w Kanadzie lub Meksyku (np. Ford Edge, Bronco Sport, Mustang Mach-E) płacą 10%. Kraj produkcji widać po pierwszym znaku VIN: 1, 4, 5 – USA, 2 – Kanada, 3 – Meksyk.</p>"),
+        ("Jak liczy się cło przy imporcie auta z USA?", "<p>Cło wynosi 10% wartości celnej, czyli ceny auta z opłatami aukcyjnymi i transportem do portu w Europie.</p>"),
         ("Jak liczy się akcyzę?", "<p>Akcyzę liczy się od wartości celnej powiększonej o cło: 3,1% dla silników do 2,0 l, 18,6% powyżej 2,0 l, dla hybryd 1,55% (do 2,0 l) lub 9,3% (2,0–3,5 l). Auta elektryczne nie płacą akcyzy.</p>"),
         ("Od czego liczy się VAT?", "<p>VAT 23% liczony jest od wartości celnej powiększonej o cło i akcyzę.</p>"),
     ]
@@ -622,7 +620,6 @@ def strona_kalkulatora():
       <datalist id="placowki"></datalist>
       <div class="pola"><label>Typ auta<select name="typ"><option value="car">osobowe</option><option value="suv">SUV</option><option value="pickup">pickup</option></select></label>
         <label>Silnik<select name="akcyza">{"".join(f'<option value="{v}">{n}</option>' for v, n in akcyzy)}</select></label></div>
-      <label>Kraj produkcji (pierwszy znak VIN)<select name="clo"><option value="10">Kanada, Meksyk lub nie wiem – cło 10%</option><option value="0">USA (VIN od 1, 4, 5) – cło 0% po udokumentowaniu pochodzenia</option></select></label>
       <label>Kurs dolara (NBP)<input name="kurs" inputmode="decimal"></label>
     </form>
     <div class="ramka" id="kalk-wynik"><p class="muted">Wpisz cenę auta na aukcji.</p></div>
@@ -641,7 +638,7 @@ def strona_kalkulatora():
 def strona_prywatnosci():
     baza = "../"
     tresc = f"""<main class="wrap"><section class="tekst"><h1 style="font-size:2.6rem;text-transform:uppercase">Polityka prywatności</h1>
-  <p>Administratorem danych podanych w formularzach na tej stronie jest {FIRMA['nazwa']}, {FIRMA['siedziba']}, NIP {FIRMA['nip']}, tel. {FIRMA['tel_ladny']}.</p>
+  <p>Administratorem danych podanych w formularzach na tej stronie jest {FIRMA['nazwa']}, {FIRMA['adres']}, NIP {FIRMA['nip']}, tel. {FIRMA['tel_ladny']}.</p>
   <p>Zbieramy tylko to, co wpiszesz w formularz (imię, numer telefonu, treść zapytania) oraz skrót adresu IP, który służy wyłącznie do ochrony formularzy przed spamem. Dane wykorzystujemy wyłącznie, żeby odpowiedzieć na zapytanie
     lub przygotować ofertę (art. 6 ust. 1 lit. b i f RODO). Danych nie sprzedajemy ani nie przekazujemy innym firmom, poza dostawcą bazy danych, na której działa formularz.</p>
   <p>Zapytania przechowujemy do 12 miesięcy, chyba że zawrzemy umowę – wtedy tak długo, jak wymagają przepisy. Masz prawo dostępu do swoich danych,
