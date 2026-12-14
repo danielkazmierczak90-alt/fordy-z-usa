@@ -99,7 +99,7 @@ section { padding-block: 44px 8px; }
 .photo .n { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: .8rem; padding: 2px 8px; border-radius: 4px; }
 .chipy { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 .chip { padding: 4px 10px; border-radius: 4px; font: 600 .78rem var(--body); letter-spacing: .04em; text-transform: uppercase; background: var(--surface); color: var(--c); border: 1px solid var(--c); }
-.s-na-miejscu { --c: var(--ok); } .s-przygotowanie { --c: var(--warn); } .s-transport { --c: var(--info); } .s-rezerwacja { --c: var(--hold); }
+.s-na-miejscu { --c: var(--ok); } .s-przygotowanie { --c: var(--warn); } .s-transport { --c: var(--info); } .s-rezerwacja { --c: var(--hold); } .s-sprzedane { --c: var(--muted); }
 .car-body { padding: 16px 18px 18px; display: grid; gap: 12px; flex: 1; align-content: start; }
 .car h3 { font-size: 1.55rem; }
 .car h3 a { text-decoration: none; }

@@ -25,6 +25,7 @@ SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI
 FIRMA = {
     "nazwa": "Fordy z USA sp. z o.o.",
     "adres": "Ośno 48F, 87-700 Aleksandrów Kujawski",  # od użytkownika (2026-12-14)
+    "godziny": "pon.–pt. 9:00–17:00, sob. 10:00–13:00",
     "nip": "891-164-01-45", "krs": "0001082100", "regon": "527515928",
     "tel": "+48736768158", "tel_ladny": "736 768 158", "osoba": "Daniel",
     "fb": "https://www.facebook.com/importautzameryki",
@@ -39,14 +40,14 @@ e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
 # ---------- dane aut ----------
 STATUS_ETAPU = {"kupione": "transport", "usa": "transport", "port_usa": "transport", "statek": "transport", "port_ue": "transport",
-                "odprawione": "przygotowanie", "naprawa": "przygotowanie", "gotowe": "na-miejscu"}
+                "odprawione": "przygotowanie", "naprawa": "przygotowanie", "gotowe": "na-miejscu", "sprzedane": "sprzedane"}
 STATUSY = {"na-miejscu": ("Dostępne na miejscu", "Na miejscu"), "przygotowanie": ("W przygotowaniu", "W przygotowaniu"),
-           "transport": ("W transporcie z USA", "W transporcie")}
+           "transport": ("W transporcie z USA", "W transporcie"), "sprzedane": ("Sprzedane", "Sprzedane")}
 CHIP_ETAPU = {"kupione": "Kupione w USA", "usa": "W drodze do portu", "port_usa": "Port w USA", "statek": "Na statku", "port_ue": "W porcie"}
 OPIS_ETAPU = {"kupione": "Kupione na aukcji w USA", "usa": "Jedzie do portu w USA", "port_usa": "W porcie w USA, czeka na statek",
               "statek": "Płynie do Europy", "port_ue": "W porcie, odprawa celna", "odprawione": "W Polsce, po odprawie",
               "naprawa": "W Polsce, w naprawie", "gotowe": "W Polsce, gotowe do odbioru"}
-NR_ETAPU = {"kupione": 0, "usa": 0, "port_usa": 1, "statek": 2, "port_ue": 3, "odprawione": 4, "naprawa": 4, "gotowe": 4}
+NR_ETAPU = {"kupione": 0, "usa": 0, "port_usa": 1, "statek": 2, "port_ue": 3, "odprawione": 4, "naprawa": 4, "gotowe": 4, "sprzedane": 4}
 ETAPY = ["Kupione w USA", "Port w USA", "Statek", "Port w Europie", "W Polsce"]
 PODPIS_ZDJECIA = {"aukcja": "Zdjęcie z aukcji w USA", "atlantic-odbior": "Odbiór z aukcji", "atlantic-port": "Port w USA",
                   "atlantic-zaladunek": "Załadunek do kontenera", "atlantic-rozladunek": "Rozładunek w Europie", "moje": ""}
@@ -135,7 +136,8 @@ def pobierz_auta():
             "w_polsce": w_polsce, "przebieg": round(a["przebieg_km"] / 1000) if a.get("przebieg_km") else None,
             "uszkodzenie": "" if etap == "gotowe" else tlumacz(a.get("uszkodzenie"), USZKODZENIA),
             "stan": tlumacz(a.get("stan_auta"), STANY_AUTA) if transport else "",
-            "cena": a.get("cena"), "do_naprawy": a.get("cena_do_naprawy"), "rezerwacja": a.get("zarezerwowane"), "ks": a.get("umowa_ks"),
+            "cena": a.get("cena"), "do_naprawy": a.get("cena_do_naprawy"), "rezerwacja": a.get("zarezerwowane") and etap != "sprzedane", "ks": a.get("umowa_ks"),
+            "spec": a.get("spec") or {},
             "zdjecia": zdj, "slug": f"{slug(nazwa)}-{rok}-{a['id'][:6]}" if rok else f"{slug(nazwa)}-{a['id'][:6]}",
         })
     return wynik
@@ -214,6 +216,88 @@ MODELE = [
      "uwagi": "Fusion Hybrid ma akcyzę 1,55%, a hybryda plug-in Fusion Energi (2.0) jest z akcyzy zwolniona do końca 2029 r. Wersja Sport ma napęd AWD."},
 ]
 
+# Dłuższe opisy modeli (generacje, wersje, na co uważać) – strony pod wyszukiwanie „<model> z usa”.
+# Usterki opisane jako zgłaszane przez użytkowników, nie jako pewnik; przed licytacją sprawdzamy konkretne auto.
+TEKSTY_MODELI = {
+    "ford-edge-z-usa": """
+<h2>Generacje Forda Edge</h2>
+<p><b>I generacja (2007–2014)</b> – na rynek amerykański, głównie z silnikiem 3.5 V6. Po liftingu w 2011 r. pojawiły się 2.0 EcoBoost i 3.7 V6 w wersji Sport.
+  Dziś to auta tanie na aukcjach, ale starsze i z wysoką akcyzą (poza 2.0).</p>
+<p><b>II generacja (2015–2024)</b> – najczęściej sprowadzana. Ta sama karoseria była sprzedawana w Europie (z dieslem), więc blacharka, lampy
+  i wiele części nadwozia są w Polsce łatwo dostępne. Silniki: 2.0 EcoBoost, 2.7 V6 EcoBoost (Sport, później ST) i do 2018 r. 3.5 V6.
+  Lifting w 2019 r. przyniósł 8-biegową automatyczną skrzynię (wcześniej 6 biegów) i wersję ST, a od 2021 r. duży pionowy ekran multimediów.
+  Produkcję w kanadyjskiej fabryce Oakville zakończono w 2024 r.</p>
+<h2>Wersje wyposażenia</h2>
+<ul>
+  <li><b>SE</b> – podstawowa, zwykle 2.0 EcoBoost.</li>
+  <li><b>SEL</b> – najpopularniejsza: lepsze multimedia, więcej systemów wspomagania.</li>
+  <li><b>Titanium</b> – skórzana tapicerka, nagłośnienie Bang &amp; Olufsen (wcześniej Sony), większe felgi.</li>
+  <li><b>ST-Line</b> – sportowy wygląd z silnikiem 2.0.</li>
+  <li><b>Sport / ST</b> – 2.7 V6 EcoBoost, napęd AWD, sportowe zawieszenie (ST od 2019 r.).</li>
+</ul>
+<h2>Na co uważać</h2>
+<ul>
+  <li>W części silników 2.0 EcoBoost z lat ok. 2015–2019 zgłaszano przedostawanie się płynu chłodzącego do cylindrów – sprawdzamy historię i stan płynu.</li>
+  <li>W wersjach AWD skrzynka rozdzielcza (PTU) nie lubi zaniedbanego oleju – przy zakupie zwracamy uwagę na wycieki i zapach przegrzanego oleju.</li>
+  <li>2.7 V6 ma plastikową miskę olejową, przy której zdarzają się wycieki.</li>
+  <li>W 3.5 V6 pompa wody jest wewnątrz silnika i napędzana łańcuchem rozrządu – jej wyciek może uszkodzić silnik, dlatego przy tym silniku sprawdzamy ją szczególnie.</li>
+</ul>
+<h2>Czy warto?</h2>
+<p>Edge z USA to duży, wygodny SUV z mocnym benzynowym silnikiem, którego w Europie nie było. Najrozsądniejszy wybór to 2.0 EcoBoost z AWD
+  (niska akcyza 3,1%). ST z 2.7 V6 daje dużo więcej mocy, ale akcyza 18,6% podnosi koszt o kilka tysięcy złotych.</p>
+""",
+    "ford-explorer-z-usa": """
+<h2>Generacje Forda Explorera</h2>
+<p><b>V generacja (2011–2019)</b> – napęd na przód lub AWD, 7 miejsc. Silniki: 3.5 V6, 3.5 V6 EcoBoost (Sport, Platinum), 2.0 EcoBoost (do 2016 r.,
+  jedyny z niską akcyzą 3,1%) i od 2017 r. 2.3 EcoBoost.</p>
+<p><b>VI generacja (od 2020 r.)</b> – nowa platforma z napędem na tył lub AWD i 10-biegową automatyczną skrzynią. Silniki: 2.3 EcoBoost,
+  3.0 V6 EcoBoost (ST, Platinum, King Ranch) i 3.3 V6 Hybrid. Od 2025 r. zmodernizowane wnętrze z dużym ekranem.
+  Produkowany w Chicago.</p>
+<h2>Wersje wyposażenia</h2>
+<ul>
+  <li><b>XLT</b> – najczęstsza, dobrze wyposażona.</li>
+  <li><b>Limited</b> – skóra, nagłośnienie B&amp;O, więcej systemów wspomagania.</li>
+  <li><b>ST</b> – 3.0 V6 ok. 400 KM, sportowe zawieszenie i hamulce.</li>
+  <li><b>Platinum, King Ranch</b> – najbogatsze, zwykle z 3.0 V6.</li>
+  <li><b>Timberline</b> (od 2021 r.) – podniesiony, z osłonami podwozia, do lekkiego terenu.</li>
+</ul>
+<h2>Na co uważać</h2>
+<ul>
+  <li>Pierwsze roczniki VI generacji (2020–2021) miały sporo akcji serwisowych – sprawdzamy, czy zostały wykonane.</li>
+  <li>W 3.5 V6 (V generacja) pompa wody jest wewnątrz silnika – jej wyciek może uszkodzić silnik.</li>
+  <li>To duże i ciężkie auto: transport i części kosztują więcej niż przy mniejszych SUV-ach.</li>
+</ul>
+<h2>Czy warto?</h2>
+<p>Explorer to jeden z niewielu 7-osobowych SUV-ów z mocnym benzynowym silnikiem w rozsądnej cenie. Najtańszy w podatkach jest Hybrid (akcyza 9,3%),
+  najwięcej frajdy daje ST. Wersje 2.3 i 3.0 płacą akcyzę 18,6%.</p>
+""",
+    "ford-escape-z-usa": """
+<h2>Generacje Forda Escape</h2>
+<p><b>III generacja (2013–2019)</b> – bliźniak Kugi II. Silniki: 1.6 EcoBoost (2013–2016), 1.5 EcoBoost (2017–2019), 2.0 EcoBoost (ok. 240–245 KM)
+  i wolnossący 2.5 (ok. 168 KM). Uwaga: 2.5 ma ponad 2,0 l, więc akcyzę 18,6% – zwykle nie opłaca się go sprowadzać.</p>
+<p><b>IV generacja (od 2020 r.)</b> – bliźniak Kugi III, produkowany w Louisville w USA. Silniki: 1.5 EcoBoost (trzy cylindry), 2.0 EcoBoost (ok. 250 KM,
+  tylko AWD), 2.5 Hybrid i 2.5 hybryda plug-in. Benzynowe wersje mają 8-biegowy automat. Od 2023 r. odświeżony wygląd i wersja ST-Line.</p>
+<h2>Wersje wyposażenia</h2>
+<ul>
+  <li><b>S, SE</b> – podstawowe, zwykle 1.5 EcoBoost.</li>
+  <li><b>SEL</b> – lepiej wyposażona, często z AWD.</li>
+  <li><b>Titanium</b> (do 2022 r.) – najbogatsza, często z 2.0 EcoBoost.</li>
+  <li><b>ST-Line, Platinum</b> (od 2023 r.) – sportowy wygląd albo najbogatsze wyposażenie.</li>
+</ul>
+<h2>Na co uważać</h2>
+<ul>
+  <li>W części silników 1.5 i 2.0 EcoBoost z lat ok. 2017–2019 zgłaszano przedostawanie się płynu chłodzącego do cylindrów – sprawdzamy historię auta.</li>
+  <li>1.6 EcoBoost z pierwszych roczników III generacji był objęty akcją serwisową związaną z przegrzewaniem – sprawdzamy, czy ją wykonano.</li>
+  <li>Hybryda i plug-in mają silnik 2.5, więc akcyzę 9,3%, a nie najniższą stawkę.</li>
+</ul>
+<h2>Czy warto?</h2>
+<p>Escape to jeden z najtańszych Fordów do sprowadzenia: silniki 1.5 i 2.0 płacą tylko 3,1% akcyzy, a części są wspólne z Kugą, więc naprawa i serwis
+  w Polsce są proste. 2.0 EcoBoost z AWD jest mocniejszy od większości Kug sprzedawanych w Europie.</p>
+""",
+}
+for _m in MODELE:
+    _m["tekst"] = TEKSTY_MODELI.get(_m["slug"], "")
+
 
 def model_auta(a):
     return next((m for m in MODELE if re.search(m["wzor"], a["nazwa"].upper())), None)
@@ -258,7 +342,10 @@ def ld(obj):
 def sprzedawca():
     return {"@type": "AutoDealer", "name": "Fordy z USA", "legalName": FIRMA["nazwa"], "telephone": FIRMA["tel"],
             "address": {"@type": "PostalAddress", "streetAddress": "Ośno 48F", "postalCode": "87-700", "addressLocality": "Aleksandrów Kujawski", "addressCountry": "PL"},
-            "taxID": FIRMA["nip"].replace("-", ""), "sameAs": [FIRMA["fb"]], **({"url": ADRES + "/"} if ADRES else {})}
+            "openingHoursSpecification": [
+                {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"},
+                {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "13:00"}],
+            "areaServed": "PL", "taxID": FIRMA["nip"].replace("-", ""), "sameAs": [FIRMA["fb"]], **({"url": ADRES + "/"} if ADRES else {})}
 
 
 def strona(sciezka, tytul, opis, tresc, baza, aktywny=None, obraz=None, dane=(), skrypty=(), typ="website", wa_tekst=""):
@@ -266,7 +353,7 @@ def strona(sciezka, tytul, opis, tresc, baza, aktywny=None, obraz=None, dane=(),
     kanon = f'<link rel="canonical" href="{ADRES}/{sciezka}">\n<meta property="og:url" content="{ADRES}/{sciezka}">' if ADRES else ""
     og_img = f'<meta property="og:image" content="{ADRES}/{obraz}">' if ADRES and obraz else ""
     menu = [("", "Oferta"), ("kalkulator-importu-z-usa/", "Kalkulator"), ("#zamowienie", "Na zamówienie"),
-            ("#finansowanie", "Leasing"), ("#faq", "Pytania"), ("#kontakt", "Kontakt")]
+            ("#finansowanie", "Leasing"), ("#faq", "Pytania"), ("o-nas/", "O nas"), ("#kontakt", "Kontakt")]
     biezaca = ' aria-current="page"'
     linki = "".join(f'<a href="{baza + h if h else baza or "./"}"{biezaca if h == aktywny else ""}>{n}</a>' for h, n in menu)
     return f"""<!doctype html>
@@ -328,15 +415,16 @@ def kontakt(baza):
     <div class="actions"><a class="btn btn-wa" href="{FIRMA['whatsapp']}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a>
       <a class="btn btn-ghost" href="{FIRMA['messenger']}" target="_blank" rel="noopener">Messenger</a>
       <a class="btn btn-ghost" href="{FIRMA['fb']}" target="_blank" rel="noopener">Facebook</a></div>
-    <address><b>{FIRMA['nazwa']}</b><br><a href="{MAPA}" target="_blank" rel="noopener">{FIRMA['adres']}</a><br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}</address>
+    <address><b>{FIRMA['nazwa']}</b><br><a href="{MAPA}" target="_blank" rel="noopener">{FIRMA['adres']}</a><br>Otwarte: {FIRMA['godziny']} (oglądanie aut po umówieniu)<br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}</address>
   </div>
   <div>
     <h3 style="font-size:1.5rem;text-transform:uppercase;margin-bottom:8px">Oddzwonimy</h3>
+    <p style="margin:0 0 10px">W godzinach otwarcia zwykle jeszcze tego samego dnia.</p>
     {formularz("oddzwon", baza, "Proszę o telefon", '<label>Kiedy najlepiej?<select data-tresc="Kiedy dzwonić"><option>jak najszybciej</option><option>9–12</option><option>12–15</option><option>15–18</option><option>po 18</option></select></label>')}
   </div>
 </div>
 <footer class="wrap stopka"><span>© {datetime.date.today().year} {FIRMA['nazwa']}</span><a href="{baza}kalkulator-importu-z-usa/">Kalkulator importu</a>
-  {"".join(f'<a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a>' for m in MODELE)}<a href="{baza}polityka-prywatnosci/">Polityka prywatności</a></footer></div>"""
+  {"".join(f'<a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a>' for m in MODELE)}<a href="{baza}o-nas/">O nas</a><a href="{baza}polityka-prywatnosci/">Polityka prywatności</a></footer></div>"""
 
 
 def ceny(a, duze=False):
@@ -373,9 +461,9 @@ def karta(a, baza):
     return f"""<article class="car" data-status="{a['status']}">
   <div class="photo">{foto}{chipy(a)}</div>
   <div class="car-body">
-    <div><h3><a href="{link}">{e(a['nazwa'])}</a></h3><div class="spec">{a['rok']}{f" · {a['przebieg']} tys. km" if a['przebieg'] else ""}</div></div>
+    <div><h3><a href="{link}">{e(a['nazwa'])}</a></h3><div class="spec">{" · ".join(x for x in [a['rok'], f"{a['przebieg']} tys. km" if a['przebieg'] else "", a['spec'].get('silnik', ''), "4x4" if "4x4" in a['spec'].get('naped', '') else ""] if x)}</div></div>
     <dl>{wiersz("Gdzie jest", a["gdzie"])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}</dl>
-    {ceny(a)}
+    {ceny(a) if a["status"] != "sprzedane" else '<div class="cena-tel">Sprzedane – sprowadzimy podobne</div>'}
     <div class="actions"><a class="btn btn-line" href="{link}">Zobacz auto</a><a class="btn btn-primary" href="tel:{FIRMA['tel']}">Zadzwoń</a></div>
   </div>
 </article>"""
@@ -454,9 +542,11 @@ def sekcja_modeli(baza):
 def glowna(auta):
     baza = ""
     # najpierw auta na miejscu, potem w przygotowaniu, potem w drodze – te, które najszybciej będą w Polsce
-    kolej = {"na-miejscu": 0, "przygotowanie": 1, "transport": 2}
+    kolej = {"na-miejscu": 0, "przygotowanie": 1, "transport": 2, "sprzedane": 3}
+    sprzedane = [a for a in auta if a["status"] == "sprzedane"]
+    auta = [a for a in auta if a["status"] != "sprzedane"]
     auta = sorted(auta, key=lambda a: (kolej[a["status"]], NR_ETAPU.get(a["etap"], 0) * -1, a["w_polsce"] or datetime.date.max))
-    licz = {s: sum(a["status"] == s for a in auta) for s in STATUSY}
+    licz = {s: sum(a["status"] == s for a in auta) for s in STATUSY if s != "sprzedane"}
     jest = [male(STATUSY[s][0]) for s, n in licz.items() if n]
     stan_oferty = (" i ".join([", ".join(jest[:-1]), jest[-1]] if len(jest) > 1 else jest)) if jest else ""
     przyciski = f'<button class="count" data-f="" data-tytul="Wszystkie auta" aria-pressed="true"><b>{len(auta)}</b><span>Wszystkie auta</span></button>'
@@ -472,6 +562,7 @@ def glowna(auta):
 <main class="wrap">
   <section id="oferta"><div class="sec-head"><h2 id="oferta-tytul">Wszystkie auta</h2><p>Kliknij auto, żeby zobaczyć wszystkie zdjęcia i szczegóły.</p></div>
     <div class="grid" id="lista">{lista}</div></section>
+  {f'<section id="sprzedane"><div class="sec-head"><h2>Ostatnio sprzedane</h2><p>Te auta już mają nowych właścicieli. Szukasz podobnego? <a href="#zamowienie">Sprowadzimy je dla Ciebie</a>.</p></div><div class="grid">{"".join(karta(a, baza) for a in sprzedane)}</div></section>' if sprzedane else ""}
   <section id="ceny"><div class="sec-head"><h2>Co zawiera cena</h2><p>Ceny brutto, faktura VAT 23%, z cłem, akcyzą i transportem.</p></div>{co_zawiera_cena()}</section>
   {sekcja_zamowienia(baza)}
   <section id="licytacje"><div class="sec-head"><h2>Okazje z licytacji</h2><p>Auta z aukcji w USA, które możemy dla Ciebie kupić. <a href="kalkulator-importu-z-usa/">Policz koszt sam</a>.</p></div>
@@ -505,8 +596,17 @@ def strona_auta(a, auta):
     nr = NR_ETAPU.get(a["etap"], 0)
     etapy = "".join(f'<li class="{"teraz" if i == nr else "zrobione" if i < nr else ""}">{n}</li>' for i, n in enumerate(ETAPY))
     w_drodze = a["status"] == "transport"
+    sprzedane = a["status"] == "sprzedane"
+    sp = a["spec"]
+    adres_auta = f"{ADRES}/auto/{a['slug']}/"
+    wa = lambda t: f"{FIRMA['whatsapp']}?text={urllib.request.quote(t)}"
     opis = [f"{a['nazwa']} z {a['rok']} roku sprowadzony z USA" + (f", przebieg {a['przebieg']} tys. km." if a["przebieg"] else ".")]
-    if w_drodze:
+    if sp:
+        opis.append("Silnik " + " ".join(x for x in [sp.get("silnik", ""), sp.get("paliwo", "")] if x)
+                    + (f", napęd {sp['naped']}" if sp.get("naped") else "") + (f", skrzynia {sp['skrzynia']}" if sp.get("skrzynia") else "") + ".")
+    if sprzedane:
+        opis.append("To auto jest już sprzedane. Sprowadzimy dla Ciebie podobne z aukcji w USA.")
+    elif w_drodze:
         opis.append(f"Teraz: {a['gdzie'][:1].lower() + a['gdzie'][1:]}." + (f" W Polsce będzie około {data_pl(a['w_polsce'])}." if a["w_polsce"] else "") + " Możesz go zarezerwować przed przyjazdem.")
     elif a["status"] == "przygotowanie":
         opis.append("Auto jest już w Polsce i przygotowujemy je do sprzedaży.")
@@ -514,7 +614,7 @@ def strona_auta(a, auta):
         opis.append("Auto jest na miejscu – możesz je obejrzeć po umówieniu się telefonicznie.")
     if a["uszkodzenie"]:
         opis.append(f"Uszkodzenie według aukcji: {a['uszkodzenie']}" + (f", stan: {a['stan']}." if a["stan"] else "."))
-    inne = [x for x in auta if x["id"] != a["id"]]
+    inne = [x for x in auta if x["id"] != a["id"] and x["status"] != "sprzedane"]
     inne = sorted(inne, key=lambda x: model_auta(x) is not m)[:3]
     tresc = f"""<main class="wrap">
   <nav class="okruszki" aria-label="Ścieżka"><a href="{baza}">Oferta</a> › {f'<a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a> › ' if m else ''}{e(a['nazwa'])} {a['rok']}</nav>
@@ -523,26 +623,32 @@ def strona_auta(a, auta):
     <aside class="panel">
       {chipy(a)}
       <div><h1>{e(a['nazwa'])} {a['rok']} <span class="sr">z USA</span></h1><div class="spec">{f"{a['przebieg']} tys. km · " if a['przebieg'] else ""}sprowadzony z USA</div></div>
-      <ol class="etapy" aria-label="Gdzie jest auto">{etapy}</ol>
-      <dl>{wiersz("Gdzie jest", a["gdzie"])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Przebieg", f"{a['przebieg']} tys. km" if a["przebieg"] else "")}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}</dl>
-      {ceny(a, duze=True)}
-      <div class="actions"><a class="btn btn-primary" href="tel:{FIRMA['tel']}">{IKONA_TEL}Zadzwoń</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={urllib.request.quote('Dzień dobry, pytam o ' + a['nazwa'] + ' ' + a['rok'])}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a></div>
+      {"" if sprzedane else f'<ol class="etapy" aria-label="Gdzie jest auto">{etapy}</ol>'}
+      <dl>{wiersz("Gdzie jest", a["gdzie"])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Przebieg", f"{a['przebieg']} tys. km" if a["przebieg"] else "")}{wiersz("Silnik", " ".join(x for x in [sp.get("silnik", ""), sp.get("paliwo", "")] if x))}{wiersz("Napęd", sp.get("naped"))}{wiersz("Skrzynia", sp.get("skrzynia"))}{wiersz("Nadwozie", sp.get("nadwozie"))}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}</dl>
+      {'<div class="cena-tel">Sprzedane</div>' if sprzedane else ceny(a, duze=True)}
+      <div class="actions"><a class="btn btn-primary" href="tel:{FIRMA['tel']}">{IKONA_TEL}Zadzwoń</a><a class="btn btn-wa" href="{wa(('Dzień dobry, szukam auta podobnego do ' if sprzedane else 'Dzień dobry, pytam o ') + a['nazwa'] + ' ' + a['rok'])}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a></div>
+      {"" if sprzedane or a["rezerwacja"] else f'<div class="actions"><a class="btn btn-line" href="{wa("Dzień dobry, chcę zarezerwować " + a["nazwa"] + " " + a["rok"] + " " + adres_auta)}" target="_blank" rel="noopener">Zarezerwuj</a><a class="btn btn-line" href="{wa("Dzień dobry, proszę o raport historii auta " + a["nazwa"] + " " + a["rok"] + " " + adres_auta)}" target="_blank" rel="noopener">Raport historii</a></div>'}
       <div class="actions"><a class="btn btn-line" href="{FIRMA['messenger']}" target="_blank" rel="noopener">Messenger</a><button class="btn btn-line" type="button" data-udostepnij>Udostępnij</button></div>
     </aside>
   </div>
   <section class="dwie">
     <div class="ramka"><h2>Opis</h2><p>{" ".join(e(x) for x in opis)}</p>
-      <p class="muted">Numer VIN i pełną historię auta podajemy telefonicznie.{f' Więcej o tym modelu: <a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a>.' if m else ''}</p></div>
-    <div class="ramka"><h2>{"Powiadom mnie o przyjeździe" if w_drodze else "Zapytaj o to auto"}</h2>
-      {formularz("powiadom" if w_drodze else "auto", baza, "Powiadomcie mnie" if w_drodze else "Proszę o telefon", "" if w_drodze else '<label>Pytanie<textarea data-tresc="" maxlength="1000"></textarea></label>', auto_id=a["id"],
+      <p class="muted">{"" if sprzedane else "Numer VIN i raport historii auta wyślemy Ci na WhatsApp – kliknij „Raport historii”."}{f' Więcej o tym modelu: <a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a>.' if m else ''}</p></div>
+    <div class="ramka"><h2>{"Szukam podobnego" if sprzedane else "Powiadom mnie o przyjeździe" if w_drodze else "Zapytaj o to auto"}</h2>
+      {formularz("szukam", baza, "Znajdźcie mi podobne", f'<label>Rocznik, wersja, budżet<textarea data-tresc="Podobne do {e(a["nazwa"])} {a["rok"]}" maxlength="1500"></textarea></label>', dzieki="Dziękujemy! Oddzwonimy z propozycjami aut z aukcji.") if sprzedane else
+       formularz("powiadom" if w_drodze else "auto", baza, "Powiadomcie mnie" if w_drodze else "Proszę o telefon", "" if w_drodze else '<label>Pytanie<textarea data-tresc="" maxlength="1000"></textarea></label>', auto_id=a["id"],
                  dzieki="Dziękujemy! Zadzwonimy, gdy auto będzie w Polsce." if w_drodze else None)}</div>
   </section>
   <section><div class="sec-head"><h2>Co zawiera cena</h2></div>{co_zawiera_cena()}</section>
   {f'<section><div class="sec-head"><h2>Inne nasze auta</h2><p><a href="{baza}">Cała oferta</a></p></div><div class="grid">{"".join(karta(x, baza) for x in inne)}</div></section>' if inne else ''}
 </main>"""
-    dostepnosc = "https://schema.org/InStock" if a["status"] == "na-miejscu" else "https://schema.org/PreOrder"
+    dostepnosc = "https://schema.org/SoldOut" if sprzedane else "https://schema.org/InStock" if a["status"] == "na-miejscu" else "https://schema.org/PreOrder"
     car = {"@context": "https://schema.org", "@type": "Car", "name": f"{a['nazwa']} {a['rok']}", "brand": {"@type": "Brand", "name": a["nazwa"].split()[0]},
-           "vehicleModelDate": a["rok"], "itemCondition": "https://schema.org/UsedCondition", "description": " ".join(opis)}
+           "vehicleModelDate": a["rok"], "itemCondition": "https://schema.org/UsedCondition", "description": " ".join(opis),
+           **({"model": " ".join(a["nazwa"].split()[1:3])} if len(a["nazwa"].split()) > 1 else {}),
+           **({"vehicleEngine": {"@type": "EngineSpecification", "name": sp["silnik"], **({"fuelType": sp["paliwo"]} if sp.get("paliwo") else {})}} if sp.get("silnik") else {}),
+           **({"driveWheelConfiguration": "https://schema.org/AllWheelDriveConfiguration" if "4x4" in sp["naped"] else "https://schema.org/FrontWheelDriveConfiguration" if "przednie" in sp["naped"] else "https://schema.org/RearWheelDriveConfiguration"} if sp.get("naped") else {}),
+           **({"vehicleTransmission": sp["skrzynia"]} if sp.get("skrzynia") else {}), **({"bodyType": sp["nadwozie"]} if sp.get("nadwozie") else {})}
     if a["przebieg"]:
         car["mileageFromOdometer"] = {"@type": "QuantitativeValue", "value": a["przebieg"] * 1000, "unitCode": "KMT"}
     if ADRES and a["zdjecia"]:
@@ -556,7 +662,7 @@ def strona_auta(a, auta):
         {"@type": "ListItem", "position": i + 1, "name": n, **({"item": f"{ADRES}/{u}"} if ADRES else {})}
         for i, (n, u) in enumerate([("Oferta", "")] + ([(f"{m['nazwa']} z USA", m["slug"] + "/")] if m else []) + [(f"{a['nazwa']} {a['rok']}", f"auto/{a['slug']}/")])]}
     # tytuł różny dla każdego auta: przebieg (zaokrąglony) i cena albo etap
-    dopisek = ", ".join(x for x in [f"{a['przebieg']} tys. km" if a["przebieg"] else "", zl(a["cena"]) if a["cena"] else male(CHIP_ETAPU.get(a["etap"], STATUSY[a["status"]][1]))] if x)
+    dopisek = ", ".join(x for x in [f"{a['przebieg']} tys. km" if a["przebieg"] else "", "sprzedane" if sprzedane else zl(a["cena"]) if a["cena"] else male(CHIP_ETAPU.get(a["etap"], STATUSY[a["status"]][1]))] if x)
     return strona(f"auto/{a['slug']}/", f"{a['nazwa']} {a['rok']} z USA – {dopisek} | Fordy z USA",
                   " ".join(opis), tresc, baza, obraz=f"zdjecia/{a['zdjecia'][0]['plik']}" if a["zdjecia"] else None, dane=[car, okruszki],
                   typ="product", wa_tekst=f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}")
@@ -564,7 +670,10 @@ def strona_auta(a, auta):
 
 def strona_modelu(m, auta):
     baza = "../"
-    moje = [a for a in auta if model_auta(a) is m]
+    moje = [a for a in auta if model_auta(a) is m and a["status"] != "sprzedane"]
+    gotowe = [a["cena"] for a in moje if a["cena"]]
+    widelki = (f"<p>W naszej ofercie {m['nazwa']} na gotowo (po naprawie, z fakturą VAT 23%) kosztuje teraz od {zl(min(gotowe))} do {zl(max(gotowe))}"
+               + (f", a w wersji do naprawy od {zl(min(a['do_naprawy'] for a in moje if a['do_naprawy']))}" if any(a["do_naprawy"] for a in moje) else "") + ".</p>") if gotowe else ""
     tabela = "".join(f"<tr><td>{e(s)}</td><td>{e(k)}</td><td>{e(ak)}</td></tr>" for s, k, ak in m["silniki"])
     faq = [
         (f"Ile kosztuje {m['nazwa']} z USA?",
@@ -584,6 +693,8 @@ def strona_modelu(m, auta):
     <div class="tekst"><h2>Wersje i silniki</h2>
       <div class="przewijana"><table class="tabela"><tr><th>Silnik</th><th>Moc</th><th>Akcyza</th></tr>{tabela}</table></div>
       <p style="margin-top:12px">{e(m['uwagi'])}</p>
+      {widelki}
+      {m.get("tekst", "")}
       <h2>Jak kupujemy</h2>
       <p>Szukamy aut na aukcjach Copart i IAAI, sprawdzamy zdjęcia, historię i opis uszkodzeń. Przed licytacją dostajesz pełny koszt
         z dostawą do Polski. Po zakupie widzisz, gdzie jest auto: port w USA, statek, port w Europie. Na życzenie naprawiamy auto i przygotowujemy je do rejestracji.</p>
@@ -624,6 +735,26 @@ def strona_kalkulatora():
     </form>
     <div class="ramka" id="kalk-wynik"><p class="muted">Wpisz cenę auta na aukcji.</p></div>
   </div>
+  <section class="tekst">
+    <h2>Z czego składa się koszt auta z USA</h2>
+    <ol>
+      <li><b>Cena auta na aukcji</b> Copart lub IAAI (w dolarach).</li>
+      <li><b>Opłaty aukcyjne</b> – zależą od ceny auta i aukcji, przy aucie za 8000 $ to zwykle ok. 1000–1200 $, do tego obsługa licencjonowanego dilera.</li>
+      <li><b>Transport w USA i statkiem</b> – z placówki aukcji do portu (Savannah, Newark, Houston, Los Angeles i inne) i kontenerem do Gdyni. Cena zależy od placówki i wielkości auta.</li>
+      <li><b>Cło 10%</b> od wartości celnej: cena auta z opłatami aukcyjnymi i transportem do Europy.</li>
+      <li><b>Akcyza</b> od wartości celnej z cłem – stawka zależy od silnika (tabela niżej).</li>
+      <li><b>VAT 23%</b> od wartości celnej z cłem i akcyzą. Kupując na firmę, VAT odliczasz.</li>
+      <li><b>Odprawa i rozładunek kontenera</b> w porcie, transport do domu, tłumaczenie dokumentów i badanie techniczne.</li>
+    </ol>
+    <h2>Stawki akcyzy 2026</h2>
+    <div class="przewijana"><table class="tabela"><tr><th>Silnik</th><th>Akcyza</th></tr>
+      <tr><td>benzyna lub diesel do 2,0 l</td><td>3,1%</td></tr><tr><td>benzyna lub diesel powyżej 2,0 l</td><td>18,6%</td></tr>
+      <tr><td>hybryda do 2,0 l</td><td>1,55%</td></tr><tr><td>hybryda 2,0–3,5 l</td><td>9,3%</td></tr>
+      <tr><td>hybryda plug-in do 2,0 l</td><td>0% (do końca 2029 r.)</td></tr><tr><td>elektryczny</td><td>0%</td></tr></table></div>
+    <p style="margin-top:12px">Przykład: dla Forda Edge różnica między silnikiem 2.0 (3,1%) a 2.7 V6 (18,6%) to przy tej samej cenie na aukcji kilka tysięcy złotych samej akcyzy.</p>
+    <h2>Ile to trwa</h2>
+    <p>Od licytacji do odbioru w Polsce zwykle 6–10 tygodni: 1–3 tygodnie transportu do portu w USA, 4–6 tygodni statkiem i kilka dni na odprawę w Gdyni.</p>
+  </section>
   <section class="dwie">
     <div class="tekst"><h2>Masz konkretne auto?</h2><p>Wyślij link z Copart lub IAAI – policzymy dokładny koszt, sprawdzimy zdjęcia i historię auta, a jeśli zechcesz, wylicytujemy je dla Ciebie.</p></div>
     <div class="ramka">{formularz("aukcja", baza, "Wyślij link do wyceny", '<label>Link do auta *<input type="url" required data-tresc="" placeholder="https://www.copart.com/lot/…"></label>', dzieki="Dziękujemy! Policzymy koszt i oddzwonimy.")}</div>
@@ -633,6 +764,30 @@ def strona_kalkulatora():
     return strona("kalkulator-importu-z-usa/", "Kalkulator importu auta z USA – cło, akcyza, VAT, transport | Fordy z USA",
                   "Darmowy kalkulator kosztów sprowadzenia auta z USA z aukcji Copart i IAAI: opłaty aukcyjne, transport do Gdyni, cło, akcyza, VAT i odprawa.",
                   tresc, baza, aktywny="kalkulator-importu-z-usa/", dane=[faq_ld(faq)], skrypty=["obliczenia.js", "kalkulator-dane.js"])
+
+
+def strona_o_nas():
+    baza = "../"
+    tresc = f"""<main class="wrap"><section class="tekst"><nav class="okruszki" aria-label="Ścieżka"><a href="{baza}">Oferta</a> › O nas</nav>
+  <h1 style="font-size:clamp(2.2rem,6vw,3.4rem);text-transform:uppercase;margin-top:12px">O nas</h1>
+  <p style="font-size:1.1rem">Fordy z USA to firma z Ośna pod Aleksandrowem Kujawskim, która sprowadza auta z amerykańskich aukcji Copart i IAAI – głównie Fordy, ale na zamówienie także inne marki.
+    W tym roku sprowadziliśmy kilkadziesiąt aut dla klientów i do sprzedaży na miejscu.</p>
+  <h2>Jak pracujemy</h2>
+  <ul>
+    <li>Kupujemy przez licencjonowane konto dilera w USA – licytujemy na żywo, z zabezpieczoną płatnością.</li>
+    <li>Przed licytacją liczymy pełny koszt z dostawą: opłaty aukcyjne, transport, cło, akcyzę i VAT. Ten sam kalkulator jest <a href="{baza}kalkulator-importu-z-usa/">na naszej stronie</a>.</li>
+    <li>Śledzimy każde auto od odbioru z aukcji, przez port i statek, aż do Polski – na stronie widać, gdzie teraz jest i kiedy przypłynie.</li>
+    <li>Na życzenie naprawiamy auto, przygotowujemy dokumenty do rejestracji i oddajemy je gotowe do jazdy.</li>
+    <li>Sprzedajemy na fakturę VAT 23% – firma może odliczyć VAT.</li>
+  </ul>
+  <h2>Dane firmy</h2>
+  <p>{FIRMA['nazwa']}<br>{FIRMA['adres']}<br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}<br>
+    Otwarte: {FIRMA['godziny']}. Auta na miejscu można obejrzeć po wcześniejszym umówieniu się.</p>
+  <p>Kontakt: {FIRMA['osoba']}, <a href="tel:{FIRMA['tel']}">{FIRMA['tel_ladny']}</a>, <a href="{FIRMA['fb']}" target="_blank" rel="noopener">Facebook</a>.</p>
+</section></main>"""
+    return strona("o-nas/", "O nas – Fordy z USA, import aut z USA, Ośno k. Aleksandrowa Kujawskiego",
+                  "Fordy z USA sp. z o.o. – sprowadzamy auta z aukcji Copart i IAAI, naprawiamy i sprzedajemy na fakturę VAT. Ośno 48F, Aleksandrów Kujawski.",
+                  tresc, baza, aktywny="o-nas/", dane=[{"@context": "https://schema.org", **sprzedawca()}])
 
 
 def strona_prywatnosci():
@@ -668,6 +823,7 @@ def main():
         zapisz(f"{m['slug']}/index.html", strona_modelu(m, auta))
     zapisz("kalkulator-importu-z-usa/index.html", strona_kalkulatora())
     zapisz("polityka-prywatnosci/index.html", strona_prywatnosci())
+    zapisz("o-nas/index.html", strona_o_nas())
     zapisz("404.html", strona("404.html", "Nie ma takiej strony | Fordy z USA", "Nie ma takiej strony.",
                               '<main class="wrap"><section><h1>Nie ma takiej strony</h1><p>To auto mogło się już sprzedać. <a href="' + ADRES + '/">Zobacz aktualną ofertę</a>.</p></section></main>', ADRES + "/"))
     for plik in ["styl.css", "strona.js"]:
@@ -675,7 +831,7 @@ def main():
     for plik in ["licytacje.js", "kalkulator-dane.js", "obliczenia.js"]:  # generowane przez kalkulator (serwer.py, zbuduj.py)
         if (TU / plik).exists():
             shutil.copy(TU / plik, WWW / plik)
-    adresy = [""] + [f"auto/{a['slug']}/" for a in auta] + [m["slug"] + "/" for m in MODELE] + ["kalkulator-importu-z-usa/"]
+    adresy = [""] + [f"auto/{a['slug']}/" for a in auta] + [m["slug"] + "/" for m in MODELE] + ["kalkulator-importu-z-usa/", "o-nas/"]
     if ADRES:
         dzis = datetime.date.today().isoformat()
         zapisz("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
