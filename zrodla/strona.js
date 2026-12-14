@@ -29,7 +29,7 @@ if (galeria) {
   const pokaz = i => {
     nr = (i + zdj.length) % zdj.length;
     const alt = $$(".miniatury img", galeria)[nr].alt;
-    glowne.srcset = `${zdj[nr].mini} 640w, ${zdj[nr].url} 1280w`; glowne.src = zdj[nr].url; glowne.alt = alt;
+    glowne.srcset = `${zdj[nr].mini} ${zdj[nr].mw}w, ${zdj[nr].url} ${zdj[nr].w}w`; glowne.src = zdj[nr].url; glowne.alt = alt;
     if (licznik) licznik.textContent = `${nr + 1} / ${zdj.length}`;
     $("figcaption", galeria).textContent = zdj[nr].podpis;
     $$(".miniatury button", galeria).forEach((b, j) => b.setAttribute("aria-current", String(j === nr)));
@@ -49,7 +49,7 @@ if (galeria) {
     el.addEventListener("touchend", e => {
       if (x0 == null) return;
       const d = e.changedTouches[0].clientX - x0; x0 = null;
-      if (Math.abs(d) > 50) { pokaz(nr + (d < 0 ? 1 : -1)); if (el !== dlg) przesunieto = true; }
+      if (Math.abs(d) > 50) { pokaz(nr + (d < 0 ? 1 : -1)); if (el !== dlg) { przesunieto = true; setTimeout(() => { przesunieto = false; }, 400); } }
     });
   }
 }
@@ -68,6 +68,8 @@ for (const b of $$("[data-udostepnij]")) b.addEventListener("click", async () =>
 for (const fs of $$("fieldset.f-pola")) fs.disabled = false;  // bez JS formularz nic by nie wysłał (pola zostają wyłączone)
 for (const z of $$(".zakladki")) {
   const karty = $$("button", z);
+  z.setAttribute("role", "tablist");
+  for (const x of karty) { x.setAttribute("role", "tab"); $("#" + x.getAttribute("aria-controls")).setAttribute("role", "tabpanel"); }
   const wybierz = b => {
     for (const x of karty) {
       x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1;
@@ -95,6 +97,7 @@ for (const f of $$("form[data-typ]")) f.addEventListener("submit", async e => {
     wynik.className = "wynik blad"; wynik.textContent = "Podaj numer telefonu (9 cyfr).";
     f.elements.telefon.setAttribute("aria-invalid", "true"); f.elements.telefon.focus(); return;
   }
+  f.elements.telefon.removeAttribute("aria-invalid");
   przycisk.disabled = true; wynik.className = "wynik"; wynik.textContent = "Wysyłam…";
   try {
     const odp = await fetch(SUPA_URL + "/rest/v1/rpc/wyslij_zapytanie", {
@@ -157,10 +160,15 @@ if (kalk && typeof KALK !== "undefined") {
     <div class="suma"><span>Razem, auto pod domem</span><b>${zl(t.razemZVat)} zł</b></div>
     <p class="muted" style="font-size:.88rem">Szacunek dla auta w stanie z aukcji (bez naprawy). Opłaty aukcyjne wg cenników Copart/IAAI, kurs NBP + 2 gr.
       Dokładną wycenę konkretnego auta dostaniesz od nas przed licytacją.</p>
-    <div class="actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/48736768158?text=${encodeURIComponent(`Dzień dobry, policzyłem w kalkulatorze: ${pole("aukcja").value === "iaai" ? "IAAI" : "Copart"}, ${zl(cena)} $${p ? ", " + p[0] : ""} – ok. ${zl(t.razemZVat)} zł pod domem. Proszę o dokładną wycenę.`)}">Wyślij nam – policzymy dokładnie</a>
+    <div class="actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/48736768158?text=${encodeURIComponent(`Dzień dobry, policzyłem w kalkulatorze: ${pole("aukcja").value === "iaai" ? "IAAI" : "Copart"}, ${zl(cena)} $${p ? ", " + p[0] : ""} – ok. ${zl(t.razemZVat)} zł pod domem. Proszę o dokładną wycenę.`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20z"/></svg>Wyślij nam – policzymy dokładnie</a>
       <a class="btn btn-line" href="../#zamowienie">Znajdźcie mi auto</a></div>`;
   };
-  kalk.addEventListener("input", przelicz);
+  let ogloszenie;
+  kalk.addEventListener("input", () => {
+    przelicz();
+    clearTimeout(ogloszenie);
+    ogloszenie = setTimeout(() => { const s = $(".suma b"); if (s) $("#kalk-suma").textContent = "Razem, auto pod domem: " + s.textContent; }, 1200);
+  });
   pole("aukcja").addEventListener("change", () => { pole("placowka").value = ""; wypelnijPlacowki(); przelicz(); });
   kursy.then(przelicz);
   przelicz();

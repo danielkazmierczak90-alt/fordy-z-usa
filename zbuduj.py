@@ -193,10 +193,10 @@ MODELE = [
     {"slug": "ford-escape-z-usa", "nazwa": "Ford Escape", "wzor": r"\bESCAPE\b",
      "lead": "Ford Escape to amerykański odpowiednik Kugi. Części i serwis są w Polsce łatwo dostępne, a wersje z silnikiem do 2,0 l mają niską akcyzę – to jeden z najtańszych w sprowadzeniu Fordów z USA.",
      "silniki": [("1.5 EcoBoost", "ok. 180 KM", "3,1%"), ("2.0 EcoBoost", "ok. 250 KM", "3,1%"), ("2.5 Hybrid", "ok. 200 KM", "9,3%")],
-     "uwagi": "Escape to bliźniak Kugi od 2013 r., a od 2020 r. odpowiada Kudze III. Wersja 2.0 EcoBoost z AWD jest mocniejsza niż większość Kug sprzedawanych w Europie."},
+     "uwagi": "Escape to bliźniak Kugi od 2013 r., a od 2020 r. odpowiada Kudze III."},
     {"slug": "ford-mustang-z-usa", "nazwa": "Ford Mustang", "wzor": r"\bMUSTANG\b(?!.*MACH)",
-     "lead": "Ford Mustang (produkowany w USA) to najczęściej sprowadzane z USA auto sportowe. Na aukcjach jest bardzo dużo egzemplarzy, więc łatwo znaleźć konkretny kolor, skrzynię i wersję – EcoBoost albo GT z V8.",
-     "silniki": [("2.3 EcoBoost", "ok. 310–315 KM", "18,6%"), ("5.0 V8 (GT, Dark Horse)", "ok. 435–500 KM", "18,6%")],
+     "lead": "Ford Mustang to najczęściej sprowadzane z USA auto sportowe. Na aukcjach jest bardzo dużo egzemplarzy, więc łatwo znaleźć konkretny kolor, skrzynię i wersję – EcoBoost albo GT z V8.",
+     "silniki": [("2.3 EcoBoost (od 2015)", "ok. 310–315 KM", "18,6%"), ("5.0 V8 (GT, Dark Horse)", "ok. 435–500 KM", "18,6%"), ("3.7 V6 (2011–2014)", "ok. 305 KM", "18,6%")],
      "uwagi": "Oba silniki mają pojemność powyżej 2,0 l, więc akcyza wynosi 18,6%. Różnica w cenie na aukcji między EcoBoostem a GT bywa mniejsza niż w Polsce."},
     {"slug": "ford-mustang-mach-e-z-usa", "nazwa": "Ford Mustang Mach-E", "wzor": r"MACH",
      "lead": "Mustang Mach-E to elektryczny SUV Forda. Auta elektryczne nie płacą akcyzy, co mocno obniża koszt sprowadzenia.",
@@ -304,6 +304,10 @@ for _m in MODELE:
     _m["faq"] = _j.get("faq") or _TEKSTY_JSON.get(_m["slug"].split("-")[1] + "_faq") or []
 
 
+BIERNIK = {"Ford Edge": "Forda Edge", "Ford Explorer": "Forda Explorera", "Ford Escape": "Forda Escape", "Ford Mustang": "Forda Mustanga",
+           "Ford Mustang Mach-E": "Forda Mustanga Mach-E", "Ford F-150": "Forda F-150", "Ford Bronco Sport": "Forda Bronco Sport", "Ford Fusion": "Forda Fusion"}
+
+
 def model_auta(a):
     return next((m for m in MODELE if re.search(m["wzor"], a["nazwa"].upper())), None)
 
@@ -358,9 +362,9 @@ DOMYSLNY_OBRAZ = None  # pierwsze zdjęcie z oferty – podgląd linku dla stron
 
 def strona(sciezka, tytul, opis, tresc, baza, aktywny=None, obraz=None, dane=(), skrypty=(), typ="website", wa_tekst="", indeksuj=True):
     """Cała strona: sciezka np. "auto/ford-edge-2019-ab12cd/" (względem głównej), baza = "../.." do zasobów."""
-    kanon = f'<link rel="canonical" href="{ADRES}/{sciezka}">\n<meta property="og:url" content="{ADRES}/{sciezka}">' if ADRES else ""
-    obraz = obraz or DOMYSLNY_OBRAZ
-    og_img = (f'<meta property="og:image" content="{ADRES}/{obraz}">\n<meta name="twitter:card" content="summary_large_image">' if ADRES and obraz
+    kanon = f'<link rel="canonical" href="{ADRES}/{sciezka}">\n<meta property="og:url" content="{ADRES}/{sciezka}">' if ADRES and indeksuj else ""
+    obraz = DOMYSLNY_OBRAZ if obraz is None else obraz
+    og_img = (f'<meta property="og:image" content="{obraz if str(obraz).startswith("http") else ADRES + "/" + obraz}">\n<meta name="twitter:card" content="summary_large_image">' if ADRES and obraz
               else '<meta name="twitter:card" content="summary">')
     menu = [("", "Oferta"), ("kalkulator-importu-z-usa/", "Kalkulator"), ("#zamowienie", "Na zamówienie"),
             ("#finansowanie", "Leasing"), ("#faq", "Pytania"), ("o-nas/", "O nas"), ("#kontakt", "Kontakt")]
@@ -478,7 +482,7 @@ def karta(a, baza, od_razu=False):
     <div><h3><a href="{link}">{e(a['nazwa'])}<span class="sr"> {a['rok']}{km}</span></a></h3><div class="spec">{" · ".join(x for x in [a['rok'], f"{a['przebieg']} tys. km" if a['przebieg'] else "", a['spec'].get('silnik', ''), "4x4" if "4x4" in a['spec'].get('naped', '') else ""] if x)}</div></div>
     <dl>{wiersz("Gdzie jest", a["gdzie"])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}</dl>
     {ceny(a) if a["status"] != "sprzedane" else '<div class="cena-tel">Sprzedane – sprowadzimy podobne</div>'}
-    <div class="actions"><a class="btn btn-line" href="{link}" aria-label="Zobacz {e(a['nazwa'])} {a['rok']}{km}">Zobacz auto</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={urllib.request.quote(f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}{km} {ADRES}/auto/{a['slug']}/")}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj</a></div>
+    <div class="actions"><a class="btn btn-line" href="{link}">Zobacz auto<span class="sr">: {e(a['nazwa'])} {a['rok']}{km}</span></a><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={urllib.request.quote(f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}{km} {ADRES}/auto/{a['slug']}/")}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj</a></div>
   </div>
 </article>"""
 
@@ -495,7 +499,7 @@ def wczytaj_licytacje():
     m = re.search(r"=\s*(\[.*\])\s*;", plik.read_text(encoding="utf-8"), re.S)
     dzis = datetime.date.today().isoformat()
     lista = [l for l in json.loads(m.group(1)) if not l.get("licytacja") or l["licytacja"] >= dzis] if m else []
-    return sorted(lista, key=lambda l: l.get("licytacja") or "9999")
+    return sorted(lista, key=lambda l: (l.get("marka") != "Ford", l.get("licytacja") or "9999"))  # najpierw Fordy
 
 
 def karta_licytacji(l, baza):
@@ -504,8 +508,9 @@ def karta_licytacji(l, baza):
     kiedy = f"{DNI[d.weekday()]} {d.day} {MIES[d.month - 1]}" if d else ""
     spec = " · ".join(x for x in [l.get("rok", ""), " ".join(x for x in [l.get("silnik", ""), f"{l['moc']} KM" if l.get("moc") else ""] if x), l.get("naped", "")] if x)
     km = f"{l['przebieg']} tys. km" if l.get("przebieg") else ""
-    wa = urllib.request.quote(f"Dzień dobry, pytam o okazję z licytacji: {nazwa} {l.get('wersja', '')} {l.get('rok', '')}, {km}, {l.get('lokalizacja', '')}" + (f", licytacja {kiedy}" if kiedy else ""))
-    foto = (f'<img src="{e(l["zdjecie"])}" alt="{e(nazwa)} {e(l.get("wersja", ""))} {e(l.get("rok", ""))} na aukcji w USA" loading="lazy" referrerpolicy="no-referrer" '
+    opis = ", ".join(x for x in [" ".join(x for x in [nazwa, l.get("wersja", ""), str(l.get("rok", ""))] if x), km, l.get("lokalizacja", ""), f"licytacja {kiedy}" if kiedy else ""] if x)
+    wa = urllib.request.quote(f"Dzień dobry, pytam o okazję z licytacji: {opis}")
+    foto = (f'<img src="{e(l["zdjecie"])}" alt="{e(" ".join(x for x in [nazwa, l.get("wersja", ""), str(l.get("rok", "")), km] if x))} na aukcji w USA" loading="lazy" referrerpolicy="no-referrer" '
             f'onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{{className:\'note\',textContent:\'Zdjęcia wyślemy na WhatsApp\'}}))">') if l.get("zdjecie") else '<span class="note">Zdjęcia wyślemy na WhatsApp</span>'
     return f"""<article class="car" data-licytacja="{e(l.get('licytacja', ''))}">
   <div class="photo">{foto}<div class="chipy"><span class="chip s-transport">Licytacja{(' · ' + kiedy) if kiedy else ''}</span></div></div>
@@ -518,11 +523,11 @@ def karta_licytacji(l, baza):
 </article>"""
 
 
-def co_zawiera_cena():
+def co_zawiera_cena(tylko_gotowe=False):
     return """<div class="dwie">
-  <div class="ramka"><h3>Do naprawy</h3><ul class="lista-ok">
+  {"" if tylko_gotowe else '''<div class="ramka"><h3>Do naprawy</h3><ul class="lista-ok">
     <li>auto kupione w USA i przywiezione do Polski</li><li>cło, akcyza i VAT zapłacone, auto odprawione</li>
-    <li>dokumenty z USA</li><li>stan jak na zdjęciach z aukcji – naprawiasz sam albo zlecasz nam</li></ul></div>
+    <li>dokumenty z USA</li><li>stan jak na zdjęciach z aukcji – naprawiasz sam albo zlecasz nam</li></ul></div>'''}
   <div class="ramka"><h3>Na gotowo</h3><ul class="lista-ok">
     <li>wszystko z ceny „do naprawy”</li><li>naprawa blacharsko-lakiernicza i wymiana uszkodzonych części</li>
     <li>przetłumaczone dokumenty i badanie techniczne</li><li>auto gotowe do rejestracji i jazdy</li></ul></div>
@@ -550,7 +555,7 @@ def sekcja_zamowienia(baza):
   <div class="ramka" style="margin-top:24px">
     <div class="zakladki" role="tablist">
       <button type="button" role="tab" id="t-szukam" aria-selected="true" aria-controls="f-szukam">Szukam auta</button>
-      <button type="button" role="tab" id="t-aukcja" aria-selected="false" aria-controls="f-aukcja" tabindex="-1">Mam link do aukcji</button></div>
+      <button type="button" role="tab" id="t-aukcja" aria-selected="false" aria-controls="f-aukcja">Mam link do aukcji</button></div>
     <div id="f-szukam" role="tabpanel" aria-labelledby="t-szukam">{formularz("szukam", baza, "Wyślij – oddzwonimy z propozycjami",
         '<label>Jakiego auta szukasz?<textarea data-tresc="" maxlength="1500" placeholder="Model, rocznik, budżet, kolor, wyposażenie…"></textarea></label>')}</div>
     <div id="f-aukcja" role="tabpanel" aria-labelledby="t-aukcja">{formularz("aukcja", baza, "Wyślij – wycenimy to auto",
@@ -584,7 +589,7 @@ def sekcja_opinii():
 
 def sekcja_modeli(baza):
     return f"""<section id="modele"><div class="sec-head"><h2>Popularne Fordy z USA</h2><p>Wersje, silniki i akcyza – co warto wiedzieć przed zakupem.</p></div>
-  <div class="modele">{"".join(f'<a href="{baza}{m["slug"]}/"><b>{m["nazwa"]} z USA</b><span>{", ".join(s[0] for s in m["silniki"][:2])}</span></a>' for m in MODELE)}</div></section>"""
+  <div class="modele">{"".join(f'<a href="{baza}{m["slug"]}/"><b>{m["nazwa"]} z USA</b><span>{m["silniki"][0][0]}, {male(m["silniki"][1][0])}</span></a>' for m in MODELE)}</div></section>"""
 
 
 # ---------- strony ----------
@@ -635,13 +640,13 @@ def glowna(auta, licytacje):
 def strona_auta(a, auta):
     baza = "../../"
     m = model_auta(a)
-    zdj = [{"url": f"{baza}zdjecia/{z['plik']}", "mini": f"{baza}zdjecia/{z['plik'].replace('.jpg', '-m.jpg')}", "podpis": z["podpis"]} for z in a["zdjecia"]]
+    zdj = [{"url": f"{baza}zdjecia/{z['plik']}", "mini": f"{baza}zdjecia/{z['plik'].replace('.jpg', '-m.jpg')}", "w": z.get("w", 1280), "mw": z.get("mw", 640), "podpis": z["podpis"]} for z in a["zdjecia"]]
     z0 = a["zdjecia"][0] if a["zdjecia"] else {}
     if zdj:
         gal = f"""<div class="galeria" data-zdjecia="{e(json.dumps(zdj, ensure_ascii=False))}">
   <button class="glowne" aria-label="Powiększ zdjęcie"><img src="{zdj[0]['url']}" srcset="{zdj[0]['mini']} {z0.get('mw', 640)}w, {zdj[0]['url']} {z0.get('w', 1280)}w" sizes="(max-width: 900px) 100vw, 60vw" alt="{e(a['nazwa'])} {a['rok']} – {male(zdj[0]['podpis'] or 'zdjęcie')} 1" width="{z0.get('w', 1280)}" height="{z0.get('h', 960)}" fetchpriority="high">{f'<span class="n">1 / {len(zdj)}</span>' if len(zdj) > 1 else ''}</button>
   <figcaption>{e(zdj[0]['podpis'])}</figcaption>
-  <div class="miniatury">{"".join(f'<button aria-label="Zdjęcie {i + 1}" aria-current="{str(i == 0).lower()}"><img src="{baza}zdjecia/{z["plik"].replace(".jpg", "-t.jpg")}" alt="{e(a["nazwa"])} {a["rok"]} – {e(male(z["podpis"] or "zdjęcie"))} {i + 1}" width="{z.get("tw", 240)}" height="{z.get("th", 180)}" loading="lazy"></button>' for i, z in enumerate(a["zdjecia"]))}</div>
+  <div class="miniatury">{"".join(f'<button aria-label="Zdjęcie {i + 1}" aria-current="{str(i == 0).lower()}"><img src="{baza}zdjecia/{z["plik"].replace(".jpg", "-t.jpg")}" alt="{e(a["nazwa"])} {a["rok"]}{f", {a['przebieg']} tys. km" if a["przebieg"] else ""} – {e(male(z["podpis"] or "zdjęcie"))} {i + 1}" width="{z.get("tw", 240)}" height="{z.get("th", 180)}" loading="lazy"></button>' for i, z in enumerate(a["zdjecia"]))}</div>
 </div>
 <dialog id="powiekszenie" aria-label="Zdjęcia"><div class="dlg-pasek"><span class="licznik" aria-live="polite"></span><span><button class="btn" data-poprz aria-label="Poprzednie">‹</button> <button class="btn" data-nast aria-label="Następne">›</button> <button class="btn" data-zamknij>Zamknij</button></span></div><img alt=""></dialog>"""
     else:
@@ -693,17 +698,17 @@ def strona_auta(a, auta):
        formularz("powiadom" if w_drodze else "auto", baza, "Powiadomcie mnie" if w_drodze else "Proszę o telefon", "" if w_drodze else '<label>Pytanie<textarea data-tresc="" maxlength="1000"></textarea></label>', auto_id=a["id"],
                  dzieki="Dziękujemy! Zadzwonimy, gdy auto będzie w Polsce." if w_drodze else None)}</div>
   </section>
-  <section><div class="sec-head"><h2>Co zawiera cena</h2></div>{co_zawiera_cena()}</section>
+  <section><div class="sec-head"><h2>Co zawiera cena</h2></div>{co_zawiera_cena(tylko_gotowe=not a["do_naprawy"])}</section>
   {f'<section><div class="sec-head"><h2>Inne nasze auta</h2><p><a href="{baza}">Cała oferta</a></p></div><div class="grid">{"".join(karta(x, baza) for x in inne)}</div></section>' if inne else ''}
 </main>"""
     dostepnosc = "https://schema.org/SoldOut" if sprzedane else "https://schema.org/InStock" if a["status"] == "na-miejscu" else "https://schema.org/PreOrder"
     # Google: Car nie jest automatycznie Product – oba typy, żeby cena mogła się pokazać w wynikach
     car = {"@context": "https://schema.org", "@type": ["Car", "Product"], "name": f"{a['nazwa']} {a['rok']}", "brand": {"@type": "Brand", "name": a["nazwa"].split()[0]},
            "vehicleModelDate": a["rok"], "itemCondition": "https://schema.org/UsedCondition", "description": " ".join(opis),
-           **({"model": a["nazwa"].split()[1]} if len(a["nazwa"].split()) > 1 else {}),
-           **({"vehicleConfiguration": " ".join(a["nazwa"].split()[2:])} if len(a["nazwa"].split()) > 2 else {}),
+           **({"model": m["nazwa"].removeprefix("Ford ")} if m else {}),
+           **({"vehicleConfiguration": a["nazwa"][len(m["nazwa"]):].strip()} if m and a["nazwa"].startswith(m["nazwa"]) and len(a["nazwa"]) > len(m["nazwa"]) else {}),
            **({"vehicleEngine": {"@type": "EngineSpecification", "name": sp["silnik"], **({"fuelType": sp["paliwo"]} if sp.get("paliwo") else {})}} if sp.get("silnik") else {}),
-           **({"driveWheelConfiguration": "https://schema.org/AllWheelDriveConfiguration" if "4x4" in sp["naped"] else "https://schema.org/FrontWheelDriveConfiguration" if "przednie" in sp["naped"] else "https://schema.org/RearWheelDriveConfiguration"} if sp.get("naped") else {}),
+           **({"driveWheelConfiguration": "https://schema.org/AllWheelDriveConfiguration" if "4x4" in sp["naped"] else "https://schema.org/FrontWheelDriveConfiguration" if "przednie" in sp["naped"] else "https://schema.org/RearWheelDriveConfiguration"} if sp.get("naped") and any(x in sp["naped"] for x in ("4x4", "przednie", "tylne")) else {}),
            **({"vehicleTransmission": sp["skrzynia"]} if sp.get("skrzynia") else {}), **({"bodyType": sp["nadwozie"]} if sp.get("nadwozie") else {})}
     if a["przebieg"]:
         car["mileageFromOdometer"] = {"@type": "QuantitativeValue", "value": a["przebieg"] * 1000, "unitCode": "KMT"}
@@ -712,7 +717,8 @@ def strona_auta(a, auta):
     if a["cena"] or a["do_naprawy"]:
         ceny_auta = [c for c in (a["do_naprawy"], a["cena"]) if c]
         car["offers"] = {"@type": "AggregateOffer", "lowPrice": min(ceny_auta), "highPrice": max(ceny_auta), "offerCount": len(ceny_auta)} if len(ceny_auta) > 1 else {"@type": "Offer", "price": ceny_auta[0]}
-        car["offers"] |= {"priceCurrency": "PLN", "availability": dostepnosc, "seller": {"@id": ADRES + "/#firma"} if ADRES else sprzedawca(),
+        car["offers"] |= {"priceCurrency": "PLN", "availability": dostepnosc, "seller": {"@id": ADRES + "/#firma", "@type": "AutoDealer", "name": "Fordy z USA"} if ADRES else sprzedawca(),
+                         "priceValidUntil": (datetime.date.today() + datetime.timedelta(days=30)).isoformat(),
                          **({"url": f"{ADRES}/auto/{a['slug']}/"} if ADRES else {})}
     okruszki = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, **({"item": f"{ADRES}/{u}"} if ADRES else {})}
@@ -725,7 +731,7 @@ def strona_auta(a, auta):
 
 
 PODOBNE = {"ford-edge-z-usa": ["ford-explorer-z-usa", "ford-escape-z-usa"], "ford-explorer-z-usa": ["ford-edge-z-usa", "ford-f-150-z-usa"],
-           "ford-escape-z-usa": ["ford-bronco-sport-z-usa", "ford-edge-z-usa"], "ford-bronco-sport-z-usa": ["ford-escape-z-usa", "ford-edge-z-usa"],
+           "ford-escape-z-usa": ["ford-bronco-sport-z-usa", "ford-fusion-z-usa"], "ford-bronco-sport-z-usa": ["ford-escape-z-usa", "ford-edge-z-usa"],
            "ford-mustang-z-usa": ["ford-mustang-mach-e-z-usa", "ford-f-150-z-usa"], "ford-mustang-mach-e-z-usa": ["ford-mustang-z-usa", "ford-escape-z-usa"],
            "ford-f-150-z-usa": ["ford-explorer-z-usa", "ford-mustang-z-usa"], "ford-fusion-z-usa": ["ford-escape-z-usa", "ford-edge-z-usa"]}
 
@@ -743,7 +749,7 @@ def strona_modelu(m, auta, licytacje=()):
     tabela = "".join(f"<tr><td>{e(s)}</td><td>{e(k)}</td><td>{e(ak)}</td></tr>" for s, k, ak in m["silniki"])
     faq = [
         (f"Ile kosztuje {m['nazwa']} z USA?",
-         f"<p>Koszt to cena na aukcji plus opłaty aukcyjne, transport, cło 10%, akcyza i VAT 23%. Akcyza zależy od silnika – patrz tabela wyżej. Dokładną kwotę dla konkretnego egzemplarza policzysz w <a href=\"{{baza}}kalkulator-importu-z-usa/\">kalkulatorze importu</a> albo podamy ją przed licytacją.</p>"),
+         f"<p>Koszt to cena na aukcji plus opłaty aukcyjne, transport, cło {'(10% jako osobowy, 22% gdy odprawiony jako ciężarowy)' if 'F-150' in m['nazwa'] else '10%'}, akcyza i VAT 23%. Akcyza zależy od silnika – patrz tabela wyżej. Dokładną kwotę dla konkretnego egzemplarza policzysz w <a href=\"{{baza}}kalkulator-importu-z-usa/\">kalkulatorze importu</a> albo podamy ją przed licytacją.</p>"),
     ] + [(x["q"], x["a"].replace("{", "{{").replace("}", "}}")) for x in m.get("faq", [])]  # pytania tylko o ten model (bez powtórzeń między stronami)
     tresc = f"""<main class="wrap" id="tresc">
   <nav class="okruszki" aria-label="Ścieżka"><a href="{baza}">Oferta</a> › {m['nazwa']} z USA</nav>
@@ -766,12 +772,12 @@ def strona_modelu(m, auta, licytacje=()):
       {formularz("szukam", baza, "Znajdźcie mi to auto", f'<label>Rocznik, wersja, budżet<textarea data-tresc="{e(m["nazwa"])}" maxlength="1500" placeholder="np. 2019–2021, AWD, do 120 tys. zł"></textarea></label>',
                  dzieki="Dziękujemy! Oddzwonimy z propozycjami aut z aukcji.")}</div>
   </section>
-  <section><div class="sec-head"><h2>Pytania o {m['nazwa']} z USA</h2></div>{faq_html(baza, faq)}</section>
+  <section><div class="sec-head"><h2>Pytania o {BIERNIK.get(m['nazwa'], m['nazwa'])} z USA</h2></div>{faq_html(baza, faq)}</section>
 </main>"""
     tresc = tresc.replace("</main>", f'<section><div class="sec-head"><h2>Podobne modele</h2></div><div class="modele">{"".join(f"<a href=\"{baza}{x["slug"]}/\"><b>{x["nazwa"]} z USA</b><span>{", ".join(s[0] for s in x["silniki"][:2])}</span></a>" for x in podobne)}</div></section>\n</main>') if podobne else tresc
     return strona(f"{m['slug']}/", f"{m['nazwa']} z USA – ceny, oferta, na zamówienie",
-                  f"{m['nazwa']} sprowadzony z USA: auta na miejscu i w drodze, wersje i silniki, akcyza, koszt importu. {m['lead']}",
-                  tresc, baza, obraz=next((f"zdjecia/{a['zdjecia'][0]['plik']}" for a in moje if a["zdjecia"]), None), dane=[faq_ld([(p, o.replace("{{baza}}", "")) for p, o in faq])])
+                  (f"{m['nazwa']} z USA: {len(moje)} w ofercie, " if moje else f"{m['nazwa']} z USA na zamówienie: ") + f"wersje i silniki, akcyza, koszt importu. {m['lead']}",
+                  tresc, baza, obraz=next((f"zdjecia/{a['zdjecia'][0]['plik']}" for a in moje if a["zdjecia"]), None) or next((l["zdjecie"] for l in okazje if l.get("zdjecie")), False), dane=[faq_ld([(p, o.replace("{{baza}}", "")) for p, o in faq])])
 
 
 def strona_kalkulatora():
@@ -797,7 +803,8 @@ def strona_kalkulatora():
         <label>Silnik<select name="akcyza">{"".join(f'<option value="{v}">{n}</option>' for v, n in akcyzy)}</select></label></div>
       <label>Kurs dolara (NBP)<input name="kurs" inputmode="decimal"></label>
     </form>
-    <div class="ramka" id="kalk-wynik" aria-live="polite"><noscript><p>Kalkulator działa z włączonym JavaScriptem – albo zadzwoń: {FIRMA['tel_ladny']}, policzymy za Ciebie.</p></noscript></div>
+    <p class="sr" id="kalk-suma" aria-live="polite"></p>
+    <div class="ramka" id="kalk-wynik"><noscript><p>Kalkulator działa z włączonym JavaScriptem – albo zadzwoń: {FIRMA['tel_ladny']}, policzymy za Ciebie.</p></noscript></div>
   </div>
   <section class="tekst">
     <h2>Z czego składa się koszt auta z USA</h2>
@@ -825,7 +832,7 @@ def strona_kalkulatora():
   </section>
   <section><div class="sec-head"><h2>Jak liczymy</h2></div>{faq_html(baza, faq)}</section>
 </main>"""
-    return strona("kalkulator-importu-z-usa/", "Kalkulator importu auta z USA – cło, akcyza, VAT, transport | Fordy z USA",
+    return strona("kalkulator-importu-z-usa/", "Kalkulator importu auta z USA – cło, akcyza, VAT",
                   "Darmowy kalkulator kosztów sprowadzenia auta z USA z aukcji Copart i IAAI: opłaty aukcyjne, transport do Gdyni, cło, akcyza, VAT i odprawa.",
                   tresc, baza, aktywny="kalkulator-importu-z-usa/", dane=[faq_ld(faq)], skrypty=["obliczenia.js", "kalkulator-dane.js"])
 
@@ -849,7 +856,7 @@ def strona_o_nas():
     Otwarte: {FIRMA['godziny']}. Auta na miejscu można obejrzeć po wcześniejszym umówieniu się.</p>
   <p>Kontakt: {FIRMA['osoba']}, <a href="tel:{FIRMA['tel']}">{FIRMA['tel_ladny']}</a>, <a href="{FIRMA['fb']}" target="_blank" rel="noopener">Facebook</a>.</p>
 </section></main>"""
-    return strona("o-nas/", "O nas – Fordy z USA, import aut z USA, Ośno k. Aleksandrowa Kujawskiego",
+    return strona("o-nas/", "O nas – Fordy z USA, Ośno k. Aleksandrowa Kujawskiego",
                   "Fordy z USA sp. z o.o. – sprowadzamy auta z aukcji Copart i IAAI, naprawiamy i sprzedajemy na fakturę VAT. Ośno 48F, 87-700 Ośno.",
                   tresc, baza, aktywny="o-nas/", dane=[{"@context": "https://schema.org", **sprzedawca()}])
 
