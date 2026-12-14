@@ -295,8 +295,13 @@ TEKSTY_MODELI = {
   w Polsce są proste. 2.0 EcoBoost z AWD jest mocniejszy od większości Kug sprzedawanych w Europie.</p>
 """,
 }
+# Opisy i pytania pozostałych modeli (Mustang, F-150, Bronco Sport, Fusion, Mach-E) oraz pytania do Edge/Explorera/Escape:
+# zrodla/teksty_modeli.json (napisane i sprawdzone 2026-12-14; klucze = slug modelu, edge_faq/explorer_faq/escape_faq).
+_TEKSTY_JSON = json.loads((ZRODLA / "teksty_modeli.json").read_text(encoding="utf-8")) if (ZRODLA / "teksty_modeli.json").exists() else {}
 for _m in MODELE:
-    _m["tekst"] = TEKSTY_MODELI.get(_m["slug"], "")
+    _j = _TEKSTY_JSON.get(_m["slug"]) or {}
+    _m["tekst"] = TEKSTY_MODELI.get(_m["slug"]) or _j.get("tekst", "")
+    _m["faq"] = _j.get("faq") or _TEKSTY_JSON.get(_m["slug"].split("-")[1] + "_faq") or []
 
 
 def model_auta(a):
@@ -739,11 +744,7 @@ def strona_modelu(m, auta, licytacje=()):
     faq = [
         (f"Ile kosztuje {m['nazwa']} z USA?",
          f"<p>Koszt to cena na aukcji plus opłaty aukcyjne, transport, cło 10%, akcyza i VAT 23%. Akcyza zależy od silnika – patrz tabela wyżej. Dokładną kwotę dla konkretnego egzemplarza policzysz w <a href=\"{{baza}}kalkulator-importu-z-usa/\">kalkulatorze importu</a> albo podamy ją przed licytacją.</p>"),
-        (f"Jak długo czeka się na {m['nazwa']} z USA?",
-         "<p>Od licytacji do odbioru w Polsce zwykle 6–10 tygodni. Auta z naszej oferty w transporcie mają podaną przewidywaną datę przyjazdu.</p>"),
-        (f"Czy {m['nazwa']} z USA ma dokumenty do rejestracji w Polsce?",
-         "<p>Tak. Auto ma amerykański tytuł własności, który tłumaczymy; po odprawie, badaniu technicznym i opłaceniu akcyzy rejestrujesz je jak każde auto sprowadzone z zagranicy.</p>"),
-    ]
+    ] + [(x["q"], x["a"].replace("{", "{{").replace("}", "}}")) for x in m.get("faq", [])]  # pytania tylko o ten model (bez powtórzeń między stronami)
     tresc = f"""<main class="wrap" id="tresc">
   <nav class="okruszki" aria-label="Ścieżka"><a href="{baza}">Oferta</a> › {m['nazwa']} z USA</nav>
   <section style="padding-top:18px"><h1 style="font-size:clamp(2.4rem,6vw,3.8rem);text-transform:uppercase">{m['nazwa']} z USA</h1>
