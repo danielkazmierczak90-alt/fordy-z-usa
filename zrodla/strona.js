@@ -25,23 +25,33 @@ if (galeria) {
   const zdj = JSON.parse(galeria.dataset.zdjecia);
   let nr = 0;
   const dlg = $("#powiekszenie");
+  const glowne = $(".glowne img", galeria), licznik = $(".glowne .n", galeria);
   const pokaz = i => {
     nr = (i + zdj.length) % zdj.length;
-    $(".glowne img", galeria).src = zdj[nr].url;
+    const alt = $$(".miniatury img", galeria)[nr].alt;
+    glowne.srcset = `${zdj[nr].mini} 640w, ${zdj[nr].url} 1280w`; glowne.src = zdj[nr].url; glowne.alt = alt;
+    if (licznik) licznik.textContent = `${nr + 1} / ${zdj.length}`;
     $("figcaption", galeria).textContent = zdj[nr].podpis;
     $$(".miniatury button", galeria).forEach((b, j) => b.setAttribute("aria-current", String(j === nr)));
-    if (dlg.open) { $("img", dlg).src = zdj[nr].url; $(".licznik", dlg).textContent = `${nr + 1} / ${zdj.length}`; }
+    if (dlg.open) { $("img", dlg).src = zdj[nr].url; $("img", dlg).alt = alt; $(".licznik", dlg).textContent = `${nr + 1} / ${zdj.length}`; }
   };
   $$(".miniatury button", galeria).forEach((b, j) => b.addEventListener("click", () => pokaz(j)));
-  $(".glowne", galeria).addEventListener("click", () => { dlg.showModal(); pokaz(nr); });
+  let przesunieto = false;
+  $(".glowne", galeria).addEventListener("click", () => { if (przesunieto) { przesunieto = false; return; } dlg.showModal(); pokaz(nr); });
   $("[data-poprz]", dlg).addEventListener("click", () => pokaz(nr - 1));
   $("[data-nast]", dlg).addEventListener("click", () => pokaz(nr + 1));
   $("[data-zamknij]", dlg).addEventListener("click", () => dlg.close());
   dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener("keydown", e => { if (e.key === "ArrowLeft") pokaz(nr - 1); if (e.key === "ArrowRight") pokaz(nr + 1); });
-  let x0 = null;  // przesuwanie palcem
-  dlg.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  dlg.addEventListener("touchend", e => { if (x0 == null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) pokaz(nr + (d < 0 ? 1 : -1)); x0 = null; });
+  for (const el of [dlg, $(".glowne", galeria)]) {  // przesuwanie palcem: w powiększeniu i na zdjęciu głównym
+    let x0 = null;
+    el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener("touchend", e => {
+      if (x0 == null) return;
+      const d = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(d) > 50) { pokaz(nr + (d < 0 ? 1 : -1)); if (el !== dlg) przesunieto = true; }
+    });
+  }
 }
 
 // udostępnianie linku do auta (telefon: menu systemu, komputer: kopiuj)
@@ -55,24 +65,43 @@ for (const b of $$("[data-udostepnij]")) b.addEventListener("click", async () =>
 
 // ---------- formularze ----------
 // <form data-typ="szukam|aukcja|oddzwon|powiadom|finansowanie|auto" data-auto="id?">: pola imie, telefon, reszta → treść.
-for (const z of $$(".zakladki")) z.addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  for (const x of $$("button", z)) { x.setAttribute("aria-selected", String(x === b)); $("#" + x.getAttribute("aria-controls")).hidden = x !== b; }
-});
+for (const fs of $$("fieldset.f-pola")) fs.disabled = false;  // bez JS formularz nic by nie wysłał (pola zostają wyłączone)
+for (const z of $$(".zakladki")) {
+  const karty = $$("button", z);
+  const wybierz = b => {
+    for (const x of karty) {
+      x.setAttribute("aria-selected", String(x === b)); x.tabIndex = x === b ? 0 : -1;
+      $("#" + x.getAttribute("aria-controls")).hidden = x !== b;
+    }
+  };
+  wybierz(karty.find(x => x.getAttribute("aria-selected") === "true") || karty[0]);
+  z.addEventListener("click", e => { const b = e.target.closest("button"); if (b) wybierz(b); });
+  z.addEventListener("keydown", e => {
+    if (!/^Arrow(Left|Right)$/.test(e.key)) return;
+    const n = karty[(karty.indexOf(document.activeElement) + (e.key === "ArrowRight" ? 1 : -1) + karty.length) % karty.length];
+    n.focus(); wybierz(n);
+  });
+}
+for (const el of $$("[aria-invalid]")) el.removeAttribute("aria-invalid");
+document.addEventListener("input", e => { if (e.target.getAttribute && e.target.getAttribute("aria-invalid")) e.target.removeAttribute("aria-invalid"); });
 for (const f of $$("form[data-typ]")) f.addEventListener("submit", async e => {
   e.preventDefault();
   const wynik = $(".wynik", f), przycisk = $("button[type=submit]", f);
   if (f.elements.www && f.elements.www.value) { wynik.className = "wynik ok"; wynik.textContent = "Dziękujemy!"; f.reset(); return; }  // pułapka na boty
+  for (const el of $$("[data-link]", f)) if (el.value.trim() && !/^https?:\/\//i.test(el.value.trim())) el.value = "https://" + el.value.trim();
   const tresc = $$("[data-tresc]", f).filter(el => el.value.trim()).map(el => (el.dataset.tresc ? el.dataset.tresc + ": " : "") + el.value.trim()).join("\n");
   const cyfry = f.elements.telefon.value.replace(/\D/g, "");
-  if (cyfry.length < 9) { wynik.className = "wynik blad"; wynik.textContent = "Podaj numer telefonu (9 cyfr)."; return; }
+  if (cyfry.length < 9) {
+    wynik.className = "wynik blad"; wynik.textContent = "Podaj numer telefonu (9 cyfr).";
+    f.elements.telefon.setAttribute("aria-invalid", "true"); f.elements.telefon.focus(); return;
+  }
   przycisk.disabled = true; wynik.className = "wynik"; wynik.textContent = "Wysyłam…";
   try {
     const odp = await fetch(SUPA_URL + "/rest/v1/rpc/wyslij_zapytanie", {
       method: "POST", headers: { apikey: SUPA_KEY, Authorization: "Bearer " + SUPA_KEY, "Content-Type": "application/json" },
       body: JSON.stringify({ typ: f.dataset.typ, telefon: f.elements.telefon.value, imie: f.elements.imie ? f.elements.imie.value : null,
-                             tresc: tresc || null, auto_id: f.dataset.auto || null }) });
+                             tresc: tresc || null, auto_id: f.dataset.auto || null }),
+      signal: AbortSignal.timeout ? AbortSignal.timeout(15000) : undefined });
     if (!odp.ok) throw new Error(odp.status);
     wynik.className = "wynik ok"; wynik.textContent = f.dataset.dzieki || "Dziękujemy! Oddzwonimy najszybciej, jak to możliwe.";
     f.reset();
@@ -98,10 +127,13 @@ if (kalk && typeof KALK !== "undefined") {
   const przelicz = () => {
     const wyn = $("#kalk-wynik");
     const cena = Math.max(0, parseFloat(pole("cena").value) || 0), kurs = parseFloat(String(pole("kurs").value).replace(",", ".")) || 0;
-    const p = KALK.placowki[pole("aukcja").value].find(x => x[0] === pole("placowka").value.trim());
-    const transport = p ? p[typy[pole("typ").value]] : null;
+    const lista = KALK.placowki[pole("aukcja").value], kol = typy[pole("typ").value];
+    const p = lista.find(x => x[0].toLowerCase() === pole("placowka").value.trim().toLowerCase());
+    // bez wybranej placówki: mediana transportu ze wszystkich placówek (oznaczona jako przybliżona)
+    const mediana = (() => { const t = lista.map(x => x[kol]).filter(x => x != null).sort((a, b) => a - b); return t[Math.floor(t.length / 2)]; })();
+    const transport = p ? p[kol] : mediana;
     if (!cena || !kurs || transport == null) {
-      wyn.innerHTML = `<p class="muted">${!cena ? "Wpisz cenę auta na aukcji." : !p ? "Wybierz placówkę aukcji z listy (miasto i stan, np. „Atlanta East - Georgia”)." : transport == null ? "Dla tej placówki i typu auta nie mamy ceny transportu – zadzwoń, wycenimy." : "Wpisz kurs dolara."}</p>`;
+      wyn.innerHTML = `<p class="muted">${!cena ? "Wpisz cenę auta na aukcji." : transport == null ? "Dla tej placówki i typu auta nie mamy ceny transportu – zadzwoń, wycenimy." : "Wpisz kurs dolara."}</p>`;
       return;
     }
     const oplaty = oplatyAukcyjne(KALK.oplaty[pole("aukcja").value], cena, "live");
@@ -113,7 +145,7 @@ if (kalk && typeof KALK !== "undefined") {
     wyn.innerHTML = `<table class="tabela"><tr><th>Pozycja</th><th>Kwota</th></tr>
       ${w("Cena auta na aukcji", cena, "$")}
       ${w("Opłaty aukcyjne i obsługa dilera w USA", sumaOplat + DILER + KLIENT.oplaty, "$")}
-      ${w("Transport do portu w USA i statkiem do Gdyni", transport + KLIENT.transport, "$")}
+      ${w(p ? "Transport do portu w USA i statkiem do Gdyni" : "Transport do Gdyni (przybliżony – wybierz placówkę)", transport + KLIENT.transport, "$")}
       ${w(`Razem w USA (kurs ${kurs.toFixed(4)} zł)`, t.usaPln)}
       ${w("Cło 10%", t.clo)}
       ${w("Akcyza", t.akcyza)}
@@ -124,7 +156,9 @@ if (kalk && typeof KALK !== "undefined") {
     </table>
     <div class="suma"><span>Razem, auto pod domem</span><b>${zl(t.razemZVat)} zł</b></div>
     <p class="muted" style="font-size:.88rem">Szacunek dla auta w stanie z aukcji (bez naprawy). Opłaty aukcyjne wg cenników Copart/IAAI, kurs NBP + 2 gr.
-      Dokładną wycenę konkretnego auta dostaniesz od nas przed licytacją.</p>`;
+      Dokładną wycenę konkretnego auta dostaniesz od nas przed licytacją.</p>
+    <div class="actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/48736768158?text=${encodeURIComponent(`Dzień dobry, policzyłem w kalkulatorze: ${pole("aukcja").value === "iaai" ? "IAAI" : "Copart"}, ${zl(cena)} $${p ? ", " + p[0] : ""} – ok. ${zl(t.razemZVat)} zł pod domem. Proszę o dokładną wycenę.`)}">Wyślij nam – policzymy dokładnie</a>
+      <a class="btn btn-line" href="../#zamowienie">Znajdźcie mi auto</a></div>`;
   };
   kalk.addEventListener("input", przelicz);
   pole("aukcja").addEventListener("change", () => { pole("placowka").value = ""; wypelnijPlacowki(); przelicz(); });
@@ -132,33 +166,19 @@ if (kalk && typeof KALK !== "undefined") {
   przelicz();
 }
 
-// ---------- okazje z licytacji (strona główna, licytacje.js z obserwowanych Copart/IAAI) ----------
-const okazje = $("#licytacje-lista");
-if (okazje) {
-  const dzis = new Date().toISOString().slice(0, 10);
-  const akt = (typeof LICYTACJE !== "undefined" ? LICYTACJE : []).filter(l => !l.licytacja || l.licytacja >= dzis)
-    .sort((a, b) => (a.licytacja || "9999").localeCompare(b.licytacja || "9999"));
-  // pierwsze 6 (najbliższe licytacje), reszta po kliknięciu – na telefonie 16 kart to kilka metrów przewijania
-  const NA_START = 6;
-  if (akt.length) okazje.innerHTML = akt.map((l, i) => {
-    const data = l.licytacja ? new Date(l.licytacja + "T12:00").toLocaleDateString("pl-PL", { weekday: "short", day: "numeric", month: "short" }) : "";
-    const nazwa = `${l.marka || ""} ${l.model || ""}`.trim();
-    const spec = [l.rok, [l.silnik, l.moc ? l.moc + " KM" : ""].filter(Boolean).join(" "), l.naped].filter(Boolean).join(" · ");
-    const wiersz = (t, v) => v ? `<dt>${t}</dt><dd>${esc(v)}</dd>` : "";
-    return `<article class="car"${i >= NA_START ? " hidden" : ""}>
-      <div class="photo">${l.zdjecie ? `<img src="${esc(l.zdjecie)}" alt="${esc(nazwa)} ${esc(l.rok)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div class="chipy"><span class="chip s-transport">Licytacja${data ? " · " + esc(data) : ""}</span></div></div>
-      <div class="car-body">
-        <div><h3>${esc(nazwa)} <span class="muted">${esc(l.wersja)}</span></h3><div class="spec">${esc(spec)}</div></div>
-        <dl>${wiersz("Przebieg", l.przebieg ? l.przebieg + " tys. km" : "")}${wiersz("Uszkodzenie", l.uszkodzenie)}${wiersz("Stan", l.stan)}${wiersz("Lokalizacja", l.lokalizacja)}</dl>
-        ${l.cena ? `<div class="ceny"><div class="cena"><span>Pod domem</span><b>${esc(l.cena)}</b></div><small>szacunkowo, pod domem: z akcyzą, wszystkimi opłatami i naszą prowizją</small></div>` : `<div class="cena-tel">Cena na telefon</div>`}
-        <div class="actions"><a class="btn btn-primary" href="tel:${TEL}">Zadzwoń</a><a class="btn btn-line" href="https://wa.me/48736768158?text=${encodeURIComponent(`Dzień dobry, pytam o okazję z licytacji: ${nazwa} ${l.rok || ""}${data ? ", licytacja " + data : ""}`)}" target="_blank" rel="noopener">Zapytaj</a></div>
-      </div></article>`;
-  }).join("");
-  if (akt.length > NA_START) {
-    const b = document.createElement("button");
-    b.className = "btn btn-line"; b.type = "button"; b.style.marginTop = "14px";
-    b.textContent = `Pokaż wszystkie (${akt.length})`;
-    b.addEventListener("click", () => { for (const k of $$(".car[hidden]", okazje)) k.hidden = false; b.remove(); });
-    okazje.after(b);
-  }
+// ---------- okazje z licytacji (karty w HTML z zbuduj.py; strona przebudowuje się co godzinę) ----------
+// Ukrywa licytacje, które już się odbyły (data lokalna), i pokazuje najwyżej data-limit kart z przyciskiem „Pokaż wszystkie”.
+const dzis = new Date().toLocaleDateString("sv-SE");
+for (const siatka of $$(".grid[data-limit]")) {
+  const karty = $$(".car[data-licytacja]", siatka);
+  for (const k of karty) if (k.dataset.licytacja && k.dataset.licytacja < dzis) k.remove();
+  const zostaly = $$(".car", siatka), limit = +siatka.dataset.limit;
+  if (!zostaly.length) { siatka.closest("section").hidden = true; continue; }
+  if (zostaly.length <= limit) continue;
+  zostaly.forEach((k, i) => { k.hidden = i >= limit; });
+  const b = document.createElement("button");
+  b.className = "btn btn-line"; b.type = "button"; b.style.marginTop = "14px";
+  b.textContent = `Pokaż wszystkie (${zostaly.length})`;
+  b.addEventListener("click", () => { for (const k of zostaly) k.hidden = false; b.remove(); });
+  siatka.after(b);
 }
