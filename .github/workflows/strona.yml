@@ -18,9 +18,6 @@ concurrency:
 jobs:
   buduj:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.publikacja.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,5 +34,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: www
+  # osobne zadanie (wzorzec GitHuba): publikacja w tym samym zadaniu co wysyłka czasem nie widziała jeszcze paczki
+  publikuj:
+    needs: buduj
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publikacja.outputs.page_url }}
+    steps:
       - id: publikacja
         uses: actions/deploy-pages@v4
