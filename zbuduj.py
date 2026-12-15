@@ -535,8 +535,30 @@ def co_zawiera_cena(tylko_gotowe=False):
     na_gotowo = ('<div class="ramka"><h3>Na gotowo</h3><ul class="lista-ok">'
                  + (baza_ceny if tylko_gotowe else "<li>wszystko z ceny „do naprawy”</li>")
                  + "<li>naprawa blacharsko-lakiernicza i wymiana uszkodzonych części</li>"
+                   "<li>modyfikacje pod Europę i pełny serwis eksploatacyjny</li>"
                    "<li>przetłumaczone dokumenty i badanie techniczne</li><li>auto gotowe do rejestracji i jazdy</li></ul></div>")
     return f'<div class="dwie">{"" if tylko_gotowe else do_naprawy}{na_gotowo}</div>'
+
+
+# Pakiet przy cenie „na gotowo” – jak w postach z realizacji (Edge ST-Line 2023, 2026-12); ostatnia ramka: opieka nad klientem.
+PAKIET = [
+    ("Modyfikacje i dostosowanie do Europy", ["spolszczenie radia i licznika", "odblokowanie wszystkich pasm radiowych",
+     "dołożenie tylnego światła przeciwmgielnego", "zakodowanie drugiego kluczyka",
+     "tarcza prędkościomierza tylko w km/h", "odczyt kodu do zamka szyfrowego w drzwiach"]),
+    ("Serwis eksploatacyjny", ["wymiana oleju w silniku, skrzyni biegów i tylnym moście", "nowe filtry: oleju, powietrza i kabinowy",
+     "serwis klimatyzacji", "kompleksowy serwis układu hamulcowego"]),
+    ("Zaopiekujemy się Tobą", ["przed wydaniem sprawdzamy auto komputerem diagnostycznym i jedziemy nim próbnie",
+     "oddajemy auto wypolerowane, z wyczyszczonym wnętrzem", "przy odbiorze pokazujemy, jak obsługiwać auto i ustawić je pod siebie",
+     "po zakupie jesteśmy pod telefonem – doradzimy w sprawie serwisu i części"]),
+]
+
+
+def pakiet_na_gotowo(a):
+    awd = "4x4" in (a["spec"].get("naped") or "") or not a["spec"].get("naped")
+    return ('<section><div class="sec-head"><h2>W cenie na gotowo: modyfikacje i serwis</h2>'
+            "<p>Auto odbierasz gotowe do jazdy w Polsce – bez dokładania pieniędzy na start.</p></div><div class=\"dwie\">"
+            + "".join(f'<div class="ramka"><h3>{t}</h3><ul class="lista-ok">{"".join(f"<li>{x if awd else x.replace(', skrzyni biegów i tylnym moście', ' i skrzyni biegów')}</li>" for x in lista)}</ul></div>' for t, lista in PAKIET)
+            + "</div></section>")
 
 
 def faq_html(baza, lista=FAQ):
@@ -704,6 +726,7 @@ def strona_auta(a, auta):
                  dzieki="Dziękujemy! Zadzwonimy, gdy auto będzie w Polsce." if w_drodze else None)}</div>
   </section>
   <section><div class="sec-head"><h2>Co zawiera cena</h2></div>{co_zawiera_cena(tylko_gotowe=not a["do_naprawy"])}</section>
+  {"" if sprzedane else pakiet_na_gotowo(a)}
   {f'<section><div class="sec-head"><h2>Inne nasze auta</h2><p><a href="{baza}">Cała oferta</a></p></div><div class="grid">{"".join(karta(x, baza) for x in inne)}</div></section>' if inne else ''}
 </main>"""
     dostepnosc = "https://schema.org/SoldOut" if sprzedane else "https://schema.org/InStock" if a["status"] == "na-miejscu" else "https://schema.org/PreOrder"
