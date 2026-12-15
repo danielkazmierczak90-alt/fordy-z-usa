@@ -8,15 +8,16 @@ const zl = x => Math.round(x).toLocaleString("pl-PL", { useGrouping: "always" })
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-// ---------- filtr statusów (strona główna) ----------
-const liczniki = $("#counts");
-if (liczniki) liczniki.addEventListener("click", e => {
-  const b = e.target.closest(".count");
+// ---------- trasa w banerze (strona główna): przystanek pokazuje tylko auta na tym etapie, drugie kliknięcie – wszystkie ----------
+const trasa = $("#trasa");
+if (trasa) trasa.addEventListener("click", e => {
+  const b = e.target.closest(".przystanek");
   if (!b) return;
-  for (const x of $$(".count", liczniki)) x.setAttribute("aria-pressed", String(x === b));
-  const f = b.dataset.f;
-  for (const k of $$("#lista .car")) k.hidden = !!f && k.dataset.status !== f;
-  $("#oferta-tytul").textContent = b.dataset.tytul;
+  const wlacz = b.getAttribute("aria-pressed") !== "true";
+  for (const x of $$(".przystanek", trasa)) x.setAttribute("aria-pressed", String(wlacz && x === b));
+  for (const k of $$("#lista .car")) k.hidden = wlacz && k.dataset.etap !== b.dataset.e;
+  $("#oferta-tytul").textContent = wlacz ? b.dataset.tytul : "Wszystkie auta";
+  if (wlacz) $("#oferta").scrollIntoView();
 });
 
 // ---------- galeria (strona auta) ----------

@@ -49,6 +49,7 @@ OPIS_ETAPU = {"kupione": "Kupione na aukcji w USA", "usa": "Jedzie do portu w US
               "naprawa": "W Polsce, w naprawie", "gotowe": "W Polsce, gotowe do odbioru"}
 NR_ETAPU = {"kupione": 0, "usa": 0, "port_usa": 1, "statek": 2, "port_ue": 3, "odprawione": 4, "naprawa": 4, "gotowe": 4, "sprzedane": 4}
 ETAPY = ["Kupione w USA", "Port w USA", "Statek", "Port w Europie", "W Polsce"]
+TYTUL_ETAPU = ["Kupione w USA", "W porcie w USA", "Na statku", "W porcie w Europie", "W Polsce"]  # nagłówek listy po kliknięciu przystanku
 PODPIS_ZDJECIA = {"aukcja": "Zdjęcie z aukcji w USA", "atlantic-odbior": "Odbiór z aukcji", "atlantic-port": "Port w USA",
                   "atlantic-zaladunek": "Załadunek do kontenera", "atlantic-rozladunek": "Rozładunek w Europie", "moje": ""}
 USZKODZENIA = [(r"ALL OVER", "uszkodzenia wielu stron"), (r"LEFT FRONT|FRONT LEFT", "lewy przód"), (r"RIGHT FRONT|FRONT RIGHT", "prawy przód"),
@@ -387,9 +388,8 @@ def strona(sciezka, tytul, opis, tresc, baza, aktywny=None, obraz=None, dane=(),
 {og_img}
 <meta name="theme-color" content="#0f1d33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1d33'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23eef2f8' text-anchor='middle'%3EUSA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="preload" href="{baza}fonty/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{baza}fonty/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{baza}styl.css">
 {"".join(ld(d) for d in dane)}
 </head>
@@ -476,13 +476,16 @@ def karta(a, baza, od_razu=False):
         foto += f'<span class="n">{len(a["zdjecia"])} zdjęć</span>' if len(a["zdjecia"]) > 1 else ""
     else:
         foto = SYLWETKA + '<span class="note">Zdjęcia wkrótce</span>'
-    return f"""<article class="car" data-status="{a['status']}">
-  <div class="photo">{foto}{chipy(a)}</div>
+    nr = NR_ETAPU.get(a["etap"], 0)
+    postep = "" if a["status"] == "sprzedane" else ('<div class="postep" aria-hidden="true">'
+              + "".join(f'<span{" class=z" if i <= nr else ""}></span>' for i in range(len(ETAPY))) + "</div>")
+    return f"""<article class="car" data-status="{a['status']}" data-etap="{nr}">
+  <div class="photo">{foto}{chipy(a)}{postep}</div>
   <div class="car-body">
     <div><h3><a href="{link}">{e(a['nazwa'])}<span class="sr"> {a['rok']}{km}</span></a></h3><div class="spec">{" · ".join(x for x in [a['rok'], f"{a['przebieg']} tys. km" if a['przebieg'] else "", a['spec'].get('silnik', ''), "4x4" if "4x4" in a['spec'].get('naped', '') else ""] if x)}</div></div>
     <dl>{wiersz("Gdzie jest", a["gdzie"])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}</dl>
     {ceny(a) if a["status"] != "sprzedane" else '<div class="cena-tel">Sprzedane – sprowadzimy podobne</div>'}
-    <div class="actions"><a class="btn btn-line" href="{link}">Zobacz auto<span class="sr">: {e(a['nazwa'])} {a['rok']}{km}</span></a><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={urllib.request.quote(f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}{km} {ADRES}/auto/{a['slug']}/")}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj</a></div>
+    <div class="actions"><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={urllib.request.quote(f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}{km} {ADRES}/auto/{a['slug']}/")}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj o to auto<span class="sr">: {e(a['nazwa'])} {a['rok']}{km}</span></a></div>
   </div>
 </article>"""
 
@@ -513,7 +516,7 @@ def karta_licytacji(l, baza):
     foto = (f'<img src="{e(l["zdjecie"])}" alt="{e(" ".join(x for x in [nazwa, l.get("wersja", ""), str(l.get("rok", "")), km] if x))} na aukcji w USA" loading="lazy" referrerpolicy="no-referrer" '
             f'onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{{className:\'note\',textContent:\'Zdjęcia wyślemy na WhatsApp\'}}))">') if l.get("zdjecie") else '<span class="note">Zdjęcia wyślemy na WhatsApp</span>'
     return f"""<article class="car" data-licytacja="{e(l.get('licytacja', ''))}">
-  <div class="photo">{foto}<div class="chipy"><span class="chip s-transport">Licytacja{(' · ' + kiedy) if kiedy else ''}</span></div></div>
+  <div class="photo">{foto}<div class="chipy"><span class="chip s-licytacja">Licytacja{(' · ' + kiedy) if kiedy else ''}</span></div></div>
   <div class="car-body">
     <div><h3>{e(nazwa)} <span class="muted">{e(l.get('wersja', ''))}</span></h3><div class="spec">{e(spec)}</div></div>
     <dl>{wiersz("Przebieg", km)}{wiersz("Uszkodzenie", l.get("uszkodzenie"))}{wiersz("Stan", l.get("stan"))}{wiersz("Lokalizacja", l.get("lokalizacja"))}</dl>
@@ -602,31 +605,31 @@ def glowna(auta, licytacje):
     sprzedane = [a for a in auta if a["status"] == "sprzedane"]
     auta = [a for a in auta if a["status"] != "sprzedane"]
     auta = sorted(auta, key=lambda a: (kolej[a["status"]], NR_ETAPU.get(a["etap"], 0) * -1, a["w_polsce"] or datetime.date.max))
-    licz = {s: sum(a["status"] == s for a in auta) for s in STATUSY if s != "sprzedane"}
-    jest = [male(STATUSY[s][0]) for s, n in licz.items() if n]
-    stan_oferty = (" i ".join([", ".join(jest[:-1]), jest[-1]] if len(jest) > 1 else jest)) if jest else ""
-    przyciski = f'<button class="count" data-f="" data-tytul="Wszystkie auta" aria-pressed="true"><b>{len(auta)}</b><span>Wszystkie auta</span></button>'
-    przyciski += "".join(f'<button class="count" data-f="{s}" data-tytul="{STATUSY[s][0]}" aria-pressed="false"><b>{n}</b><span>{STATUSY[s][0]}</span></button>'
-                         for s, n in licz.items() if n)
     lista = "".join(karta(a, baza, od_razu=i < 3) for i, a in enumerate(auta)) or f'<p class="empty">Wszystkie auta właśnie się sprzedały. Zadzwoń <a href="tel:{FIRMA["tel"]}">{FIRMA["tel_ladny"]}</a> albo <a href="#zamowienie">zamów auto z USA</a>.</p>'
     ceny_od = [c for a in auta for c in (a["do_naprawy"], a["cena"]) if c]
     najblizej = min((a["w_polsce"] for a in auta if a["w_polsce"]), default=None)
     podtytul = f"{len(auta)} {'auto' if len(auta) == 1 else 'auta' if 2 <= len(auta) % 10 <= 4 and not 12 <= len(auta) % 100 <= 14 else 'aut'}" + (f" od {zl(min(ceny_od))}" if ceny_od else "")
+    # trasa w banerze: ile aut jest na każdym etapie drogi z USA; kliknięcie przystanku filtruje listę (strona.js)
+    na_etapie = [sum(NR_ETAPU.get(a["etap"], 0) == i for a in auta) for i in range(len(ETAPY))]
+    trasa = "".join(f'<li><button type="button" class="przystanek" data-e="{i}" data-tytul="{TYTUL_ETAPU[i]}" aria-pressed="false"{"" if n else " disabled"}>'
+                    f'<b>{n}</b><i></i><span>{nazwa}</span>{f"<small>pierwsze ok. {data_pl(najblizej).replace(' ', chr(160))}</small>" if i == len(ETAPY) - 1 and not n and najblizej else ""}</button></li>'
+                    for i, (nazwa, n) in enumerate(zip(ETAPY, na_etapie)))
     tresc = f"""<main id="tresc"><div class="band"><div class="wrap hero">
   <div><h1>Fordy z USA{f'<small>{podtytul}</small>' if auta else ''}</h1>
-    <p>Auta z amerykańskich aukcji – {stan_oferty or "na zamówienie"}{f", pierwsze w Polsce ok. {data_pl(najblizej)}" if najblizej else ""}. Przy każdym aucie widzisz, gdzie jest i kiedy przypłynie, i możesz je zarezerwować wcześniej. Ośno k. Aleksandrowa Kujawskiego (kujawsko-pomorskie).</p>
+    <p>{"Auta z aukcji w USA. Przy każdym widzisz, gdzie teraz jest i kiedy będzie w Polsce – możesz je zarezerwować, zanim przypłynie." if auta else "Sprowadzamy auta z aukcji w USA na zamówienie – z naprawą i przygotowaniem do rejestracji."}</p>
     <div class="actions"><a class="btn btn-primary" href="#oferta">Zobacz auta</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj na WhatsApp</a></div>
-    <ul class="atuty"><li>Faktura VAT 23%</li><li>Cena ze wszystkimi opłatami</li><li>Naprawa i przygotowanie do rejestracji</li><li>Leasing i kredyt</li></ul></div>
-  {f'<div class="counts" id="counts" role="group" aria-label="Pokaż auta według statusu">{przyciski}</div>' if len(jest) > 1 else ""}
+  </div>
+  {f'<div class="trasa"><p id="trasa-tytul">Gdzie są teraz nasze auta</p><ol id="trasa" aria-labelledby="trasa-tytul">{trasa}</ol></div>' if auta else ""}
+  <ul class="atuty"><li>Faktura VAT 23%</li><li>Cena ze wszystkimi opłatami</li><li>Naprawa i przygotowanie do rejestracji</li><li>Leasing i kredyt</li></ul>
 </div></div>
 <div class="wrap">
   <section id="oferta"><div class="sec-head"><h2 id="oferta-tytul">Wszystkie auta</h2><p>Kliknij auto, żeby zobaczyć wszystkie zdjęcia i szczegóły.</p></div>
     <div class="grid" id="lista">{lista}</div></section>
   {f'<section id="sprzedane"><div class="sec-head"><h2>Ostatnio sprzedane</h2><p>Te auta już mają nowych właścicieli. Szukasz podobnego? <a href="#zamowienie">Sprowadzimy je dla Ciebie</a>.</p></div><div class="grid">{"".join(karta(a, baza) for a in sprzedane)}</div></section>' if sprzedane else ""}
   <section id="ceny"><div class="sec-head"><h2>Co zawiera cena</h2><p>Ceny brutto, faktura VAT 23%, z cłem, akcyzą i transportem.</p></div>{co_zawiera_cena()}</section>
-  {sekcja_zamowienia(baza)}
   <section id="licytacje"><div class="sec-head"><h2>Okazje z licytacji</h2><p>Auta z aukcji w USA, które możemy dla Ciebie kupić. <a href="kalkulator-importu-z-usa/">Policz koszt sam</a>.</p></div>
     <div class="grid" id="licytacje-lista" data-limit="6">{"".join(karta_licytacji(l, baza) for l in licytacje) or f'<p class="empty">Aktualne auta z licytacji publikujemy na bieżąco na <a href="{FIRMA["fb"]}" target="_blank" rel="noopener">naszym Facebooku</a>.</p>'}</div></section>
+  {sekcja_zamowienia(baza)}
   {sekcja_modeli(baza)}
   {sekcja_opinii() if OPINIE else ""}
   {sekcja_finansowania(baza)}
@@ -689,7 +692,7 @@ def strona_auta(a, auta):
       <div class="actions"><a class="btn btn-primary" href="tel:{FIRMA['tel']}">{IKONA_TEL}Zadzwoń</a><a class="btn btn-wa" href="{wa(('Dzień dobry, szukam auta podobnego do ' if sprzedane else 'Dzień dobry, pytam o ') + a['nazwa'] + ' ' + a['rok'])}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a></div>
       {"" if sprzedane or a["rezerwacja"] else f'<div class="actions"><a class="btn btn-line" href="{wa("Dzień dobry, chcę zarezerwować " + a["nazwa"] + " " + a["rok"] + " " + adres_auta)}" target="_blank" rel="noopener">Zarezerwuj</a><a class="btn btn-line" href="{wa("Dzień dobry, proszę o raport historii auta " + a["nazwa"] + " " + a["rok"] + " " + adres_auta)}" target="_blank" rel="noopener">Raport historii</a></div>'}
       {"" if sprzedane or a["rezerwacja"] else '<p class="notka">Rezerwację ustalamy telefonicznie i potwierdzamy na piśmie. VIN i raport historii wysyłamy przed wpłatą.</p>'}
-      <div class="actions"><a class="btn btn-line" href="{FIRMA['messenger']}" target="_blank" rel="noopener">Messenger</a><button class="btn btn-line" type="button" data-udostepnij>Udostępnij</button></div>
+      <p class="linki"><a href="{FIRMA['messenger']}" target="_blank" rel="noopener">Napisz na Messengerze</a><button type="button" data-udostepnij>Udostępnij</button></p>
     </div>
   </div>
   <section class="dwie">
@@ -919,6 +922,7 @@ def main():
                               '<main class="wrap" id="tresc"><section><h1>Nie ma takiej strony</h1><p>To auto mogło się już sprzedać. <a href="' + ADRES + '/">Zobacz aktualną ofertę</a>.</p></section></main>', ADRES + "/", indeksuj=False))
     for plik in ["styl.css", "strona.js"]:
         shutil.copy(ZRODLA / plik, WWW / plik)
+    shutil.copytree(ZRODLA / "fonty", WWW / "fonty", dirs_exist_ok=True)  # Barlow z własnego serwera (bez Google Fonts)
     for plik in ["licytacje.js", "kalkulator-dane.js", "obliczenia.js"]:  # generowane przez kalkulator (serwer.py, zbuduj.py)
         if (TU / plik).exists():
             shutil.copy(TU / plik, WWW / plik)

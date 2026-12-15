@@ -1,5 +1,14 @@
 /* Fordy z USA – wspólny styl wszystkich stron (generowanych przez zbuduj.py).
    Granatowy pas z nazwą, białe karty aut, krój Barlow (amerykańskie znaki drogowe). Na telefonie stały pasek „Zadzwoń / WhatsApp”. */
+/* Barlow z własnego serwera (fonty/, licencja OFL), nie z Google Fonts: adres IP odwiedzającego nie trafia do Google. */
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonty/barlow-400-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonty/barlow-400-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonty/barlow-500-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonty/barlow-500-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonty/barlow-600-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonty/barlow-600-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonty/barlow-condensed-700-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonty/barlow-condensed-700-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root {
   --bg: #f2f4f7; --surface: #ffffff; --ink: #101a2b; --muted: #5b6678; --line: #d8dde5;
   --band: #0f1d33; --band-ink: #eef2f8; --band-muted: #a9b6ca;
@@ -64,22 +73,57 @@ p { margin: 0 0 .8em; }
 .btn-wa { background: var(--wa); color: var(--wa-ink); }
 .band .btn-primary, .naglowek .btn-primary { background: var(--band-ink); color: var(--band); }
 .btn svg { width: 18px; height: 18px; flex: none; }
+/* najechanie / wciśnięcie: nakładka w kolorze tekstu – jaśniej na ciemnych przyciskach, ciemniej na jasnych, w obu motywach */
+@media (hover: hover) { .btn:hover { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 12%, transparent); } }
+.btn:active { box-shadow: inset 0 0 0 100vmax color-mix(in srgb, currentColor 22%, transparent); }
 
 /* ---------- pas górny strony głównej ---------- */
 .band { background: var(--band); color: var(--band-ink); }
-.hero { padding-block: 34px 38px; display: grid; gap: 26px; }
-.hero h1 { font-size: clamp(2.5rem, 7vw, 4.4rem); text-transform: uppercase; letter-spacing: .01em; }
+.hero { padding-block: 28px 32px; display: grid; gap: 26px; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); text-transform: uppercase; letter-spacing: .01em; }
 .hero h1 small { display: block; font-size: .42em; letter-spacing: .02em; color: var(--band-muted); margin-top: 6px; }
 .hero .actions { margin-top: 18px; max-width: 520px; }
 .hero p { margin: 12px 0 0; max-width: 60ch; color: var(--band-muted); font-size: 1.08rem; }
 .atuty { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--band-ink); font-weight: 500; }
 .atuty li::before { content: "✓ "; color: #7fd1a3; font-weight: 700; }
-.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.count { text-align: left; padding: 14px 16px; border-radius: 8px; cursor: pointer; background: transparent; color: var(--band-ink); border: 1px solid rgba(255,255,255,.18); font-family: var(--body); }
-.count b { display: block; font: 700 2.2rem/1 var(--display); font-variant-numeric: tabular-nums; }
-.count span { font-size: .9rem; color: var(--band-muted); }
-.count[aria-pressed="true"] { background: var(--band-ink); color: var(--band); border-color: var(--band-ink); }
-.count[aria-pressed="true"] span { color: var(--band); }
+/* telefon: niższy baner, żeby pierwsze auto było widać bez przewijania (Zadzwoń / WhatsApp są w pasku na dole) */
+@media (max-width: 760px) {
+  .hero { padding-block: 18px 22px; }
+  .hero h1 + p { display: none; }  /* trasa poniżej mówi to samo */
+  .hero .actions { display: none; }
+  .atuty { gap: 2px 14px; margin-top: 12px; font-size: .88rem; }
+  #oferta { padding-top: 24px; }
+  #oferta .sec-head p { display: none; }
+}
+/* trasa z USA do Polski: ile aut jest na każdym etapie; przystanek filtruje listę */
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; column-gap: 48px; }
+  .hero .atuty { grid-column: 1 / -1; }
+}
+.hero .atuty { margin: 0; }
+.hero .trasa p { margin: 0 0 6px; font-size: .9rem; color: var(--band-muted); }
+.trasa ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.trasa li { position: relative; }
+.trasa li::before { content: ""; position: absolute; left: 0; right: 0; top: calc(8px + 2.6rem + 8px + 5px); border-top: 2px solid rgba(255,255,255,.28); }
+.trasa li:first-child::before { left: 50%; }
+.trasa li:last-child::before { right: 50%; }
+.przystanek { position: relative; width: 100%; display: grid; justify-items: center; align-content: start; gap: 8px; padding: 8px 4px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--band-ink); font: 500 .85rem/1.2 var(--body); text-align: center; cursor: pointer; }
+.przystanek b { font: 700 2.6rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.przystanek i { width: 12px; height: 12px; border-radius: 50%; background: var(--band-ink); box-shadow: 0 0 0 4px var(--band); }
+.przystanek span { color: var(--band-muted); }
+.przystanek small { color: #7fd1a3; font-size: .78rem; }
+.przystanek:disabled { cursor: default; }
+.przystanek:disabled b { color: rgba(238,242,248,.3); }
+.przystanek:disabled i { background: var(--band); border: 2px solid rgba(255,255,255,.4); }
+.przystanek[aria-pressed="true"] { background: rgba(255,255,255,.1); }
+.przystanek[aria-pressed="true"] span { color: var(--band-ink); }
+@media (hover: hover) { .przystanek:not(:disabled):hover { background: rgba(255,255,255,.07); } }
+@media (max-width: 760px) {
+  .trasa li::before { top: calc(8px + 1.9rem + 8px + 5px); }
+  .przystanek { padding-inline: 2px; font-size: .72rem; }
+  .przystanek b { font-size: 1.9rem; }
+  .przystanek small { font-size: .68rem; }
+}
 
 /* ---------- sekcje ---------- */
 section { padding-block: 44px 8px; }
@@ -99,16 +143,20 @@ section { padding-block: 44px 8px; }
 
 /* ---------- karty aut ---------- */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
-.car { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.car { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 2px rgba(16,26,43,.05), 0 2px 8px rgba(16,26,43,.05); }
 .car[hidden] { display: none; }
 .photo { position: relative; aspect-ratio: 4 / 3; background: var(--stage); display: grid; place-items: center; overflow: hidden; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 .photo svg { width: 78%; height: auto; color: var(--ink); }
 .photo .note { position: absolute; bottom: 10px; right: 12px; font-size: .78rem; color: var(--muted); }
-.photo .n { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: .8rem; padding: 2px 8px; border-radius: 4px; }
+.photo .n { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: .8rem; padding: 2px 8px; border-radius: 4px; }
 .chipy { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
-.chip { padding: 4px 10px; border-radius: 4px; font: 600 .78rem var(--body); letter-spacing: .04em; text-transform: uppercase; background: var(--surface); color: var(--c); border: 1px solid var(--c); }
+.postep { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.postep span { height: 5px; background: rgba(255,255,255,.6); }
+.postep .z { background: var(--accent); }
+.chip { padding: 4px 10px; border-radius: 4px; font: 600 .82rem var(--body); background: var(--surface); color: var(--c); border: 1px solid var(--c); }
 .s-na-miejscu { --c: var(--ok); } .s-przygotowanie { --c: var(--warn); } .s-transport { --c: var(--info); } .s-rezerwacja { --c: var(--hold); } .s-sprzedane { --c: var(--muted); }
+.s-licytacja { --c: var(--warn); background: var(--c); color: var(--surface); }  /* okazje z licytacji: pełny chip, odróżnia je od naszych aut w drodze */
 .car-body { padding: 16px 18px 18px; display: grid; gap: 12px; flex: 1; grid-template-rows: auto 1fr auto auto; }
 .car-body > dl { align-self: start; }
 .car h3 { font-size: 1.55rem; }
@@ -154,6 +202,8 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .ramka { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
 .ramka h2, .ramka h3 { font-size: 1.5rem; text-transform: uppercase; margin-bottom: 10px; }
 .notka { color: var(--muted); font-size: .88rem; margin: 0; }
+.linki { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; font-size: .92rem; }
+.linki a, .linki button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .dwie { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
 .lista-ok { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .lista-ok li { padding-left: 1.5em; text-indent: -1.5em; }
