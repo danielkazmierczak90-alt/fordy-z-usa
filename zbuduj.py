@@ -140,7 +140,7 @@ def pobierz_auta():
             "uszkodzenie": "" if etap == "gotowe" else tlumacz(a.get("uszkodzenie"), USZKODZENIA),
             "stan": tlumacz(a.get("stan_auta"), STANY_AUTA) if transport else "",
             "cena": a.get("cena"), "do_naprawy": a.get("cena_do_naprawy"), "rezerwacja": a.get("zarezerwowane") and etap != "sprzedane", "ks": a.get("umowa_ks"),
-            "spec": a.get("spec") or {},
+            "spec": a.get("spec") or {}, "usa": a.get("z_usa", True), "opis": (a.get("opis") or "").strip(),
             "zdjecia": zdj, "slug": f"{slug(nazwa)}-{rok}-{a['id'][:6]}" if rok else f"{slug(nazwa)}-{a['id'][:6]}",
         })
     return wynik
@@ -483,12 +483,12 @@ def karta(a, baza, od_razu=False):
     if a["zdjecia"]:
         z = a["zdjecia"][0]
         mini = z["plik"].replace(".jpg", "-m.jpg")
-        foto = f'<img src="{baza}zdjecia/{mini}" alt="{e(a["nazwa"])} {a["rok"]}{km} z USA" {"" if od_razu else 'loading="lazy" '}width="{z['mw']}" height="{z['mh']}">'
+        foto = f'<img src="{baza}zdjecia/{mini}" alt="{e(a["nazwa"])} {a["rok"]}{km}{" z USA" if a["usa"] else ""}" {"" if od_razu else 'loading="lazy" '}width="{z['mw']}" height="{z['mh']}">'
         foto += f'<span class="n">{len(a["zdjecia"])} zdjęć</span>' if len(a["zdjecia"]) > 1 else ""
     else:
         foto = SYLWETKA + '<span class="note">Zdjęcia wkrótce</span>'
     nr = NR_ETAPU.get(a["etap"], 0)
-    postep = "" if a["status"] == "sprzedane" else ('<div class="postep" aria-hidden="true">'
+    postep = "" if a["status"] == "sprzedane" or not a["usa"] else ('<div class="postep" aria-hidden="true">'
               + "".join(f'<span{" class=z" if i <= nr else ""}></span>' for i in range(len(ETAPY))) + "</div>")
     return f"""<article class="car" data-status="{a['status']}" data-etap="{nr}">
   <div class="photo">{foto}{chipy(a)}{postep}</div>
@@ -714,7 +714,9 @@ def strona_auta(a, auta):
     sp = a["spec"]
     adres_auta = f"{ADRES}/auto/{a['slug']}/"
     wa = lambda t: f"{FIRMA['whatsapp']}?text={urllib.request.quote(t)}"
-    opis = [f"{a['nazwa']} z {a['rok']} roku sprowadzony z USA" + (f", przebieg {a['przebieg']} tys. km." if a["przebieg"] else ".")]
+    opis = [f"{a['nazwa']} z {a['rok']} roku {'sprowadzony z USA' if a['usa'] else 'w wersji europejskiej'}" + (f", przebieg {a['przebieg']} tys. km." if a["przebieg"] else ".")]
+    if a["opis"]:
+        opis.append(a["opis"])
     if sp:
         opis.append("Silnik " + " ".join(x for x in [sp.get("silnik", ""), sp.get("paliwo", "")] if x)
                     + (f", napęd {sp['naped']}" if sp.get("naped") else "") + (f", skrzynia {sp['skrzynia']}" if sp.get("skrzynia") else "") + ".")
@@ -736,8 +738,8 @@ def strona_auta(a, auta):
     <div>{gal}</div>
     <div class="panel">
       {chipy(a)}
-      <div><h1>{e(a['nazwa'])} {a['rok']} <span class="sr">z USA</span></h1><div class="spec">{f"{a['przebieg']} tys. km · " if a['przebieg'] else ""}sprowadzony z USA</div></div>
-      {"" if sprzedane else f'<ol class="etapy" aria-label="Gdzie jest auto">{etapy}</ol>'}
+      <div><h1>{e(a['nazwa'])} {a['rok']} {'<span class="sr">z USA</span>' if a['usa'] else ''}</h1><div class="spec">{f"{a['przebieg']} tys. km · " if a['przebieg'] else ""}{'sprowadzony z USA' if a['usa'] else 'wersja europejska'}</div></div>
+      {"" if sprzedane or not a["usa"] else f'<ol class="etapy" aria-label="Gdzie jest auto">{etapy}</ol>'}
       <dl>{wiersz("Gdzie jest", a["gdzie"])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Przebieg", f"{a['przebieg']} tys. km" if a["przebieg"] else "")}{wiersz("Silnik", " ".join(x for x in [sp.get("silnik", ""), sp.get("paliwo", "")] if x))}{wiersz("Napęd", sp.get("naped"))}{wiersz("Skrzynia", sp.get("skrzynia"))}{wiersz("Nadwozie", sp.get("nadwozie"))}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}</dl>
       {'<div class="cena-tel">Sprzedane</div>' if sprzedane else ceny(a, duze=True)}
       <div class="actions"><a class="btn btn-primary" href="tel:{FIRMA['tel']}">{IKONA_TEL}Zadzwoń</a><a class="btn btn-wa" href="{wa(('Dzień dobry, szukam auta podobnego do ' if sprzedane else 'Dzień dobry, pytam o ') + a['nazwa'] + ' ' + a['rok'])}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a></div>
@@ -782,7 +784,7 @@ def strona_auta(a, auta):
         for i, (n, u) in enumerate([("Oferta", "")] + ([(f"{m['nazwa']} z USA", m["slug"] + "/")] if m else []) + [(f"{a['nazwa']} {a['rok']}", f"auto/{a['slug']}/")])]}
     # tytuł różny dla każdego auta: przebieg (zaokrąglony) i cena albo etap
     dopisek = ", ".join(x for x in [f"{a['przebieg']} tys. km" if a["przebieg"] else "", "sprzedane" if sprzedane else zl(a["cena"]) if a["cena"] else male(CHIP_ETAPU.get(a["etap"], STATUSY[a["status"]][1]))] if x)
-    return strona(f"auto/{a['slug']}/", f"{a['nazwa']} {a['rok']} z USA – {dopisek} | Fordy z USA",
+    return strona(f"auto/{a['slug']}/", f"{a['nazwa']} {a['rok']}{' z USA' if a['usa'] else ''} – {dopisek} | Fordy z USA",
                   " ".join(opis), tresc, baza, obraz=f"zdjecia/{a['zdjecia'][0]['plik']}" if a["zdjecia"] else None, dane=[car, okruszki],
                   typ="product", wa_tekst=f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}")
 
