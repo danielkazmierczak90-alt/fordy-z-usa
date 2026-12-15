@@ -1,4 +1,4 @@
-// Plik generowany automatycznie (2026-12-15 10:33) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-15 10:44) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
  {
   "rok": "2019",
