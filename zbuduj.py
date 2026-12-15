@@ -24,7 +24,7 @@ SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI
 
 FIRMA = {
     "nazwa": "Fordy z USA sp. z o.o.",
-    "adres": "Ośno 48F, 87-700 Ośno",  # od użytkownika (2026-12-14, poprawiony: miejscowość pocztowa Ośno)
+    "adres": "87-700 Aleksandrów Kujawski, Ośno 48F",  # od użytkownika (2026-12-15)
     "godziny": "pon.–pt. 9:00–17:00, sob. 10:00–13:00",
     "nip": "891-164-01-45", "krs": "0001082100", "regon": "527515928",
     "tel": "+48736768158", "tel_ladny": "736 768 158", "osoba": "Daniel",
@@ -351,7 +351,7 @@ def ld(obj):
 
 def sprzedawca():
     return {"@type": "AutoDealer", **({"@id": ADRES + "/#firma"} if ADRES else {}), "name": "Fordy z USA", "legalName": FIRMA["nazwa"], "telephone": FIRMA["tel"],
-            "address": {"@type": "PostalAddress", "streetAddress": "Ośno 48F", "postalCode": "87-700", "addressLocality": "Ośno", "addressCountry": "PL"},
+            "address": {"@type": "PostalAddress", "streetAddress": "Ośno 48F", "postalCode": "87-700", "addressLocality": "Aleksandrów Kujawski", "addressCountry": "PL"},
             "openingHoursSpecification": [
                 {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"},
                 {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "13:00"}],
@@ -396,7 +396,7 @@ def strona(sciezka, tytul, opis, tresc, baza, aktywny=None, obraz=None, dane=(),
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="naglowek"><div class="wrap">
-  <a class="brand" href="{baza or './'}">Fordy z USA<small>import aut z USA · Ośno k. Aleksandrowa Kujawskiego</small></a>
+  <a class="brand" href="{baza or './'}">Fordy z USA<small>Import aut z USA – Aleksandrów Kujawski</small></a>
   <nav class="menu" aria-label="Menu">{linki}</nav>
   <a class="btn btn-primary tel" href="tel:{FIRMA['tel']}">{IKONA_TEL}{FIRMA['tel_ladny']}</a>
 </div></header>
@@ -868,7 +868,7 @@ def strona_o_nas():
   <p>Kontakt: {FIRMA['osoba']}, <a href="tel:{FIRMA['tel']}">{FIRMA['tel_ladny']}</a>, <a href="{FIRMA['fb']}" target="_blank" rel="noopener">Facebook</a>.</p>
 </section></main>"""
     return strona("o-nas/", "O nas – Fordy z USA, Ośno k. Aleksandrowa Kujawskiego",
-                  "Fordy z USA sp. z o.o. – sprowadzamy auta z aukcji Copart i IAAI, naprawiamy i sprzedajemy na fakturę VAT. Ośno 48F, 87-700 Ośno.",
+                  "Fordy z USA sp. z o.o. – sprowadzamy auta z aukcji Copart i IAAI, naprawiamy i sprzedajemy na fakturę VAT. 87-700 Aleksandrów Kujawski, Ośno 48F.",
                   tresc, baza, aktywny="o-nas/", dane=[{"@context": "https://schema.org", **sprzedawca()}])
 
 
