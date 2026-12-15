@@ -115,61 +115,183 @@ for (const f of $$("form[data-typ]")) f.addEventListener("submit", async e => {
 });
 
 // ---------- kalkulator importu (strona /kalkulator-importu-z-usa/) ----------
-// Te same obliczenia co zakładka „Dla klienta” w panelu kosztów (obliczenia.js): trasa przez Gdynię, odprawa na firmę z VAT.
-// Dopłaty dla klienta jak KLIENT w rozszerzenie/panel.js; transport z Gdyni + tłumaczenie + przegląd razem 1200 zł.
-const KLIENT = { oplaty: 150, transport: 250, prowizja: 3000 }, DILER = 150, ODPRAWA_G = 2000, PL_RAZEM = 1200, CLO = 10, VAT = 23;
+// Klientom sprowadzamy tylko przez Rotterdam (decyzja użytkownika 2026-12-15): te same obliczenia co zakładka „Dla klienta”
+// w panelu kosztów (obliczRotterdamKlient i stawki KLIENT_NL z obliczenia.js). Cło 10% i VAT 21% od wartości celnej
+// (Razem w USA) oraz odprawa 500 € pokazane w euro; akcyza i tłumaczenie do zaznaczenia.
+const DILER = 150, CLO = 10, VAT = 23, ODPRAWA_EUR = 500;
 const kalk = $("#kalkulator");
 if (kalk && typeof KALK !== "undefined") {
   const pole = n => kalk.elements[n];
   const lista = $("#placowki");
   const typy = { car: 1, suv: 2, pickup: 3 };
+  const eur = x => x.toLocaleString("pl-PL", { maximumFractionDigits: 0, useGrouping: "always" });
   const wypelnijPlacowki = () => { lista.innerHTML = KALK.placowki[pole("aukcja").value].map(p => `<option value="${esc(p[0])}">`).join(""); };
   wypelnijPlacowki();
-  const kursy = fetch("https://api.nbp.pl/api/exchangerates/rates/a/usd/?format=json").then(r => r.json())
-    .then(d => { if (!pole("kurs").value) pole("kurs").value = (d.rates[0].mid + 0.02).toFixed(4); }).catch(() => {});
+  const nbp = w => fetch(`https://api.nbp.pl/api/exchangerates/rates/a/${w}/?format=json`).then(r => r.json())
+    .then(d => { if (!pole("kurs_" + w).value) pole("kurs_" + w).value = (d.rates[0].mid + 0.02).toFixed(4); }).catch(() => {});
+  const kursy = Promise.all([nbp("usd"), nbp("eur")]);
+  const liczba = n => parseFloat(String(pole(n).value).replace(",", ".")) || 0;
+  let wybrane = null;  // auto z wyszukiwarki (do wiadomości na WhatsApp)
+  // Wartość celna jak na dreambid.pl: pasek „Pełna wartość celna” pod sumą (ⓘ, „Jak to wpływa na cenę ›”, ostrzeżenie do zamknięcia)
+  // i pole „Wartość celna” w sekcji odprawy; wpisana kwota ($) to podstawa cła i VAT. Zmiana ceny, aukcji, placówki lub typu ją kasuje.
+  let wcReczna = null;
+  const WC_INFO = "Znacznie niższa cena pod dom u konkurencji zwykle oznacza zaniżoną wartość celną. O wartości celnej decyduje i odpowiada za nią właściciel auta.";
+  const WC_RYZYKO = "Znacznie niższa cena pod dom u konkurencji zwykle oznacza zaniżoną wartość celną. Odpowiada za nią właściciel auta.";
+  const WC_OPIS = "Finalna oferta + opłaty aukcyjne + transport w USA + fracht do portu w UE. Od tej kwoty liczy się cło, a od wartości z cłem – VAT.";
+  let wcZamknieta = false;
+  try { wcZamknieta = localStorage.getItem("kalkWartoscCelnaZamknieta") === "1"; } catch {}
+  const info = (tytul, tekst) => `<details class="info"><summary aria-label="${esc(tytul)}">i</summary><p><b>${esc(tytul)}</b><br>${esc(tekst)}</p></details>`;
   const przelicz = () => {
     const wyn = $("#kalk-wynik");
-    const cena = Math.max(0, parseFloat(pole("cena").value) || 0), kurs = parseFloat(String(pole("kurs").value).replace(",", ".")) || 0;
+    const cena = Math.max(0, liczba("cena")), kurs = liczba("kurs_usd"), kursEur = liczba("kurs_eur");
     const lista = KALK.placowki[pole("aukcja").value], kol = typy[pole("typ").value];
     const p = lista.find(x => x[0].toLowerCase() === pole("placowka").value.trim().toLowerCase());
     // bez wybranej placówki: mediana transportu ze wszystkich placówek (oznaczona jako przybliżona)
     const mediana = (() => { const t = lista.map(x => x[kol]).filter(x => x != null).sort((a, b) => a - b); return t[Math.floor(t.length / 2)]; })();
     const transport = p ? p[kol] : mediana;
-    if (!cena || !kurs || transport == null) {
-      wyn.innerHTML = `<p class="muted">${!cena ? "Wpisz cenę auta na aukcji." : transport == null ? "Dla tej placówki i typu auta nie mamy ceny transportu – zadzwoń, wycenimy." : "Wpisz kurs dolara."}</p>`;
+    if (!cena || !kurs || !kursEur || transport == null) {
+      wyn.innerHTML = `<p class="muted">${!cena ? "Wpisz cenę auta na aukcji albo wyszukaj auto." : transport == null ? "Dla tej placówki i typu auta nie mamy ceny transportu – zadzwoń, wycenimy." : "Wpisz kursy dolara i euro."}</p>`;
       return;
     }
+    const zAkcyza = pole("z_akcyza").checked, zTlum = pole("z_tlum").checked;
     const oplaty = oplatyAukcyjne(KALK.oplaty[pole("aukcja").value], cena, "live");
-    const t = obliczTrase({ cena, oplaty, diler: DILER + KLIENT.oplaty + KLIENT.transport, ladowy: transport, morski: 0, kurs, cloPct: CLO,
-      akcyzaPct: parseFloat(pole("akcyza").value), vatPct: VAT, odprawa: ODPRAWA_G, vatOdprawyPct: VAT, transportPl: PL_RAZEM, tlumaczenie: 0, przeglad: 0,
-      prowizja: KLIENT.prowizja });
+    const t = obliczRotterdamKlient({ cena, oplaty, diler: DILER + KLIENT_NL.oplaty + KLIENT_NL.transport, ladowy: transport, morski: 0,
+      kurs, kursEur, cloPct: CLO, akcyzaPct: parseFloat(pole("akcyza").value), vatPct: VAT, transportPl: KLIENT_NL.transportPl,
+      tlumaczenie: zTlum ? KLIENT_NL.tlumaczenie : 0, przeglad: 0, prowizja: prowizjaKlientaNl(), naprawa: 0, ...(zAkcyza ? {} : { akcyzaKwota: 0 }),
+      ...(wcReczna != null ? { wartoscCelnaUsd: wcReczna } : {}) });
     const sumaOplat = oplaty.reduce((s, [, k]) => s + k, 0);
+    const [cloE, vatE] = [t.clo / kursEur, t.vat / kursEur];
     const w = (n, v, j = "zł") => `<tr><td>${n}</td><td>${zl(v)} ${j}</td></tr>`;
-    wyn.innerHTML = `<table class="tabela"><tr><th>Pozycja</th><th>Kwota</th></tr>
+    const we = (n, v) => `<tr><td>${n}</td><td>${eur(v)} €</td></tr>`;
+    const naglowek = n => `<tr><th colspan="2">${n}</th></tr>`;
+    wyn.innerHTML = `<table class="tabela">
+      ${naglowek("W USA")}
       ${w("Cena auta na aukcji", cena, "$")}
-      ${w("Opłaty aukcyjne i obsługa dilera w USA", sumaOplat + DILER + KLIENT.oplaty, "$")}
-      ${w(p ? "Transport do portu w USA i statkiem do Gdyni" : "Transport do Gdyni (przybliżony – wybierz placówkę)", transport + KLIENT.transport, "$")}
-      ${w(`Razem w USA (kurs ${kurs.toFixed(4)} zł)`, t.usaPln)}
-      ${w("Cło 10%", t.clo)}
-      ${w("Akcyza", t.akcyza)}
-      ${w("VAT 23%", t.vat)}
-      ${w("Odprawa i rozładunek kontenera w Gdyni (z VAT)", t.odprawa + t.vatOdprawy)}
-      ${w("Transport z Gdyni, tłumaczenie dokumentów, przegląd", PL_RAZEM)}
-      ${w("Nasza prowizja", KLIENT.prowizja)}
+      ${w("Opłaty aukcyjne i obsługa w USA", sumaOplat + DILER + KLIENT_NL.oplaty, "$")}
+      ${w(p ? "Transport do portu w USA i statkiem do Rotterdamu" : "Transport do Rotterdamu (przybliżony – wybierz placówkę)", transport + KLIENT_NL.transport, "$")}
+      <tr class="pod"><td>Razem w USA</td><td>${zl(t.sumaUsd)} $ · ${zl(t.usaPln)} zł</td></tr>
+      ${naglowek("Odprawa celna w Holandii")}
+      <tr class="wc"><td><span class="wc-etykieta"><label for="kalk-wc">Wartość celna</label>${info("Wartość celna", WC_OPIS)}</span></td>
+        <td><span class="wc-pole"><input id="kalk-wc" type="text" inputmode="numeric" autocomplete="off" value="${zl(t.wartoscCelnaUsd)}" aria-describedby="kalk-wc-opis"> $</span></td></tr>
+      ${we("Cło 10% wartości celnej", cloE)}
+      ${we("VAT 21% (od wartości celnej z cłem)", vatE)}
+      ${we("Agencja celna", ODPRAWA_EUR)}
+      <tr class="pod"><td>Razem (kurs euro ${kursEur.toFixed(4)} zł)</td><td>${eur(cloE + vatE + ODPRAWA_EUR)} € · ${zl(t.clo + t.vat + t.odprawa)} zł</td></tr>
+      ${naglowek("W Polsce")}
+      ${w("Transport z Rotterdamu pod dom", KLIENT_NL.transportPl)}
+      ${zTlum ? w("Tłumaczenie dokumentów", KLIENT_NL.tlumaczenie) : ""}
+      ${zAkcyza ? w("Akcyza (szacunek – kwotę ustala urząd skarbowy)", t.akcyza) : ""}
+      ${w(`Nasza prowizja (${zl(KLIENT_NL.prowizjaNetto)} zł netto + VAT 23%)`, t.prowizja)}
     </table>
     <div class="suma"><span>Razem, auto pod domem</span><b>${zl(t.razemZVat)} zł</b></div>
-    <p class="muted" style="font-size:.88rem">Szacunek dla auta w stanie z aukcji (bez naprawy). Opłaty aukcyjne wg cenników Copart/IAAI, kurs NBP + 2 gr.
-      Dokładną wycenę konkretnego auta dostaniesz od nas przed licytacją.</p>
-    <div class="actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/48736768158?text=${encodeURIComponent(`Dzień dobry, policzyłem w kalkulatorze: ${pole("aukcja").value === "iaai" ? "IAAI" : "Copart"}, ${zl(cena)} $${p ? ", " + p[0] : ""} – ok. ${zl(t.razemZVat)} zł pod domem. Proszę o dokładną wycenę.`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20z"/></svg>Wyślij nam – policzymy dokładnie</a>
+    <div class="celna${wcZamknieta ? "" : " glosna"}">
+      <div class="celna-gora"><span>${wcReczna != null ? "Wartość celna" : "Pełna wartość celna"}</span><b>${zl(t.wartoscCelnaUsd)} $</b>${info("Cena przy pełnej wartości celnej", WC_INFO)}
+        <button type="button" class="celna-link" data-wc-link>Jak to wpływa na cenę ›</button>
+        ${wcZamknieta ? "" : `<button type="button" class="celna-zamknij" data-wc-zamknij aria-label="Zamknij">×</button>`}</div>
+      ${wcZamknieta ? "" : `<p>${WC_RYZYKO}</p>`}
+      <p class="sr" id="kalk-wc-opis">${WC_OPIS}</p>
+    </div>
+    <p class="muted" style="font-size:.88rem">Szacunek dla auta w stanie z aukcji (bez naprawy)${zAkcyza ? "" : ", <b>bez akcyzy</b>"}. Opłaty aukcyjne wg cenników Copart/IAAI,
+      kursy NBP + 2 gr (dolar ${kurs.toFixed(4)} zł). Dokładną wycenę konkretnego auta dostaniesz od nas przed licytacją.</p>
+    <div class="actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/48736768158?text=${encodeURIComponent(`Dzień dobry, policzyłem w kalkulatorze: ${wybrane ? wybrane.opis + ", " : ""}${pole("aukcja").value === "iaai" ? "IAAI" : "Copart"}, ${zl(cena)} $${p ? ", " + p[0] : ""}${wcReczna != null ? `, wartość celna ${zl(wcReczna)} $` : ""} – ok. ${zl(t.razemZVat)} zł pod domem. Proszę o dokładną wycenę.`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20z"/></svg>Wyślij nam – policzymy dokładnie</a>
       <a class="btn btn-line" href="../#zamowienie">Znajdźcie mi auto</a></div>`;
   };
+
+  const wynikEl = $("#kalk-wynik");
+  wynikEl.addEventListener("input", e => {
+    if (e.target.id !== "kalk-wc") return;
+    const tekst = e.target.value, kursor = e.target.value.length - e.target.selectionEnd;
+    const v = parseInt(tekst.replace(/\D/g, ""), 10);
+    wcReczna = Number.isFinite(v) ? v : null;
+    przelicz();
+    const nowe = $("#kalk-wc");  // przywróć pisanie w nowym polu (tabela przerysowana)
+    if (nowe) { nowe.value = tekst; nowe.focus(); const k = Math.max(0, tekst.length - kursor); nowe.setSelectionRange(k, k); }
+  });
+  wynikEl.addEventListener("click", e => {
+    if (e.target.closest("[data-wc-zamknij]")) {
+      wcZamknieta = true;
+      try { localStorage.setItem("kalkWartoscCelnaZamknieta", "1"); } catch {}
+      przelicz();
+    } else if (e.target.closest("[data-wc-link]")) {
+      const wc = $("#kalk-wc");
+      wc.scrollIntoView({ behavior: "smooth", block: "center" });
+      wc.focus({ preventScroll: true }); wc.select();
+      const wiersz = wc.closest("tr");
+      wiersz.classList.remove("podswietl"); void wiersz.offsetWidth; wiersz.classList.add("podswietl");
+    }
+  });
+
+  // ---- wyszukiwarka: okazje z licytacji (licytacje.js) po marce, modelu, roku, VIN, numerze lotu albo linku ----
+  // VIN i numery lotów są w licytacje.js tylko jako skróty SHA-256 (kalk.h), więc porównujemy skróty.
+  const dzisK = new Date().toLocaleDateString("sv-SE");
+  const okazje = (typeof LICYTACJE !== "undefined" ? LICYTACJE : []).filter(l => l.kalk && (!l.licytacja || l.licytacja >= dzisK));
+  const nazwaAuta = l => [l.rok, l.marka, l.model, l.wersja].filter(Boolean).join(" ");
+  const skrot = async x => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(x)))]
+    .slice(0, 8).map(b => b.toString(16).padStart(2, "0")).join("");
+  const wyniki = $("#kalk-wyniki"), wybraneEl = $("#kalk-auto");
+  const wybierz = l => {
+    const k = l.kalk;
+    pole("aukcja").value = k.a; wypelnijPlacowki();
+    pole("placowka").value = k.p; pole("typ").value = k.t;
+    const ak = [...pole("akcyza").options].find(o => +o.value === k.ak);
+    if (ak) pole("akcyza").value = ak.value;
+    if (k.c) pole("cena").value = k.c;
+    wcReczna = null;
+    wybrane = { opis: [nazwaAuta(l), l.lokalizacja, l.licytacja ? "licytacja " + l.licytacja : ""].filter(Boolean).join(", ") };
+    wybraneEl.innerHTML = `<div class="kalk-wybrane">${l.zdjecie ? `<img src="${esc(l.zdjecie)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+      <div><b>${esc(nazwaAuta(l))}</b><span class="muted">${esc([l.silnik, l.przebieg ? l.przebieg + " tys. km" : "", l.uszkodzenie ? "uszkodzenie: " + l.uszkodzenie : "", l.lokalizacja].filter(Boolean).join(" · "))}</span>
+      <span class="muted">Cena wpisana orientacyjnie – zmień ją na kwotę, za którą chcesz kupić.</span></div></div>`;
+    wyniki.innerHTML = "";
+    przelicz();
+  };
+  const pokazWyniki = (lista, uwaga = "") => {
+    wyniki.innerHTML = (uwaga ? `<p class="muted">${uwaga}</p>` : "") + lista.slice(0, 8).map(l => `<button type="button" class="kalk-wynik" data-i="${okazje.indexOf(l)}">
+      ${l.zdjecie ? `<img src="${esc(l.zdjecie)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}
+      <span><b>${esc(nazwaAuta(l))}</b><span class="muted">${esc([l.lokalizacja, l.licytacja ? "licytacja " + l.licytacja : "", l.cena ? "ok. " + l.cena : ""].filter(Boolean).join(" · "))}</span></span></button>`).join("");
+  };
+  wyniki.addEventListener("click", e => { const b = e.target.closest(".kalk-wynik"); if (b) wybierz(okazje[+b.dataset.i]); });
+  let nrSzukania = 0;
+  const szukaj = async () => {
+    const q = pole("szukaj").value.trim(), nr = ++nrSzukania;
+    if (q.length < 2) { wyniki.innerHTML = ""; return; }
+    const link = /copart\.[a-z.]+\/lot\/(\d+)/i.exec(q) || /iaai\.com\/.*?(\d{6,})/i.exec(q);
+    const aukcjaZLinku = /copart/i.test(q) ? "copart" : /iaai/i.test(q) ? "iaai" : null;
+    const numer = link ? link[1] : (/^[A-HJ-NPR-Z0-9]{17}$/i.test(q) || /^\d{6,}$/.test(q) ? q.toUpperCase() : null);
+    if (numer) {
+      const h = await skrot(numer);
+      if (nr !== nrSzukania) return;
+      const l = okazje.find(x => (x.kalk.h || []).includes(h));
+      if (l) return wybierz(l);
+      if (aukcjaZLinku && pole("aukcja").value !== aukcjaZLinku) { pole("aukcja").value = aukcjaZLinku; pole("placowka").value = ""; wypelnijPlacowki(); przelicz(); }
+      const pl = $("[data-link]");
+      if (pl && link) pl.value = q;
+      wyniki.innerHTML = `<p class="muted">Tego auta nie ma na naszej liście okazji. ${aukcjaZLinku ? `Ustawiliśmy aukcję ${aukcjaZLinku === "iaai" ? "IAAI" : "Copart"} – ` : ""}wpisz cenę i placówkę z ogłoszenia
+        albo <a href="#wycena">wyślij nam ${link ? "ten link" : "link"}</a>, a policzymy dokładnie.</p>`;
+      return;
+    }
+    const slowa = q.toLowerCase().split(/\s+/);
+    const pasuja = okazje.filter(l => { const t = `${nazwaAuta(l)} ${l.silnik || ""} ${l.lokalizacja || ""}`.toLowerCase(); return slowa.every(s => t.includes(s)); });
+    pokazWyniki(pasuja, pasuja.length ? "" : `Nic nie znaleźliśmy wśród ${okazje.length} okazji z licytacji. Wklej link z Copart lub IAAI albo wpisz dane auta ręcznie poniżej.`);
+  };
+  let zwloka;
+  pole("szukaj").addEventListener("input", () => { clearTimeout(zwloka); zwloka = setTimeout(szukaj, 250); });
+  pole("szukaj").addEventListener("focus", () => { if (!pole("szukaj").value.trim() && okazje.length) pokazWyniki(okazje, `Okazje z licytacji (${okazje.length}) – wybierz albo wpisz markę, model, VIN, numer lotu lub link:`); });
+  pole("szukaj").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(zwloka); szukaj(); } });
+
   let ogloszenie;
-  kalk.addEventListener("input", () => {
+  kalk.addEventListener("input", e => {
+    if (e.target === pole("szukaj")) return;
+    if (["aukcja", "placowka", "typ"].includes(e.target.name)) { wybrane = null; wybraneEl.innerHTML = ""; }
+    if (["cena", "aukcja", "placowka", "typ"].includes(e.target.name)) wcReczna = null;  // nowa pełna wartość celna
     przelicz();
     clearTimeout(ogloszenie);
     ogloszenie = setTimeout(() => { const s = $(".suma b"); if (s) $("#kalk-suma").textContent = "Razem, auto pod domem: " + s.textContent; }, 1200);
   });
   pole("aukcja").addEventListener("change", () => { pole("placowka").value = ""; wypelnijPlacowki(); przelicz(); });
+  // link „Policz koszt” z karty okazji: #okazja=<skrót>
+  const zAdresu = /okazja=([0-9a-f]{16})/.exec(location.hash);
+  const zKarty = zAdresu && okazje.find(l => (l.kalk.h || []).includes(zAdresu[1]));
+  if (zKarty) wybierz(zKarty);
   kursy.then(przelicz);
   przelicz();
 }

@@ -325,7 +325,7 @@ FAQ = [
     ("Jak wygląda import auta na zamówienie?",
      "<p>Ustalamy model, wersję i budżet, wyszukujemy auta na aukcjach Copart i IAAI i przed licytacją podajemy pełny koszt z dostawą. Licytujemy przez licencjonowane konto dilera w USA. Po wygranej zajmujemy się transportem, odprawą i – na życzenie – naprawą.</p>"),
     ("Ile kosztuje sprowadzenie auta z USA?",
-     "<p>Do ceny auta dochodzą opłaty aukcyjne, transport do Polski, cło 10%, akcyza (3,1% dla silników do 2,0 l, 18,6% powyżej) i VAT 23%. Policz to sam w naszym <a href=\"{baza}kalkulator-importu-z-usa/\">kalkulatorze importu</a>.</p>"),
+     "<p>Do ceny auta dochodzą opłaty aukcyjne, transport do Polski, cło 10% i VAT 21% przy odprawie w Holandii (Rotterdam) oraz akcyza w Polsce (3,1% dla silników do 2,0 l, 18,6% powyżej). Policz to sam w naszym <a href=\"{baza}kalkulator-importu-z-usa/\">kalkulatorze importu</a>.</p>"),
     ("Czy auto z USA można zarejestrować w Polsce?",
      "<p>Tak. Do rejestracji potrzebne są przetłumaczone dokumenty z USA, dowód odprawy i opłacenia akcyzy, badanie techniczne i ubezpieczenie OC. Nie da się zarejestrować auta z tytułem „junk”, „parts only” ani „certificate of destruction”. Auta „na gotowo” oddajemy z kompletem dokumentów.</p>"),
     ("Czy można obejrzeć auto na miejscu?",
@@ -518,7 +518,7 @@ def karta_licytacji(l, baza):
     <div><h3>{e(nazwa)} <span class="muted">{e(l.get('wersja', ''))}</span></h3><div class="spec">{e(spec)}</div></div>
     <dl>{wiersz("Przebieg", km)}{wiersz("Uszkodzenie", l.get("uszkodzenie"))}{wiersz("Stan", l.get("stan"))}{wiersz("Lokalizacja", l.get("lokalizacja"))}</dl>
     {f'<div class="ceny"><div class="cena"><span>Szacunkowo</span><b>{e(l["cena"])}</b></div><small>pod domem: z akcyzą, wszystkimi opłatami i naszą prowizją, bez naprawy</small></div>' if l.get("cena") else '<div class="cena-tel">Cena po wycenie</div>'}
-    <div class="actions"><a class="btn btn-line" href="{baza}kalkulator-importu-z-usa/">Policz koszt</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={wa}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj</a></div>
+    <div class="actions"><a class="btn btn-line" href="{baza}kalkulator-importu-z-usa/{('#okazja=' + l['kalk']['h'][0]) if (l.get('kalk') or {}).get('h') else ''}">Policz koszt</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={wa}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj</a></div>
   </div>
 </article>"""
 
@@ -751,7 +751,7 @@ def strona_modelu(m, auta, licytacje=()):
     tabela = "".join(f"<tr><td>{e(s)}</td><td>{e(k)}</td><td>{e(ak)}</td></tr>" for s, k, ak in m["silniki"])
     faq = [
         (f"Ile kosztuje {m['nazwa']} z USA?",
-         f"<p>Koszt to cena na aukcji plus opłaty aukcyjne, transport, cło {'(10% jako osobowy, 22% gdy odprawiony jako ciężarowy)' if 'F-150' in m['nazwa'] else '10%'}, akcyza i VAT 23%. Akcyza zależy od silnika – patrz tabela wyżej. Dokładną kwotę dla konkretnego egzemplarza policzysz w <a href=\"{{baza}}kalkulator-importu-z-usa/\">kalkulatorze importu</a> albo podamy ją przed licytacją.</p>"),
+         f"<p>Koszt to cena na aukcji plus opłaty aukcyjne, transport, cło {'(10% jako osobowy, 22% gdy odprawiony jako ciężarowy)' if 'F-150' in m['nazwa'] else '10%'}, VAT 21% przy odprawie w Holandii i akcyza. Akcyza zależy od silnika – patrz tabela wyżej. Dokładną kwotę dla konkretnego egzemplarza policzysz w <a href=\"{{baza}}kalkulator-importu-z-usa/\">kalkulatorze importu</a> albo podamy ją przed licytacją.</p>"),
     ] + [(x["q"], x["a"].replace("{", "{{").replace("}", "}}")) for x in m.get("faq", [])]  # pytania tylko o ten model (bez powtórzeń między stronami)
     tresc = f"""<main class="wrap" id="tresc">
   <nav class="okruszki" aria-label="Ścieżka"><a href="{baza}">Oferta</a> › {m['nazwa']} z USA</nav>
@@ -787,23 +787,29 @@ def strona_kalkulatora():
     akcyzy = [("3.1", "do 2,0 l – akcyza 3,1%"), ("18.6", "powyżej 2,0 l – 18,6%"), ("1.55", "hybryda do 2,0 l – 1,55%"),
               ("9.3", "hybryda 2,0–3,5 l – 9,3%"), ("0", "elektryczny lub plug-in do 2,0 l – 0%")]
     faq = [
-        ("Jak liczy się cło przy imporcie auta z USA?", "<p>Cło wynosi 10% wartości celnej, czyli ceny auta z opłatami aukcyjnymi i transportem do portu w Europie.</p>"),
-        ("Jak liczy się akcyzę?", "<p>Akcyzę liczy się od wartości celnej powiększonej o cło: 3,1% dla silników do 2,0 l, 18,6% powyżej 2,0 l, dla hybryd 1,55% (do 2,0 l) lub 9,3% (2,0–3,5 l). Auta elektryczne nie płacą akcyzy.</p>"),
-        ("Od czego liczy się VAT?", "<p>VAT 23% liczony jest od wartości celnej powiększonej o cło i akcyzę.</p>"),
+        ("Jak liczy się cło przy imporcie auta z USA?", "<p>Auto odprawiamy w Holandii (Rotterdam). Cło wynosi 10% wartości celnej, czyli ceny auta z opłatami aukcyjnymi i transportem do Rotterdamu.</p>"),
+        ("Od czego liczy się VAT?", "<p>VAT 21% płaci się w Holandii przy odprawie, od wartości celnej powiększonej o cło. Do tego dochodzi opłata agencji celnej 500 €.</p>"),
+        ("Jak liczy się akcyzę?", "<p>Akcyzę płaci się w Polsce, w urzędzie skarbowym, przed rejestracją: 3,1% dla silników do 2,0 l, 18,6% powyżej 2,0 l, dla hybryd 1,55% (do 2,0 l) lub 9,3% (2,0–3,5 l). Auta elektryczne nie płacą akcyzy. Kwotę ustala urząd od wartości auta, dlatego kalkulator podaje ją jako szacunek.</p>"),
     ]
     tresc = f"""<main class="wrap" id="tresc">
   <nav class="okruszki" aria-label="Ścieżka"><a href="{baza}">Oferta</a> › Kalkulator importu</nav>
   <section style="padding-top:18px"><h1 style="font-size:clamp(2.2rem,6vw,3.6rem);text-transform:uppercase">Kalkulator importu auta z USA</h1>
-    <p class="tekst" style="font-size:1.1rem;margin-top:10px">Policz, ile kosztuje auto z aukcji Copart lub IAAI z dostawą do Polski: opłaty aukcyjne, transport, cło, akcyza, VAT i odprawa.</p></section>
+    <p class="tekst" style="font-size:1.1rem;margin-top:10px">Policz, ile kosztuje auto z aukcji Copart lub IAAI z dostawą do Polski przez Rotterdam: opłaty aukcyjne, transport, cło, VAT, odprawa i akcyza.</p></section>
   <div class="kalk">
     <form id="kalkulator" class="ramka formularz" onsubmit="return false">
+      <label>Znajdź auto<input name="szukaj" type="search" autocomplete="off" placeholder="Marka, model, VIN, numer lotu lub link z aukcji"></label>
+      <div id="kalk-wyniki" class="kalk-wyniki" aria-live="polite"></div>
+      <div id="kalk-auto"></div>
       <div class="pola"><label>Aukcja<select name="aukcja"><option value="copart">Copart</option><option value="iaai">IAAI</option></select></label>
         <label>Cena auta na aukcji ($)<input name="cena" type="number" min="0" step="1" inputmode="numeric" placeholder="np. 8000" value="8000"></label></div>
       <label>Placówka aukcji (miasto - stan)<input name="placowka" list="placowki" autocomplete="off" placeholder="zacznij pisać, np. Atlanta"></label>
       <datalist id="placowki"></datalist>
       <div class="pola"><label>Typ auta<select name="typ"><option value="car">osobowe</option><option value="suv">SUV</option><option value="pickup">pickup</option></select></label>
         <label>Silnik<select name="akcyza">{"".join(f'<option value="{v}">{n}</option>' for v, n in akcyzy)}</select></label></div>
-      <label>Kurs dolara (NBP)<input name="kurs" inputmode="decimal"></label>
+      <div class="pola"><label class="zaz"><input type="checkbox" name="z_akcyza" checked> Dolicz akcyzę</label>
+        <label class="zaz"><input type="checkbox" name="z_tlum"> Tłumaczenie dokumentów</label></div>
+      <div class="pola"><label>Kurs dolara (NBP)<input name="kurs_usd" inputmode="decimal"></label>
+        <label>Kurs euro (NBP)<input name="kurs_eur" inputmode="decimal"></label></div>
     </form>
     <p class="sr" id="kalk-suma" aria-live="polite"></p>
     <div class="ramka" id="kalk-wynik"><noscript><p>Kalkulator działa z włączonym JavaScriptem – albo zadzwoń: {FIRMA['tel_ladny']}, policzymy za Ciebie.</p></noscript></div>
@@ -813,11 +819,11 @@ def strona_kalkulatora():
     <ol>
       <li><b>Cena auta na aukcji</b> Copart lub IAAI (w dolarach).</li>
       <li><b>Opłaty aukcyjne</b> – zależą od ceny auta i aukcji, przy aucie za 8000 $ to zwykle ok. 1000–1200 $, do tego obsługa licencjonowanego dilera.</li>
-      <li><b>Transport w USA i statkiem</b> – z placówki aukcji do portu (Savannah, Newark, Houston, Los Angeles i inne) i kontenerem do Gdyni. Cena zależy od placówki i wielkości auta.</li>
-      <li><b>Cło 10%</b> od wartości celnej: cena auta z opłatami aukcyjnymi i transportem do Europy.</li>
-      <li><b>Akcyza</b> od wartości celnej z cłem – stawka zależy od silnika (tabela niżej).</li>
-      <li><b>VAT 23%</b> od wartości celnej z cłem i akcyzą. Kupując na firmę, VAT odliczasz.</li>
-      <li><b>Odprawa i rozładunek kontenera</b> w porcie, transport do domu, tłumaczenie dokumentów i badanie techniczne.</li>
+      <li><b>Transport w USA i statkiem</b> – z placówki aukcji do portu (Savannah, Newark, Houston, Los Angeles i inne) i kontenerem do Rotterdamu. Cena zależy od placówki i wielkości auta.</li>
+      <li><b>Cło 10%</b> od wartości celnej: cena auta z opłatami aukcyjnymi i transportem do Rotterdamu.</li>
+      <li><b>VAT 21%</b> w Holandii od wartości celnej z cłem i <b>agencja celna</b> 500 €.</li>
+      <li><b>Transport z Rotterdamu pod dom</b> i, jeśli trzeba, tłumaczenie dokumentów.</li>
+      <li><b>Akcyza</b> płacona w Polsce przed rejestracją – stawka zależy od silnika (tabela niżej).</li>
     </ol>
     <h2>Stawki akcyzy 2026</h2>
     <div class="przewijana"><table class="tabela"><tr><th>Silnik</th><th>Akcyza</th></tr>
@@ -826,17 +832,17 @@ def strona_kalkulatora():
       <tr><td>hybryda plug-in do 2,0 l</td><td>0% (do końca 2029 r.)</td></tr><tr><td>elektryczny</td><td>0%</td></tr></table></div>
     <p style="margin-top:12px">Przykład: dla <a href="{baza}ford-edge-z-usa/">Forda Edge</a> różnica między silnikiem 2.0 (3,1%) a 2.7 V6 (18,6%) to przy tej samej cenie na aukcji kilka tysięcy złotych samej akcyzy.</p>
     <h2>Ile to trwa</h2>
-    <p>Od licytacji do odbioru w Polsce zwykle 6–10 tygodni: 1–3 tygodnie transportu do portu w USA, 4–6 tygodni statkiem i kilka dni na odprawę w Gdyni.</p>
+    <p>Od licytacji do odbioru w Polsce zwykle 6–10 tygodni: 1–3 tygodnie transportu do portu w USA, 4–6 tygodni statkiem do Rotterdamu i kilka dni na odprawę i transport do Polski.</p>
   </section>
-  <section class="dwie">
+  <section class="dwie" id="wycena">
     <div class="tekst"><h2>Masz konkretne auto?</h2><p>Wyślij link z Copart lub IAAI – policzymy dokładny koszt, sprawdzimy zdjęcia i historię auta, a jeśli zechcesz, wylicytujemy je dla Ciebie.</p></div>
     <div class="ramka">{formularz("aukcja", baza, "Wyślij link do wyceny", '<label>Link do auta *<input type="text" inputmode="url" required data-link data-tresc="" placeholder="https://www.copart.com/lot/…"></label>', dzieki="Dziękujemy! Policzymy koszt i oddzwonimy.")}</div>
   </section>
   <section><div class="sec-head"><h2>Jak liczymy</h2></div>{faq_html(baza, faq)}</section>
 </main>"""
     return strona("kalkulator-importu-z-usa/", "Kalkulator importu auta z USA – cło, akcyza, VAT",
-                  "Darmowy kalkulator kosztów sprowadzenia auta z USA z aukcji Copart i IAAI: opłaty aukcyjne, transport do Gdyni, cło, akcyza, VAT i odprawa.",
-                  tresc, baza, aktywny="kalkulator-importu-z-usa/", dane=[faq_ld(faq)], skrypty=["obliczenia.js", "kalkulator-dane.js"])
+                  "Darmowy kalkulator kosztów sprowadzenia auta z USA z aukcji Copart i IAAI przez Rotterdam: opłaty aukcyjne, transport, cło, VAT, odprawa i akcyza. Wyszukaj auto po marce, modelu, VIN lub numerze lotu.",
+                  tresc, baza, aktywny="kalkulator-importu-z-usa/", dane=[faq_ld(faq)], skrypty=["obliczenia.js", "kalkulator-dane.js", "licytacje.js"])
 
 
 def strona_o_nas():

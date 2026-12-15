@@ -63,6 +63,28 @@ function obliczRotterdam(w) {
   return { ...obliczTrase({ ...t, akcyzaKwota: akcyza ?? 0 }), akcyzaNieznana: akcyza == null };
 }
 
+// Zakładka „Dla klienta”, Rotterdam wg schematu DreamBid (życzenie użytkownika 2026-12-15): import w NL z VAT 21% płaconym
+// w Holandii (dla klienta koszt, nie do odliczenia). Cło cloPct od Razem w USA (z dilerem i dopłatami), VAT 21% od
+// (Razem w USA + cło), odprawa ODPRAWA_NL_EUR € jako stały koszt; akcyza w PL jak w obliczRotterdam (albo akcyzaKwota).
+// wartoscCelnaUsd: wartość celna wpisana ręcznie (USD) zamiast Razem w USA — podstawa cła i VAT.
+const VAT_NL = 21;
+// Stawki dla klienta (sprowadzamy mu tylko przez Rotterdam; ustalenia użytkownika 2026-12-15): dopłaty +50 $ do opłat i +350 $
+// do transportu (w Razem w USA, więc i w wartości celnej), transport NL → PL 2400 zł, prowizja 2500 zł netto + VAT 23%,
+// tłumaczenie 400 zł na życzenie. Wspólne dla panelu (zakładka „Dla klienta”), okazji na stronie i kalkulatora na stronie.
+const KLIENT_NL = { oplaty: 50, transport: 350, transportPl: 2400, prowizjaNetto: 2500, tlumaczenie: 400 };
+const prowizjaKlientaNl = () => Math.round(KLIENT_NL.prowizjaNetto * 1.23);
+function obliczRotterdamKlient(w) {
+  const t = obliczTrase({ ...w, cloPct: 0, vatPct: 0, akcyzaKwota: 0, odprawa: 0, vatOdprawyPct: 0 });
+  const wcUsd = w.wartoscCelnaUsd ?? t.sumaUsd, wc = r2(wcUsd * w.kurs);
+  const clo = r2(wc * w.cloPct / 100);
+  const vat = r2((wc + clo) * VAT_NL / 100);
+  const odprawa = r2(ODPRAWA_NL_EUR * w.kursEur);
+  const akcyza = w.akcyzaKwota ?? akcyzaRotterdam(w.akcyzaPct, t.usaPln, w.cena);
+  const razem = r2(t.razemZVat + clo + vat + odprawa + (akcyza ?? 0));
+  return { ...t, wartoscCelnaUsd: wcUsd, wartoscCelna: wc, clo, vat, odprawa, vatOdprawy: 0,
+           akcyza: akcyza ?? 0, akcyzaNieznana: akcyza == null, razemZVat: razem, razemBezVat: razem };
+}
+
 // Cena transportu morskiego za jedno auto: przy kontenerze "N Cars/Cont" cena dzielona na N aut.
 function cenaMorskaZaAuto(typ, cena) {
   const m = /^(\d+) Cars\/Cont/.exec(typ);
@@ -152,5 +174,5 @@ function stawkaAkcyzy(paliwo, poj) {
   return poj ? (poj > 2 ? 18.6 : 3.1) : null;
 }
 
-if (typeof module !== 'undefined') module.exports = { oplataZTabeli, oplatyAukcyjne, obliczTrase, obliczRotterdam, akcyzaRotterdam, cenaMorskaZaAuto, maksymalnaCena,
+if (typeof module !== 'undefined') module.exports = { oplataZTabeli, oplatyAukcyjne, obliczTrase, obliczRotterdam, obliczRotterdamKlient, KLIENT_NL, prowizjaKlientaNl, akcyzaRotterdam, cenaMorskaZaAuto, maksymalnaCena,
   placowkiCennika, znajdzPlacowke, portMorski, rodzajeMorskie, domyslnyRodzajMorski, cenaMorska, typPojazdu, stawkaAkcyzy };

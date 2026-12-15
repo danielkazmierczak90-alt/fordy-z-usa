@@ -243,3 +243,37 @@ dialog img { width: 100%; max-height: 86vh; object-fit: contain; }
   html { scroll-padding-top: 0; scroll-padding-bottom: 0; }
   .panel { top: 16px; }
 }
+/* kalkulator: wyszukiwarka okazji, wybrane auto, opcje */
+.kalk-wyniki { display: grid; gap: 6px; }
+.kalk-wyniki p { margin: 0; font-size: .9rem; }
+.kalk-wynik, .kalk-wybrane { display: flex; gap: 10px; align-items: center; text-align: left; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px; }
+.kalk-wynik { cursor: pointer; min-height: 44px; }
+.kalk-wynik:hover, .kalk-wynik:focus-visible { border-color: var(--accent); }
+.kalk-wynik img, .kalk-wybrane img { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; flex: none; }
+.kalk-wynik span, .kalk-wybrane > div { display: grid; gap: 2px; min-width: 0; font-size: .9rem; }
+.kalk-wybrane { background: var(--stage); }
+.formularz label.zaz { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.formularz .zaz input { width: 20px; min-height: 20px; height: 20px; padding: 0; accent-color: var(--accent); }
+.kalk tr.pod td { font-weight: 600; background: var(--stage); }
+.kalk th[colspan] { text-align: left; }
+/* kalkulator: wartość celna jak na dreambid.pl (pasek pod sumą + pole w sekcji odprawy) */
+.kalk tr.wc td { vertical-align: middle; }
+.kalk .wc-etykieta { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+.kalk .wc-pole { display: inline-flex; align-items: center; gap: 6px; }
+.kalk #kalk-wc { font: inherit; font-variant-numeric: tabular-nums; text-align: right; width: 7.5em; min-height: 40px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--field); background: var(--bg); color: var(--ink); }
+.kalk tr.podswietl td { animation: podswietl 2.4s ease-out; }
+@keyframes podswietl { 0%, 40% { background: color-mix(in srgb, var(--accent) 22%, transparent); } 100% { background: transparent; } }
+#kalk-wynik { position: relative; }
+.kalk details.info { display: inline-block; }  /* okienko liczone od ramki wyniku: nie wychodzi poza ekran ani nie ucina go tabela */
+.kalk details.info summary { list-style: none; cursor: pointer; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--muted); color: var(--muted); font: 600 .75rem/18px var(--body, inherit); text-align: center; font-style: italic; }
+.kalk details.info summary::-webkit-details-marker { display: none; }
+.kalk details.info p { position: absolute; z-index: 5; left: 12px; right: 12px; max-width: 420px; margin: 0; padding: 10px 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); font-size: .85rem; font-weight: 400; text-align: left; white-space: normal; }
+.kalk .celna { margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: var(--stage); font-size: .92rem; }
+.kalk .celna-gora { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.kalk .celna-gora b { font-variant-numeric: tabular-nums; }
+.kalk .celna-link { margin-left: auto; font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 4px 0; cursor: pointer; min-height: 32px; }
+.kalk .celna-link:hover { text-decoration: underline; }
+.kalk .celna-zamknij { font: inherit; font-size: 1.2rem; line-height: 1; color: var(--muted); background: none; border: 0; cursor: pointer; width: 32px; height: 32px; border-radius: 50%; }
+.kalk .celna-zamknij:hover { background: var(--line); }
+.kalk .celna p { margin: 6px 0 0; color: var(--muted); font-size: .85rem; }
+.kalk .celna.glosna { border: 1px solid var(--accent); }
