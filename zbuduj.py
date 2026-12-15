@@ -329,11 +329,11 @@ FAQ = [
     ("Ile trwa sprowadzenie auta z USA?",
      "<p>Zwykle 6–10 tygodni od licytacji: 1–3 tygodnie transportu do portu w USA, 4–6 tygodni statkiem do Europy i kilka dni na odprawę. Przy każdym aucie w transporcie podajemy, gdzie teraz jest i kiedy będzie w Polsce.</p>"),
     ("Co zawiera cena auta na stronie?",
-     "<p>Cena jest brutto, z fakturą VAT 23%, i zawiera wszystkie opłaty: zakup w USA, transport, cło, akcyzę i VAT. Przy części aut podajemy dwie ceny: <b>do naprawy</b> (auto odprawione, w stanie z aukcji) i <b>na gotowo</b> (po naprawie, gotowe do rejestracji).</p>"),
+     "<p>Cena jest brutto (faktura VAT 23% albo umowa kupna-sprzedaży – podajemy przy każdym aucie) i zawiera wszystkie opłaty: zakup w USA, transport, cło, akcyzę i VAT. Przy części aut podajemy dwie ceny: <b>do naprawy</b> (auto odprawione, w stanie z aukcji) i <b>na gotowo</b> (po naprawie, gotowe do rejestracji).</p>"),
     ("Czy mogę zarezerwować auto, które jeszcze płynie?",
      "<p>Tak. Auto w transporcie rezerwujemy po wpłacie zaliczki – szczegóły ustalamy telefonicznie i potwierdzamy na piśmie. Auto z rezerwacją ma na stronie oznaczenie „Rezerwacja”.</p>"),
     ("Czy wystawiacie fakturę VAT?",
-     "<p>Tak, jesteśmy spółką (Fordy z USA sp. z o.o.) i sprzedajemy auta na fakturę VAT 23%. Firma może odliczyć VAT.</p>"),
+     "<p>Tak, jesteśmy spółką (Fordy z USA sp. z o.o.). Większość aut sprzedajemy na fakturę VAT 23% – firma może odliczyć VAT. Część aut, np. Tesle, sprzedajemy na umowę kupna-sprzedaży – przy każdym aucie piszemy, jak jest sprzedawane.</p>"),
     ("Jak wygląda import auta na zamówienie?",
      "<p>Ustalamy model, wersję i budżet, wyszukujemy auta na aukcjach Copart i IAAI i przed licytacją podajemy pełny koszt z dostawą. Licytujemy przez licencjonowane konto dilera w USA. Po wygranej zajmujemy się transportem, odprawą i – na życzenie – naprawą.</p>"),
     ("Ile kosztuje sprowadzenie auta z USA?",
@@ -608,7 +608,7 @@ def sekcja_finansowania(baza):
     return f"""<section id="finansowanie"><div class="dwie">
   <div><div class="sec-head"><h2>Leasing i kredyt</h2></div>
     <p class="tekst">Nie musisz płacić całej kwoty od razu. Na auto z naszej oferty albo sprowadzane na zamówienie przygotujemy propozycję
-      leasingu (dla firm) lub kredytu (dla osób prywatnych). Auto kupujesz na fakturę VAT 23%, więc firma może odliczyć VAT.</p></div>
+      leasingu (dla firm) lub kredytu (dla osób prywatnych). Przy autach na fakturę VAT 23% firma może odliczyć VAT.</p></div>
   <div class="ramka">{formularz("finansowanie", baza, "Zapytaj o finansowanie",
       '<div class="pola"><label>Rodzaj<select data-tresc="Rodzaj"><option>leasing</option><option>kredyt</option><option>jeszcze nie wiem</option></select></label>'
       '<label>Kwota (zł)<input inputmode="numeric" data-tresc="Kwota" maxlength="20"></label></div>'
@@ -659,7 +659,7 @@ def glowna(auta, licytacje):
   <section id="oferta"><div class="sec-head"><h2 id="oferta-tytul">Wszystkie auta</h2><p>Kliknij auto, żeby zobaczyć wszystkie zdjęcia i szczegóły.</p></div>
     <div class="grid" id="lista">{lista}</div></section>
   {f'<section id="sprzedane"><div class="sec-head"><h2>Ostatnio sprzedane</h2><p>Te auta już mają nowych właścicieli. Szukasz podobnego? <a href="#zamowienie">Sprowadzimy je dla Ciebie</a>.</p></div><div class="grid">{"".join(karta(a, baza) for a in sprzedane)}</div></section>' if sprzedane else ""}
-  <section id="ceny"><div class="sec-head"><h2>Co zawiera cena</h2><p>Ceny brutto, faktura VAT 23%, z cłem, akcyzą i transportem.</p></div>{co_zawiera_cena()}</section>
+  <section id="ceny"><div class="sec-head"><h2>Co zawiera cena</h2><p>Ceny brutto, z cłem, akcyzą i transportem. Przy każdym aucie podajemy, czy jest na fakturę VAT 23%, czy na umowę kupna-sprzedaży.</p></div>{co_zawiera_cena()}</section>
   <section id="licytacje"><div class="sec-head"><h2>Okazje z licytacji</h2><p>Auta z aukcji w USA, które możemy dla Ciebie kupić. <a href="kalkulator-importu-z-usa/">Policz koszt sam</a>.</p></div>
     <div class="grid" id="licytacje-lista" data-limit="6">{"".join(karta_licytacji(l, baza) for l in licytacje) or f'<p class="empty">Aktualne auta z licytacji publikujemy na bieżąco na <a href="{FIRMA["fb"]}" target="_blank" rel="noopener">naszym Facebooku</a>.</p>'}</div></section>
   {sekcja_zamowienia(baza)}
@@ -757,7 +757,7 @@ def strona_auta(a, auta):
                  dzieki="Dziękujemy! Zadzwonimy, gdy auto będzie w Polsce." if w_drodze else None)}</div>
   </section>
   <section><div class="sec-head"><h2>Co zawiera cena</h2></div>{co_zawiera_cena(tylko_gotowe=not a["do_naprawy"])}</section>
-  {"" if sprzedane else pakiet_na_gotowo(a)}
+  {"" if sprzedane or not a["nazwa"].upper().startswith("FORD") else pakiet_na_gotowo(a)}
   {f'<section><div class="sec-head"><h2>Inne nasze auta</h2><p><a href="{baza}">Cała oferta</a></p></div><div class="grid">{"".join(karta(x, baza) for x in inne)}</div></section>' if inne else ''}
 </main>"""
     dostepnosc = "https://schema.org/SoldOut" if sprzedane else "https://schema.org/InStock" if a["status"] == "na-miejscu" else "https://schema.org/PreOrder"
@@ -803,7 +803,7 @@ def strona_modelu(m, auta, licytacje=()):
                      f'<a href="{baza}kalkulator-importu-z-usa/">Policz koszt</a>.</p></div><div class="grid" data-limit="6">{"".join(karta_licytacji(l, baza) for l in okazje)}</div></section>') if okazje else ""
     podobne = [x for x in MODELE if x["slug"] in PODOBNE.get(m["slug"], [])]
     gotowe = [a["cena"] for a in moje if a["cena"]]
-    widelki = (f"<p>W naszej ofercie {m['nazwa']} na gotowo (po naprawie, z fakturą VAT 23%) kosztuje teraz od {zl(min(gotowe))} do {zl(max(gotowe))}"
+    widelki = (f"<p>W naszej ofercie {m['nazwa']} na gotowo (po naprawie, cena brutto) kosztuje teraz od {zl(min(gotowe))} do {zl(max(gotowe))}"
                + (f", a w wersji do naprawy od {zl(min(a['do_naprawy'] for a in moje if a['do_naprawy']))}" if any(a["do_naprawy"] for a in moje) else "") + ".</p>") if gotowe else ""
     tabela = "".join(f"<tr><td>{e(s)}</td><td>{e(k)}</td><td>{e(ak)}</td></tr>" for s, k, ak in m["silniki"])
     faq = [
@@ -914,7 +914,7 @@ def strona_o_nas():
     <li>Przed licytacją liczymy pełny koszt z dostawą: opłaty aukcyjne, transport, cło, akcyzę i VAT. Ten sam kalkulator jest <a href="{baza}kalkulator-importu-z-usa/">na naszej stronie</a>.</li>
     <li>Śledzimy każde auto od odbioru z aukcji, przez port i statek, aż do Polski – na stronie widać, gdzie teraz jest i kiedy przypłynie.</li>
     <li>Na życzenie naprawiamy auto, przygotowujemy dokumenty do rejestracji i oddajemy je gotowe do jazdy.</li>
-    <li>Sprzedajemy na fakturę VAT 23% – firma może odliczyć VAT.</li>
+    <li>Większość aut sprzedajemy na fakturę VAT 23% – firma może odliczyć VAT; część (np. Tesle) na umowę kupna-sprzedaży.</li>
   </ul>
   <h2>Dane firmy</h2>
   <p>{FIRMA['nazwa']}<br>{FIRMA['adres']}<br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}<br>
