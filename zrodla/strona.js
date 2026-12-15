@@ -128,16 +128,16 @@ if (kalk && typeof KALK !== "undefined") {
   const wypelnijPlacowki = () => { lista.innerHTML = KALK.placowki[pole("aukcja").value].map(p => `<option value="${esc(p[0])}">`).join(""); };
   wypelnijPlacowki();
   const nbp = w => fetch(`https://api.nbp.pl/api/exchangerates/rates/a/${w}/?format=json`).then(r => r.json())
-    .then(d => { if (!pole("kurs_" + w).value) pole("kurs_" + w).value = (d.rates[0].mid + 0.02).toFixed(4); }).catch(() => {});
+    .then(d => { if (!pole("kurs_" + w).value) pole("kurs_" + w).value = d.rates[0].mid.toFixed(4); }).catch(() => {});
   const kursy = Promise.all([nbp("usd"), nbp("eur")]);
   const liczba = n => parseFloat(String(pole(n).value).replace(",", ".")) || 0;
   let wybrane = null;  // auto z wyszukiwarki (do wiadomości na WhatsApp)
-  // Wartość celna jak na dreambid.pl: pasek „Pełna wartość celna” pod sumą (ⓘ, „Jak to wpływa na cenę ›”, ostrzeżenie do zamknięcia)
+  // Wartość celna (pomysł z dreambid.pl, własne teksty): pasek „Wartość celna do odprawy” pod sumą (ⓘ, „Zmień wartość celną ›”, uwaga do zamknięcia)
   // i pole „Wartość celna” w sekcji odprawy; wpisana kwota ($) to podstawa cła i VAT. Zmiana ceny, aukcji, placówki lub typu ją kasuje.
   let wcReczna = null;
-  const WC_INFO = "Znacznie niższa cena pod dom u konkurencji zwykle oznacza zaniżoną wartość celną. O wartości celnej decyduje i odpowiada za nią właściciel auta.";
-  const WC_RYZYKO = "Znacznie niższa cena pod dom u konkurencji zwykle oznacza zaniżoną wartość celną. Odpowiada za nią właściciel auta.";
-  const WC_OPIS = "Finalna oferta + opłaty aukcyjne + transport w USA + fracht do portu w UE. Od tej kwoty liczy się cło, a od wartości z cłem – VAT.";
+  const WC_INFO = "Liczymy cło i VAT od pełnej wartości celnej – tak, jak powinien je naliczyć celnik. Kwota w kalkulatorze nie jest więc sztucznie zaniżona.";
+  const WC_RYZYKO = "Jeśli gdzie indziej to samo auto wychodzi dużo taniej, zapytaj, od jakiej wartości celnej liczono cło i VAT. Za zaniżoną wartość odpowiada właściciel auta.";
+  const WC_OPIS = "Cena auta, opłaty aukcyjne i transport aż do Rotterdamu. Cło to 10% tej kwoty, a VAT 21% liczy się od kwoty razem z cłem.";
   let wcZamknieta = false;
   try { wcZamknieta = localStorage.getItem("kalkWartoscCelnaZamknieta") === "1"; } catch {}
   const info = (tytul, tekst) => `<details class="info"><summary aria-label="${esc(tytul)}">i</summary><p><b>${esc(tytul)}</b><br>${esc(tekst)}</p></details>`;
@@ -171,7 +171,7 @@ if (kalk && typeof KALK !== "undefined") {
       ${w(p ? "Transport do portu w USA i statkiem do Rotterdamu" : "Transport do Rotterdamu (przybliżony – wybierz placówkę)", transport + KLIENT_NL.transport, "$")}
       <tr class="pod"><td>Razem w USA</td><td>${zl(t.sumaUsd)} $ · ${zl(t.usaPln)} zł</td></tr>
       ${naglowek("Odprawa celna w Holandii")}
-      <tr class="wc"><td><span class="wc-etykieta"><label for="kalk-wc">Wartość celna</label>${info("Wartość celna", WC_OPIS)}</span></td>
+      <tr class="wc"><td><span class="wc-etykieta"><label for="kalk-wc">Wartość celna</label>${info("Co składa się na wartość celną", WC_OPIS)}</span></td>
         <td><span class="wc-pole"><input id="kalk-wc" type="text" inputmode="numeric" autocomplete="off" value="${zl(t.wartoscCelnaUsd)}" aria-describedby="kalk-wc-opis"> $</span></td></tr>
       ${we("Cło 10% wartości celnej", cloE)}
       ${we("VAT 21% (od wartości celnej z cłem)", vatE)}
@@ -185,14 +185,12 @@ if (kalk && typeof KALK !== "undefined") {
     </table>
     <div class="suma"><span>Razem, auto pod domem</span><b>${zl(t.razemZVat)} zł</b></div>
     <div class="celna${wcZamknieta ? "" : " glosna"}">
-      <div class="celna-gora"><span>${wcReczna != null ? "Wartość celna" : "Pełna wartość celna"}</span><b>${zl(t.wartoscCelnaUsd)} $</b>${info("Cena przy pełnej wartości celnej", WC_INFO)}
-        <button type="button" class="celna-link" data-wc-link>Jak to wpływa na cenę ›</button>
+      <div class="celna-gora"><span>${wcReczna != null ? "Wartość celna (zmieniona)" : "Wartość celna do odprawy"}</span><b>${zl(t.wartoscCelnaUsd)} $</b>${info("Dlaczego pełna wartość celna", WC_INFO)}
+        <button type="button" class="celna-link" data-wc-link>Zmień wartość celną ›</button>
         ${wcZamknieta ? "" : `<button type="button" class="celna-zamknij" data-wc-zamknij aria-label="Zamknij">×</button>`}</div>
       ${wcZamknieta ? "" : `<p>${WC_RYZYKO}</p>`}
       <p class="sr" id="kalk-wc-opis">${WC_OPIS}</p>
     </div>
-    <p class="muted" style="font-size:.88rem">Szacunek dla auta w stanie z aukcji (bez naprawy)${zAkcyza ? "" : ", <b>bez akcyzy</b>"}. Opłaty aukcyjne wg cenników Copart/IAAI,
-      kursy NBP + 2 gr (dolar ${kurs.toFixed(4)} zł). Dokładną wycenę konkretnego auta dostaniesz od nas przed licytacją.</p>
     <div class="actions"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/48736768158?text=${encodeURIComponent(`Dzień dobry, policzyłem w kalkulatorze: ${wybrane ? wybrane.opis + ", " : ""}${pole("aukcja").value === "iaai" ? "IAAI" : "Copart"}, ${zl(cena)} $${p ? ", " + p[0] : ""}${wcReczna != null ? `, wartość celna ${zl(wcReczna)} $` : ""} – ok. ${zl(t.razemZVat)} zł pod domem. Proszę o dokładną wycenę.`)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.3-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20z"/></svg>Wyślij nam – policzymy dokładnie</a>
       <a class="btn btn-line" href="../#zamowienie">Znajdźcie mi auto</a></div>`;
   };
