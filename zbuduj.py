@@ -524,14 +524,16 @@ def karta_licytacji(l, baza):
 
 
 def co_zawiera_cena(tylko_gotowe=False):
-    return """<div class="dwie">
-  {"" if tylko_gotowe else '''<div class="ramka"><h3>Do naprawy</h3><ul class="lista-ok">
-    <li>auto kupione w USA i przywiezione do Polski</li><li>cło, akcyza i VAT zapłacone, auto odprawione</li>
-    <li>dokumenty z USA</li><li>stan jak na zdjęciach z aukcji – naprawiasz sam albo zlecasz nam</li></ul></div>'''}
-  <div class="ramka"><h3>Na gotowo</h3><ul class="lista-ok">
-    <li>wszystko z ceny „do naprawy”</li><li>naprawa blacharsko-lakiernicza i wymiana uszkodzonych części</li>
-    <li>przetłumaczone dokumenty i badanie techniczne</li><li>auto gotowe do rejestracji i jazdy</li></ul></div>
-</div>"""
+    """Dwie ramki: do naprawy i na gotowo. Przy aucie bez ceny „do naprawy” tylko „na gotowo” (z pełną listą)."""
+    baza_ceny = ("<li>auto kupione w USA i przywiezione do Polski</li><li>cło, akcyza i VAT zapłacone, auto odprawione</li>"
+                 "<li>dokumenty z USA</li>")
+    do_naprawy = ('<div class="ramka"><h3>Do naprawy</h3><ul class="lista-ok">' + baza_ceny
+                  + "<li>stan jak na zdjęciach z aukcji – naprawiasz sam albo zlecasz nam</li></ul></div>")
+    na_gotowo = ('<div class="ramka"><h3>Na gotowo</h3><ul class="lista-ok">'
+                 + (baza_ceny if tylko_gotowe else "<li>wszystko z ceny „do naprawy”</li>")
+                 + "<li>naprawa blacharsko-lakiernicza i wymiana uszkodzonych części</li>"
+                   "<li>przetłumaczone dokumenty i badanie techniczne</li><li>auto gotowe do rejestracji i jazdy</li></ul></div>")
+    return f'<div class="dwie">{"" if tylko_gotowe else do_naprawy}{na_gotowo}</div>'
 
 
 def faq_html(baza, lista=FAQ):
@@ -873,7 +875,16 @@ def strona_prywatnosci():
     return strona("polityka-prywatnosci/", "Polityka prywatności | Fordy z USA", "Polityka prywatności strony Fordy z USA.", tresc, baza)
 
 
+# Kontrola przed zapisem: w widocznej treści strony nie może być kodu Pythona (np. niewykonany warunek w zwykłym napisie,
+# jak 2026-12-15 w „Co zawiera cena”). Gdy coś znajdzie, przebudowa się zatrzymuje i na stronie zostaje poprzednia wersja.
+RESZTKI_KODU = re.compile(r"\{[^{}<]{0,60}\bif\b[^{}<]{0,60}\}|'{3}|\x22{3}|\{(?:e|a|m|l|z|FIRMA)\[|\{e\(|\b(?:None|True|False)\b")
+
+
 def zapisz(sciezka, tresc):
+    if sciezka.endswith(".html"):
+        widoczne = re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", "", tresc, flags=re.S))
+        if (m := RESZTKI_KODU.search(widoczne)):
+            sys.exit(f"BŁĄD w {sciezka}: w treści strony jest kod: …{widoczne[max(0, m.start() - 40):m.end() + 40].strip()}…")
     p = WWW / sciezka
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(tresc, encoding="utf-8")
