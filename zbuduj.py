@@ -130,7 +130,9 @@ def pobierz_auta():
             if z["sciezka"] not in podpisane:
                 continue
             plik = z["sciezka"].removeprefix("www/")  # <auto>/<zdjęcie>.jpg
-            zdj.append({"plik": plik, "url": podpisane[z["sciezka"]], "podpis": PODPIS_ZDJECIA.get(z["zrodlo"], "")})
+            zdj.append({"plik": plik, "url": podpisane[z["sciezka"]], "podpis": PODPIS_ZDJECIA.get(z["zrodlo"], ""),
+                        "grupa": "wlasne" if z["zrodlo"] == "moje" else "aukcja" if z["zrodlo"] == "aukcja" else "plac"})
+        zdj.sort(key=lambda z: ["wlasne", "aukcja", "plac"].index(z["grupa"]))  # kolejność jak sekcje galerii
         wynik.append({
             "id": a["id"], "nazwa": nazwa, "rok": str(rok or ""), "status": STATUS_ETAPU.get(etap, "transport"), "etap": etap,
             "gdzie": OPIS_ETAPU.get(etap, "") + (f" (statek {a['statek'].title()})" if etap == "statek" and a.get("statek") else ""),
@@ -144,10 +146,19 @@ def pobierz_auta():
     return wynik
 
 
+WERSJA_ZDJEC = "2: 1600/800/320, jakość 86/84/80"
+
+
 def zapisz_zdjecia(auta):
-    """Zdjęcia do www/zdjecia/<auto>/<id>.jpg (≤1280 px) + <id>-m.jpg (640 px, karty i telefon) + <id>-t.jpg (240 px, miniatury).
+    """Zdjęcia do www/zdjecia/<auto>/<id>.jpg (≤1600 px) + <id>-m.jpg (800 px, karty i telefon) + <id>-t.jpg (320 px, miniatury).
     Pobiera tylko nowe; usuwa nieużywane."""
     folder = WWW / "zdjecia"
+    # zmiana rozmiarów/jakości → stare pliki (także z pamięci GitHub Actions) do wygenerowania od nowa
+    znacznik = folder / ".wersja"
+    if folder.exists() and (not znacznik.exists() or znacznik.read_text() != WERSJA_ZDJEC):
+        shutil.rmtree(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    znacznik.write_text(WERSJA_ZDJEC)
     potrzebne = set()
     for a in auta:
         dobre = []
@@ -159,7 +170,7 @@ def zapisz_zdjecia(auta):
                 if not (cel.exists() and mini.exists() and maly.exists()):
                     cel.parent.mkdir(parents=True, exist_ok=True)
                     im = Image.open(io.BytesIO(urllib.request.urlopen(z["url"], timeout=60).read())).convert("RGB")
-                    for plik, bok, jakosc in ((cel, 1280, 80), (mini, 640, 80), (maly, 240, 75)):
+                    for plik, bok, jakosc in ((cel, 1600, 86), (mini, 800, 84), (maly, 320, 80)):
                         kopia = im.copy(); kopia.thumbnail((bok, bok))
                         kopia.save(plik, "JPEG", quality=jakosc, optimize=True, progressive=True)
                 for klucz, plik in (("", cel), ("m", mini), ("t", maly)):
@@ -664,6 +675,24 @@ def glowna(auta, licytacje):
                   dane=[org, faq_ld()])
 
 
+GRUPY_ZDJEC = [("wlasne", "Zdjęcia auta"), ("aukcja", "Z aukcji w USA"), ("plac", "Z odbioru, portu i załadunku")]
+
+
+def miniatury_w_sekcjach(a, baza):
+    """Miniatury pogrupowane: własne, z aukcji, z Atlantic. Numeracja wspólna (tak jak w data-zdjecia), więc galeria w strona.js działa bez zmian."""
+    numer = {id(z): i for i, z in enumerate(a["zdjecia"])}
+    def przycisk(z):
+        i = numer[id(z)]
+        return (f'<button aria-label="Zdjęcie {i + 1}" aria-current="{str(i == 0).lower()}"><img src="{baza}zdjecia/{z["plik"].replace(".jpg", "-t.jpg")}" '
+                f'alt="{e(a["nazwa"])} {a["rok"]}{f", {a['przebieg']} tys. km" if a["przebieg"] else ""} – {e(male(z["podpis"] or "zdjęcie"))} {i + 1}" '
+                f'width="{z.get("tw", 320)}" height="{z.get("th", 240)}" loading="lazy"></button>')
+    sekcje = [(n, [z for z in a["zdjecia"] if z.get("grupa") == g]) for g, n in GRUPY_ZDJEC]
+    sekcje = [(n, l) for n, l in sekcje if l]
+    if len(sekcje) == 1:
+        return f'<div class="miniatury">{"".join(przycisk(z) for z in sekcje[0][1])}</div>'
+    return "".join(f'<h3 class="gal-sekcja">{n} <span>{len(l)}</span></h3><div class="miniatury">{"".join(przycisk(z) for z in l)}</div>' for n, l in sekcje)
+
+
 def strona_auta(a, auta):
     baza = "../../"
     m = model_auta(a)
@@ -673,7 +702,7 @@ def strona_auta(a, auta):
         gal = f"""<div class="galeria" data-zdjecia="{e(json.dumps(zdj, ensure_ascii=False))}">
   <button class="glowne" aria-label="Powiększ zdjęcie"><img src="{zdj[0]['url']}" srcset="{zdj[0]['mini']} {z0.get('mw', 640)}w, {zdj[0]['url']} {z0.get('w', 1280)}w" sizes="(max-width: 900px) 100vw, 60vw" alt="{e(a['nazwa'])} {a['rok']} – {male(zdj[0]['podpis'] or 'zdjęcie')} 1" width="{z0.get('w', 1280)}" height="{z0.get('h', 960)}" fetchpriority="high">{f'<span class="n">1 / {len(zdj)}</span>' if len(zdj) > 1 else ''}</button>
   <figcaption>{e(zdj[0]['podpis'])}</figcaption>
-  <div class="miniatury">{"".join(f'<button aria-label="Zdjęcie {i + 1}" aria-current="{str(i == 0).lower()}"><img src="{baza}zdjecia/{z["plik"].replace(".jpg", "-t.jpg")}" alt="{e(a["nazwa"])} {a["rok"]}{f", {a['przebieg']} tys. km" if a["przebieg"] else ""} – {e(male(z["podpis"] or "zdjęcie"))} {i + 1}" width="{z.get("tw", 240)}" height="{z.get("th", 180)}" loading="lazy"></button>' for i, z in enumerate(a["zdjecia"]))}</div>
+  {miniatury_w_sekcjach(a, baza)}
 </div>
 <dialog id="powiekszenie" aria-label="Zdjęcia"><div class="dlg-pasek"><span class="licznik" aria-live="polite"></span><span><button class="btn" data-poprz aria-label="Poprzednie">‹</button> <button class="btn" data-nast aria-label="Następne">›</button> <button class="btn" data-zamknij>Zamknij</button></span></div><img alt=""></dialog>"""
     else:
