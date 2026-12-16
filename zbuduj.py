@@ -450,8 +450,9 @@ def kontakt(baza):
     {formularz("oddzwon", baza, "Proszę o telefon", '<label>Kiedy najlepiej?<select data-tresc="Kiedy dzwonić"><option>jak najszybciej</option><option>9–12</option><option>12–15</option><option>15–18</option><option>po 18</option></select></label>')}
   </div>
 </div>
-<footer class="wrap stopka"><span>© {datetime.date.today().year} {FIRMA['nazwa']}</span><a href="{baza}kalkulator-importu-z-usa/">Kalkulator importu</a>
-  {"".join(f'<a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a>' for m in MODELE)}<a href="{baza}o-nas/">O nas</a><a href="{baza}polityka-prywatnosci/">Polityka prywatności</a></footer></div>"""
+<footer class="wrap stopka"><nav class="stopka-kol" aria-label="Modele"><b>Fordy z USA</b><ul class="stopka-modele">{"".join(f'<li><a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a></li>' for m in MODELE)}</ul></nav>
+  <nav class="stopka-kol" aria-label="Firma"><b>Firma</b><ul><li><a href="{baza}kalkulator-importu-z-usa/">Kalkulator importu</a></li><li><a href="{baza}o-nas/">O nas</a></li><li><a href="{baza}polityka-prywatnosci/">Polityka prywatności</a></li></ul></nav>
+  <p class="stopka-prawa">© {datetime.date.today().year} {FIRMA['nazwa']}</p></footer></div>"""
 
 
 def ceny(a, duze=False):
@@ -529,7 +530,7 @@ def karta_licytacji(l, baza):
     return f"""<article class="car" data-licytacja="{e(l.get('licytacja', ''))}">
   <div class="photo">{foto}<div class="chipy"><span class="chip s-licytacja">Licytacja{(' · ' + kiedy) if kiedy else ''}</span></div></div>
   <div class="car-body">
-    <div><h3>{e(nazwa)} <span class="muted">{e(l.get('wersja', ''))}</span></h3><div class="spec">{e(spec)}</div></div>
+    <div><h3>{e(" ".join(x for x in [nazwa, l.get('wersja', '')] if x))}</h3><div class="spec">{e(spec)}</div></div>
     <dl>{wiersz("Przebieg", km)}{wiersz("Uszkodzenie", l.get("uszkodzenie"))}{wiersz("Stan", l.get("stan"))}{wiersz("Lokalizacja", l.get("lokalizacja"))}</dl>
     {f'<div class="ceny"><div class="cena"><span>Szacunkowo</span><b>{e(l["cena"])}</b></div><small>pod domem: z akcyzą, wszystkimi opłatami i naszą prowizją, bez naprawy</small></div>' if l.get("cena") else '<div class="cena-tel">Cena po wycenie</div>'}
     <div class="actions"><a class="btn btn-line" href="{baza}kalkulator-importu-z-usa/{('#okazja=' + l['kalk']['h'][0]) if (l.get('kalk') or {}).get('h') else ''}">Policz koszt</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={wa}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj</a></div>
@@ -606,9 +607,10 @@ def sekcja_zamowienia(baza):
 
 def sekcja_finansowania(baza):
     return f"""<section id="finansowanie"><div class="dwie">
-  <div><div class="sec-head"><h2>Leasing i kredyt</h2></div>
-    <p class="tekst">Nie musisz płacić całej kwoty od razu. Na auto z naszej oferty albo sprowadzane na zamówienie przygotujemy propozycję
-      leasingu (dla firm) lub kredytu (dla osób prywatnych). Przy autach na fakturę VAT 23% firma może odliczyć VAT.</p></div>
+  <div class="fin-opis"><div class="sec-head"><h2>Leasing i kredyt</h2></div>
+    <p class="tekst">Nie musisz płacić całej kwoty od razu. Zostaw numer – przygotujemy propozycję finansowania na wybrane auto.</p>
+    <ul class="lista-ok"><li>Leasing dla firm, kredyt dla osób prywatnych</li><li>Na auto z naszej oferty albo sprowadzane na zamówienie</li>
+      <li>Przy autach na fakturę VAT 23% firma może odliczyć VAT</li><li>Oddzwonimy – w godzinach otwarcia zwykle tego samego dnia</li></ul></div>
   <div class="ramka">{formularz("finansowanie", baza, "Zapytaj o finansowanie",
       '<div class="pola"><label>Rodzaj<select data-tresc="Rodzaj"><option>leasing</option><option>kredyt</option><option>jeszcze nie wiem</option></select></label>'
       '<label>Kwota (zł)<input inputmode="numeric" data-tresc="Kwota" maxlength="20"></label></div>'

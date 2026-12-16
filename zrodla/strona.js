@@ -297,16 +297,25 @@ if (kalk && typeof KALK !== "undefined") {
 
 // ---------- okazje z licytacji (karty w HTML z zbuduj.py; strona przebudowuje się co godzinę) ----------
 // Ukrywa licytacje, które już się odbyły (data lokalna), i pokazuje najwyżej data-limit kart z przyciskiem „Pokaż wszystkie”.
+// Licytacja dziś / jutro (data odwiedzającego): „Licytacja · dziś” zamiast daty z HTML.
 const dzis = new Date().toLocaleDateString("sv-SE");
+const jutroD = new Date(); jutroD.setDate(jutroD.getDate() + 1);
+const jutro = jutroD.toLocaleDateString("sv-SE");
 for (const siatka of $$(".grid[data-limit]")) {
   const karty = $$(".car[data-licytacja]", siatka);
   for (const k of karty) if (k.dataset.licytacja && k.dataset.licytacja < dzis) k.remove();
+  for (const k of karty) {
+    const chip = $(".s-licytacja", k);
+    if (!chip || (k.dataset.licytacja !== dzis && k.dataset.licytacja !== jutro)) continue;
+    chip.textContent = "Licytacja · " + (k.dataset.licytacja === dzis ? "dziś" : "jutro");
+    chip.classList.toggle("dzis", k.dataset.licytacja === dzis);
+  }
   const zostaly = $$(".car", siatka), limit = +siatka.dataset.limit;
   if (!zostaly.length) { siatka.closest("section").hidden = true; continue; }
   if (zostaly.length <= limit) continue;
   zostaly.forEach((k, i) => { k.hidden = i >= limit; });
   const b = document.createElement("button");
-  b.className = "btn btn-line"; b.type = "button"; b.style.marginTop = "14px";
+  b.className = "btn btn-line pokaz-wszystkie"; b.type = "button";
   b.textContent = `Pokaż wszystkie (${zostaly.length})`;
   b.addEventListener("click", () => { for (const k of zostaly) k.hidden = false; b.remove(); });
   siatka.after(b);
