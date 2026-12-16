@@ -236,7 +236,7 @@ dialog img { width: 100%; max-height: 86vh; object-fit: contain; }
 .opinia summary:hover .wiecej { text-decoration: underline; }
 .opinia footer { color: var(--muted); font-size: .9rem; margin-top: auto; }
 .opinia .kto { font-weight: 600; color: var(--ink); }
-.opinie-info { color: var(--muted); font-size: .85rem; margin: 12px 0 0; max-width: 72ch; }
+.opinie-info { color: var(--muted); font-size: .75rem; margin: 10px 0 0; max-width: 72ch; }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
 .faq summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style-position: inside; }
 .faq details > div { padding: 0 16px 14px; color: var(--muted); }
