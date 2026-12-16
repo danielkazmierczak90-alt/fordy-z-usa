@@ -725,14 +725,13 @@ IKONA_POLECA = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="
 
 
 def sekcja_opinii():
-    """Najnowsza opinia duża (z „Poleca”), reszta mniejsza obok; na telefonie reszta przewijana w bok."""
-    def opinia(o, glowna):
+    """Ciemny pas jak baner: równe karty w rzędzie, na telefonie przewijane w bok."""
+    def opinia(o):
         tekst, kto, zrodlo = str(o.get("tekst") or "").strip(), str(o.get("kto") or "").strip(), str(o.get("zrodlo") or "facebook")
-        limit, skrot = (320, 240) if glowna else (200, 150)
-        if len(" ".join(tekst.split())) <= limit:
+        if len(" ".join(tekst.split())) <= 220:
             tresc = f"<p>{e(tekst)}</p>"
         else:
-            tresc = f'<details><summary><span class="skrot">{e(skroc(tekst, skrot))}</span> <span class="wiecej">więcej</span></summary><p>{e(tekst)}</p></details>'
+            tresc = f'<details><summary><span class="skrot">{e(skroc(tekst, 170))}</span> <span class="wiecej">więcej</span></summary><p>{e(tekst)}</p></details>'
         kto_ladnie = kto or ("Rekomendacja na Facebooku" if zrodlo == "facebook" else "Opinia klienta")
         kiedy = "" if zrodlo == "facebook" else e(zrodlo)
         try:
@@ -741,10 +740,8 @@ def sekcja_opinii():
         except ValueError:
             pass
         awatar = e(kto[0].upper()) if kto else "✓"
-        return (f'<blockquote class="opinia{" glowna" if glowna else ""}">'
-                + (f'<span class="poleca">{IKONA_POLECA}Poleca</span>' if glowna else "") + tresc
+        return (f'<blockquote class="opinia"><span class="poleca">{IKONA_POLECA}Poleca</span>' + tresc
                 + f'<footer class="autor"><span class="awatar" aria-hidden="true">{awatar}</span><span><b>{e(kto_ladnie)}</b>{f"<small>{kiedy}</small>" if kiedy else ""}</span></footer></blockquote>')
-    reszta = "".join(opinia(o, False) for o in OPINIE[1:])
     if OPINIE_WYNIK:
         poleca, wszystkie = OPINIE_WYNIK
         proc = poleca * 100 // wszystkie  # w dół: 99,6% to nie 100%
@@ -753,8 +750,8 @@ def sekcja_opinii():
                     f'<span><strong>poleca nas na Facebooku</strong>{wszystkie} {ile}</span></a>')
     else:
         naglowek = "<p>Sprowadziliśmy już kilkadziesiąt aut w tym roku.</p>"
-    return f"""<section id="opinie"><div class="sec-head"><h2>Opinie z Facebooka</h2>{naglowek}</div>
-  <div class="opinie{" z-lista" if reszta else ""}">{opinia(OPINIE[0], True)}{f'<div class="opinie-lista">{reszta}</div>' if reszta else ""}</div>
+    return f"""<section id="opinie" class="band opinie-pas"><div class="sec-head"><h2>Opinie z Facebooka</h2>{naglowek}</div>
+  <div class="opinie">{"".join(opinia(o) for o in OPINIE)}</div>
   <p class="opinie-info">{e(OPINIE_INFORMACJA)}</p>
   <div class="actions" style="margin-top:14px;max-width:560px"><a class="btn btn-line" href="{FIRMA['fb']}/reviews" target="_blank" rel="noopener">Zobacz wszystkie opinie na Facebooku</a>
     <a class="btn btn-line" href="{FIRMA['fb']}" target="_blank" rel="noopener">Odebrane auta na Facebooku</a></div></section>"""
