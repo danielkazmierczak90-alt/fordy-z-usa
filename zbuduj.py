@@ -464,10 +464,13 @@ def kontakt(baza):
 
 def ceny(a, duze=False):
     if not a["cena"] and not a["do_naprawy"]:
-        return '<div class="cena-tel">Cena na telefon</div>'
-    wiersze = ""
+        # bez ceny: zamiast szarego „Cena na telefon” wezwanie do pytania (link obok, nie w linku karty)
+        wa = urllib.request.quote(f"Dzień dobry, pytam o cenę: {a['nazwa']} {a['rok']} {ADRES}/auto/{a['slug']}/")
+        wiersze = f'<div class="cena"><span>Cena</span><a class="cena-pyt" href="{FIRMA["whatsapp"]}?text={wa}" target="_blank" rel="noopener">Zapytaj o cenę →<span class="sr"> {e(a["nazwa"])} {a["rok"]}</span></a></div>'
+    else:
+        wiersze = ""
     if a["do_naprawy"]:
-        wiersze += f'<div class="cena"><span>Do naprawy</span><b>{zl(a["do_naprawy"])}</b></div>'
+        wiersze += f'<div class="cena drugi"><span>Do naprawy</span><b>{zl(a["do_naprawy"])}</b></div>'
     if a["cena"]:
         wiersze += f'<div class="cena"><span>Na gotowo</span><b>{zl(a["cena"])}</b></div>'
     roznica = f' · na gotowo = +{zl(a["cena"] - a["do_naprawy"])}: naprawa i przygotowanie do rejestracji' if duze and a["cena"] and a["do_naprawy"] else ""
@@ -488,11 +491,15 @@ def wiersz(t, v):
 def karta(a, baza, od_razu=False):
     link = f"{baza}auto/{a['slug']}/"
     km = f", {a['przebieg']} tys. km" if a["przebieg"] else ""
+    # auto z USA już w Polsce: krótko, co jest w cenie (jak w co_zawiera_cena; serwis tylko przy Fordach na gotowo, jak pakiet_na_gotowo)
+    w_cenie = ("cło, akcyza, VAT, serwis" if a["cena"] and a["nazwa"].upper().startswith("FORD") else "cło, akcyza i VAT") \
+        if a["usa"] and a["status"] in ("na-miejscu", "przygotowanie") else ""
     if a["zdjecia"]:
         z = a["zdjecia"][0]
         mini = z["plik"].replace(".jpg", "-m.jpg")
         foto = f'<img src="{baza}zdjecia/{mini}" alt="{e(a["nazwa"])} {a["rok"]}{km}{" z USA" if a["usa"] else ""}" {"" if od_razu else 'loading="lazy" '}width="{z['mw']}" height="{z['mh']}">'
         foto += f'<span class="n">{len(a["zdjecia"])} zdjęć</span>' if len(a["zdjecia"]) > 1 else ""
+        foto += '<span class="z-aukcji">Zdjęcie z aukcji</span>' if z["grupa"] == "aukcja" else ""
     else:
         foto = SYLWETKA + '<span class="note">Zdjęcia wkrótce</span>'
     nr = NR_ETAPU.get(a["etap"], 0)
@@ -502,7 +509,7 @@ def karta(a, baza, od_razu=False):
   <div class="photo">{foto}{chipy(a)}{postep}</div>
   <div class="car-body">
     <div><h3><a href="{link}">{e(a['nazwa'])}<span class="sr"> {a['rok']}{km}</span></a></h3><div class="spec">{" · ".join(x for x in [a['rok'], f"{a['przebieg']} tys. km" if a['przebieg'] else "", a['spec'].get('silnik', ''), "4x4" if "4x4" in a['spec'].get('naped', '') else ""] if x)}</div></div>
-    <dl>{wiersz("Gdzie jest", a["gdzie"])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}</dl>
+    <dl>{wiersz("Gdzie jest", a["gdzie"].split(" (statek ")[0])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}{wiersz("W cenie", w_cenie)}</dl>
     {ceny(a) if a["status"] != "sprzedane" else '<div class="cena-tel">Sprzedane – sprowadzimy podobne</div>'}
     <div class="actions"><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={urllib.request.quote(f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}{km} {ADRES}/auto/{a['slug']}/")}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj o to auto<span class="sr">: {e(a['nazwa'])} {a['rok']}{km}</span></a></div>
   </div>
