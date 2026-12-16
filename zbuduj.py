@@ -3,7 +3,8 @@
 Auta z „Moich aut” (Supabase, funkcja oferta_publiczna: tylko „Na stronie”, bez VIN i kosztów), zdjęcia kopiowane do www/zdjecia
 (z miniaturami), każde auto i każdy model ma własną stronę z treścią w HTML – Google widzi ją bez JavaScriptu.
 Uruchom:  python zbuduj.py        (potem otwórz www/index.html)
-Opinie:   python zbuduj.py --opinie   (pobiera rekomendacje z fanpage'a do zrodla/opinie.json; pyta o token strony)
+Opinie:   python zbuduj.py --opinie   (pobiera rekomendacje z fanpage'a do zrodla/opinie.json; token z FB_PAGE_TOKEN,
+          z ~/.fb-oferta/config.json albo wpisany ręcznie)
 """
 import datetime, html, io, json, os, pathlib, re, shutil, sys, urllib.request
 
@@ -658,7 +659,17 @@ def opinie_z_facebooka(token):
 def zapisz_opinie_z_facebooka():
     """--opinie: pobiera rekomendacje i nadpisuje zrodla/opinie.json. Przy błędzie albo braku opinii plik zostaje bez zmian."""
     import getpass
-    token = os.environ.get("FB_PAGE_TOKEN", "").strip() or getpass.getpass("Token strony (EAA…, niewidoczny przy wpisywaniu): ").strip()
+    token = os.environ.get("FB_PAGE_TOKEN", "").strip()
+    fb_oferta = pathlib.Path.home() / ".fb-oferta" / "config.json"  # token strony zapisany przez skill fb-oferta (setup)
+    if not token and fb_oferta.exists():
+        try:
+            cfg = json.loads(fb_oferta.read_text(encoding="utf-8"))
+            token = cfg.get("page_token", "").strip()
+            print(f"Token z {fb_oferta} (strona: {cfg.get('page_name', '?')})")
+        except Exception as b:
+            print(f"Nie odczytałem {fb_oferta} ({type(b).__name__})")
+    if not token:
+        token = getpass.getpass("Token strony (EAA…, niewidoczny przy wpisywaniu): ").strip()
     if not token:
         sys.exit("Brak tokenu – zrodla/opinie.json bez zmian.")
     lista = opinie_z_facebooka(token)
