@@ -41,7 +41,7 @@ OPINIE = []  # wypełniane w main()
 FB_API = "v27.0"
 OPINIE_MAX = 6
 # Omnibus: trzeba podać, czy i jak sprawdzamy autorów opinii. Nie sprawdzamy, więc nie piszemy „opinie klientów”.
-OPINIE_INFORMACJA = "Rekomendacje z naszego fanpage'a. Nie sprawdzamy, czy autor kupił u nas auto."
+OPINIE_INFORMACJA = "Rekomendacje z naszego fanpage'a – nie weryfikujemy ich autorów."
 
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
