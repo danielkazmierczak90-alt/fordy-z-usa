@@ -226,16 +226,35 @@ dialog img { width: 100%; max-height: 86vh; object-fit: contain; }
 .modele a { display: block; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
 .modele b { display: block; font: 700 1.25rem var(--display); }
 .modele span { color: var(--muted); font-size: .9rem; }
-.opinie { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.opinia { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 0; display: flex; flex-direction: column; overflow-wrap: anywhere; }
-.opinia p { margin: 0 0 8px; }
-.opinia summary { list-style: none; cursor: pointer; margin: 0 0 8px; }
+/* opinie: najnowsza duża z „Poleca”, reszta obok (na telefonie przewijana w bok) */
+.opinie { display: grid; gap: 14px; }
+@media (min-width: 900px) { .opinie.z-lista { grid-template-columns: 1.35fr 1fr; align-items: start; } }
+.opinia { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-wrap: anywhere; }
+.opinia p { margin: 0 0 10px; }
+.opinia summary { list-style: none; cursor: pointer; margin: 0 0 10px; }
 .opinia summary::-webkit-details-marker { display: none; }
 .opinia details[open] > summary { display: none; }
 .opinia .wiecej { color: var(--accent); font-weight: 600; }
 .opinia summary:hover .wiecej { text-decoration: underline; }
-.opinia footer { color: var(--muted); font-size: .9rem; margin-top: auto; }
-.opinia .kto { font-weight: 600; color: var(--ink); }
+.opinia.glowna { position: relative; border-left: 4px solid var(--ok); padding: 24px 24px 22px; }
+.opinia.glowna::before { content: "”"; position: absolute; top: -12px; right: 18px; font: 700 7rem/1 var(--display); color: color-mix(in srgb, var(--ok) 22%, transparent); pointer-events: none; }
+.opinia.glowna p, .opinia.glowna .skrot { font: 600 clamp(1.3rem, 3.2vw, 1.7rem)/1.25 var(--display); text-wrap: pretty; }
+.opinia.glowna p { margin: 14px 0 18px; } .opinia.glowna summary { margin: 14px 0 18px; }
+.poleca { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 7px; border-radius: 999px; font: 600 .8rem var(--body); color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
+.poleca svg { width: 14px; height: 14px; }
+.autor { display: flex; align-items: center; gap: 10px; }
+.autor b { display: block; line-height: 1.2; }
+.autor small { display: block; color: var(--muted); font-size: .85rem; }
+.awatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 700 1.15rem var(--display); color: var(--accent-ink); background: var(--accent); }
+.opinie-lista { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.opinie-lista .opinia { flex: 0 0 82%; scroll-snap-align: start; }
+.opinie-lista .awatar { width: 32px; height: 32px; font-size: .95rem; }
+@media (min-width: 900px) { .opinie-lista { flex-direction: column; overflow: visible; padding-bottom: 0; } .opinie-lista .opinia { flex-basis: auto; } }
+.wynik { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.wynik b { font: 700 clamp(2.4rem, 7vw, 3.2rem)/1 var(--display); color: var(--ok); }
+.wynik span { line-height: 1.3; color: var(--muted); }
+.wynik strong { display: block; color: var(--ink); }
+.wynik:hover strong { text-decoration: underline; }
 .opinie-info { color: var(--muted); font-size: .75rem; margin: 10px 0 0; max-width: 72ch; }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
 .faq summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style-position: inside; }
