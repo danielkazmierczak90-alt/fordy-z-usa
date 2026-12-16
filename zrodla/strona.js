@@ -9,7 +9,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
 // ---------- trasa w banerze (strona główna): przystanek pokazuje tylko auta na tym etapie, drugie kliknięcie – wszystkie ----------
-const trasa = $("#trasa");
+// chip „Pokaż wszystkie ✕” przy nagłówku listy zdejmuje filtr (to samo co drugie kliknięcie przystanku)
+const trasa = $("#trasa"), filtrEtapu = $("#filtr-etapu");
 if (trasa) trasa.addEventListener("click", e => {
   const b = e.target.closest(".przystanek");
   if (!b) return;
@@ -17,8 +18,11 @@ if (trasa) trasa.addEventListener("click", e => {
   for (const x of $$(".przystanek", trasa)) x.setAttribute("aria-pressed", String(wlacz && x === b));
   for (const k of $$("#lista .car")) k.hidden = wlacz && k.dataset.etap !== b.dataset.e;
   $("#oferta-tytul").textContent = wlacz ? b.dataset.tytul : "Wszystkie auta";
+  filtrEtapu.hidden = !wlacz;
+  filtrEtapu.setAttribute("aria-label", wlacz ? "Usuń filtr „" + b.dataset.tytul + "” i pokaż wszystkie auta" : "Pokaż wszystkie auta");
   if (wlacz) $("#oferta").scrollIntoView();
 });
+if (filtrEtapu) filtrEtapu.addEventListener("click", () => $(".przystanek[aria-pressed=true]", trasa).click());
 
 // ---------- galeria (strona auta) ----------
 const galeria = $(".galeria");

@@ -406,7 +406,7 @@ def strona(sciezka, tytul, opis, tresc, baza, aktywny=None, obraz=None, dane=(),
 {kanon}
 {og_img}
 <meta name="theme-color" content="#0f1d33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f1d33'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='15' fill='%23eef2f8' text-anchor='middle'%3EUSA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1d33'/%3E%3Cpath d='M9 5h15v5H15v3.5h8v5h-8V23H9z' fill='%23fff'/%3E%3Crect x='6' y='25.5' width='20' height='3' rx='1.5' fill='%23e03a3e'/%3E%3C/svg%3E">
 <link rel="preload" href="{baza}fonty/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{baza}fonty/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{baza}styl.css">
@@ -779,16 +779,26 @@ def glowna(auta, licytacje):
     trasa = "".join(f'<li><button type="button" class="przystanek" data-e="{i}" data-tytul="{TYTUL_ETAPU[i]}" aria-pressed="false"{"" if n else " disabled"}>'
                     f'<b>{n}</b><i></i><span>{nazwa}</span>{f"<small>pierwsze ok. {data_pl(najblizej).replace(' ', chr(160))}</small>" if i == len(ETAPY) - 1 and not n and najblizej else ""}</button></li>'
                     for i, (nazwa, n) in enumerate(zip(ETAPY, na_etapie)))
+    # zdjęcie w banerze (tylko komputer): okładka auta gotowego w Polsce, z naszych zdjęć (nie z aukcji)
+    gotowe = next((a for a in auta if a["etap"] == "gotowe" and a["zdjecia"] and a["zdjecia"][0]["grupa"] == "wlasne"), None)
+    if gotowe:
+        z = gotowe["zdjecia"][0]
+        foto = (f'<a class="hero-foto" href="{baza}auto/{gotowe["slug"]}/"><img src="{baza}zdjecia/{z["plik"].replace(".jpg", "-m.jpg")}" '
+                f'srcset="{baza}zdjecia/{z["plik"].replace(".jpg", "-m.jpg")} {z["mw"]}w, {baza}zdjecia/{z["plik"]} {z["w"]}w" sizes="640px" '
+                f'alt="{e(gotowe["nazwa"])} {gotowe["rok"]} – w Polsce, gotowe do odbioru" width="{z["mw"]}" height="{z["mh"]}" loading="lazy">'
+                f'<span>{e(gotowe["nazwa"])} {gotowe["rok"]} · w Polsce, gotowe do odbioru</span></a>')
+    else:
+        foto = ""
     tresc = f"""<main id="tresc"><div class="band"><div class="wrap hero">
-  <div><h1>Fordy z USA{f'<small>{podtytul}</small>' if auta else ''}</h1>
+  <div><h1>Auta z USA – naprawione i gotowe do rejestracji{f'<small>{podtytul}</small>' if auta else ''}</h1>
     <p>{"Auta z aukcji w USA. Przy każdym widzisz, gdzie teraz jest i kiedy będzie w Polsce – możesz je zarezerwować, zanim przypłynie." if auta else "Sprowadzamy auta z aukcji w USA na zamówienie – z naprawą i przygotowaniem do rejestracji."}</p>
-    <div class="actions"><a class="btn btn-primary" href="#oferta">Zobacz auta</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj na WhatsApp</a></div>
+    <div class="actions"><a class="btn btn-ghost" href="#oferta">Zobacz auta</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj na WhatsApp</a></div>
   </div>
-  {f'<div class="trasa"><p id="trasa-tytul">Gdzie są teraz nasze auta</p><ol id="trasa" aria-labelledby="trasa-tytul">{trasa}</ol></div>' if auta else ""}
+  {f'<div class="hero-prawa">{foto}<div class="trasa"><p id="trasa-tytul">Gdzie są teraz nasze auta</p><ol id="trasa" aria-labelledby="trasa-tytul">{trasa}</ol><p class="trasa-wskazowka">Kliknij etap, żeby pokazać tylko te auta</p></div></div>' if auta else ""}
   <ul class="atuty"><li>Faktura VAT 23%</li><li>Cena ze wszystkimi opłatami</li><li>Naprawa i przygotowanie do rejestracji</li><li>Leasing i kredyt</li></ul>
 </div></div>
 <div class="wrap">
-  <section id="oferta"><div class="sec-head"><h2 id="oferta-tytul">Wszystkie auta</h2><p>Kliknij auto, żeby zobaczyć wszystkie zdjęcia i szczegóły.</p></div>
+  <section id="oferta"><div class="sec-head"><h2 id="oferta-tytul">Wszystkie auta</h2><button type="button" class="filtr-etapu" id="filtr-etapu" hidden>Pokaż wszystkie <span aria-hidden="true">✕</span></button><p>Kliknij auto, żeby zobaczyć wszystkie zdjęcia i szczegóły.</p></div>
     <div class="grid" id="lista">{lista}</div></section>
   {sekcja_opinii() if OPINIE else ""}
   {f'<section id="sprzedane"><div class="sec-head"><h2>Ostatnio sprzedane</h2><p>Te auta już mają nowych właścicieli. Szukasz podobnego? <a href="#zamowienie">Sprowadzimy je dla Ciebie</a>.</p></div><div class="grid">{"".join(karta(a, baza) for a in sprzedane)}</div></section>' if sprzedane else ""}
