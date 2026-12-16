@@ -49,6 +49,7 @@ OPIS_ETAPU = {"kupione": "Kupione na aukcji w USA", "usa": "Jedzie do portu w US
               "naprawa": "W Polsce, w naprawie", "gotowe": "W Polsce, gotowe do odbioru"}
 NR_ETAPU = {"kupione": 0, "usa": 0, "port_usa": 1, "statek": 2, "port_ue": 3, "odprawione": 4, "naprawa": 4, "gotowe": 4, "sprzedane": 4}
 ETAPY = ["Kupione w USA", "Port w USA", "Statek", "Port w Europie", "W Polsce"]
+ETAPY_KROTKO = ["USA", "Port USA", "Statek", "Port UE", "Polska"]  # pasek etapów na stronie auta: jedna linia także na telefonie
 TYTUL_ETAPU = ["Kupione w USA", "W porcie w USA", "Na statku", "W porcie w Europie", "W Polsce"]  # nagłówek listy po kliknięciu przystanku
 PODPIS_ZDJECIA = {"aukcja": "Zdjęcie z aukcji w USA", "atlantic-odbior": "Odbiór z aukcji", "atlantic-port": "Port w USA",
                   "atlantic-zaladunek": "Załadunek do kontenera", "atlantic-rozladunek": "Rozładunek w Europie", "moje": ""}
@@ -725,7 +726,7 @@ def strona_auta(a, auta):
     else:
         gal = f'<div class="photo" style="border-radius:10px">{SYLWETKA}<span class="note">Zdjęcia wkrótce</span></div>'
     nr = NR_ETAPU.get(a["etap"], 0)
-    etapy = "".join(f'<li class="{"teraz" if i == nr else "zrobione" if i < nr else ""}"{' aria-current="step"' if i == nr else ''}>{n}</li>' for i, n in enumerate(ETAPY))
+    etapy = "".join(f'<li class="{"teraz" if i == nr else "zrobione" if i < nr else ""}"{' aria-current="step"' if i == nr else ''}><span class="sr">{n}</span><span aria-hidden="true">{ETAPY_KROTKO[i]}</span></li>' for i, n in enumerate(ETAPY))
     w_drodze = a["status"] == "transport"
     sprzedane = a["status"] == "sprzedane"
     sp = a["spec"]
@@ -738,15 +739,19 @@ def strona_auta(a, auta):
         opis.append("Silnik " + " ".join(x for x in [sp.get("silnik", ""), sp.get("paliwo", "")] if x)
                     + (f", napęd {sp['naped']}" if sp.get("naped") else "") + (f", skrzynia {sp['skrzynia']}" if sp.get("skrzynia") else "") + ".")
     if sprzedane:
-        opis.append("To auto jest już sprzedane. Sprowadzimy dla Ciebie podobne z aukcji w USA.")
+        stan_zd = "To auto jest już sprzedane. Sprowadzimy dla Ciebie podobne z aukcji w USA."
     elif w_drodze:
-        opis.append(f"Teraz: {a['gdzie'][:1].lower() + a['gdzie'][1:]}." + (f" W Polsce będzie około {data_pl(a['w_polsce'])}." if a["w_polsce"] else "") + " Możesz go zarezerwować przed przyjazdem.")
+        stan_zd = "Możesz go zarezerwować przed przyjazdem."
     elif a["status"] == "przygotowanie":
-        opis.append("Auto jest już w Polsce i przygotowujemy je do sprzedaży.")
+        stan_zd = "Auto jest już w Polsce i przygotowujemy je do sprzedaży."
     else:
-        opis.append("Auto jest na miejscu – możesz je obejrzeć po umówieniu się telefonicznie.")
+        stan_zd = "Auto jest na miejscu – możesz je obejrzeć po umówieniu się telefonicznie."
+    opis.append((f"Teraz: {a['gdzie'][:1].lower() + a['gdzie'][1:]}." + (f" W Polsce będzie około {data_pl(a['w_polsce'])}." if a["w_polsce"] else "") + " " if w_drodze else "") + stan_zd)
     if a["uszkodzenie"]:
         opis.append(f"Uszkodzenie według aukcji: {a['uszkodzenie']}" + (f", stan: {a['stan']}." if a["stan"] else "."))
+    # widoczny opis bez powtórzeń z tabeli w panelu (silnik, napęd, uszkodzenie, gdzie jest); pełny `opis` zostaje w meta description i schema.org
+    krotki = " ".join(e(x) for x in [opis[0]] + ([a["opis"]] if a["opis"] else []) + [stan_zd])
+    dopis = ("" if sprzedane else "Numer VIN i raport historii auta wyślemy Ci na WhatsApp – kliknij „Raport historii”.") + (f' Więcej o tym modelu: <a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a>.' if m else '')
     inne = [x for x in auta if x["id"] != a["id"] and x["status"] != "sprzedane"]
     inne = sorted(inne, key=lambda x: model_auta(x) is not m)[:3]
     tresc = f"""<main class="wrap" id="tresc">
@@ -755,19 +760,18 @@ def strona_auta(a, auta):
     <div>{gal}</div>
     <div class="panel">
       {chipy(a)}
-      <div><h1>{e(a['nazwa'])} {a['rok']} {'<span class="sr">z USA</span>' if a['usa'] else ''}</h1><div class="spec">{f"{a['przebieg']} tys. km · " if a['przebieg'] else ""}{'sprowadzony z USA' if a['usa'] else 'wersja europejska'}</div></div>
+      <div class="tytul"><h1>{e(a['nazwa'])} {a['rok']} {'<span class="sr">z USA</span>' if a['usa'] else ''}</h1><div class="spec">{f"{a['przebieg']} tys. km · " if a['przebieg'] else ""}{'sprowadzony z USA' if a['usa'] else 'wersja europejska'}</div></div>
       {"" if sprzedane or not a["usa"] else f'<ol class="etapy" aria-label="Gdzie jest auto">{etapy}</ol>'}
       <dl>{wiersz("Gdzie jest", a["gdzie"])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Przebieg", f"{a['przebieg']} tys. km" if a["przebieg"] else "")}{wiersz("Silnik", " ".join(x for x in [sp.get("silnik", ""), sp.get("paliwo", "")] if x))}{wiersz("Napęd", sp.get("naped"))}{wiersz("Skrzynia", sp.get("skrzynia"))}{wiersz("Nadwozie", sp.get("nadwozie"))}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}</dl>
       {'<div class="cena-tel">Sprzedane</div>' if sprzedane else ceny(a, duze=True)}
-      <div class="actions"><a class="btn btn-primary" href="tel:{FIRMA['tel']}">{IKONA_TEL}Zadzwoń</a><a class="btn btn-wa" href="{wa(('Dzień dobry, szukam auta podobnego do ' if sprzedane else 'Dzień dobry, pytam o ') + a['nazwa'] + ' ' + a['rok'])}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a></div>
+      <div class="actions"><a class="btn btn-wa" href="{wa(('Dzień dobry, szukam auta podobnego do ' if sprzedane else 'Dzień dobry, pytam o ') + a['nazwa'] + ' ' + a['rok'])}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a><a class="btn btn-tel" href="tel:{FIRMA['tel']}">{IKONA_TEL}Zadzwoń</a></div>
       {"" if sprzedane or a["rezerwacja"] else f'<div class="actions"><a class="btn btn-line" href="{wa("Dzień dobry, chcę zarezerwować " + a["nazwa"] + " " + a["rok"] + " " + adres_auta)}" target="_blank" rel="noopener">Zarezerwuj</a><a class="btn btn-line" href="{wa("Dzień dobry, proszę o raport historii auta " + a["nazwa"] + " " + a["rok"] + " " + adres_auta)}" target="_blank" rel="noopener">Raport historii</a></div>'}
       {"" if sprzedane or a["rezerwacja"] else '<p class="notka">Rezerwację ustalamy telefonicznie i potwierdzamy na piśmie. VIN i raport historii wysyłamy przed wpłatą.</p>'}
       <p class="linki"><a href="{FIRMA['messenger']}" target="_blank" rel="noopener">Napisz na Messengerze</a><button type="button" data-udostepnij>Udostępnij</button></p>
     </div>
   </div>
-  <section class="dwie">
-    <div class="ramka"><h2>Opis</h2><p>{" ".join(e(x) for x in opis)}</p>
-      <p class="muted">{"" if sprzedane else "Numer VIN i raport historii auta wyślemy Ci na WhatsApp – kliknij „Raport historii”."}{f' Więcej o tym modelu: <a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a>.' if m else ''}</p></div>
+  <section class="dwie{"" if a["opis"] else " opis-maly"}">
+    {f'<div class="ramka"><h2>Opis</h2><p>{krotki}</p><p class="muted">{dopis}</p></div>' if a["opis"] else f'<div class="opis-krotki"><p>{krotki}</p><p class="muted">{dopis}</p></div>'}
     <div class="ramka"><h2>{"Szukam podobnego" if sprzedane else "Powiadom mnie o przyjeździe" if w_drodze else "Zapytaj o to auto"}</h2>
       {formularz("szukam", baza, "Znajdźcie mi podobne", f'<label>Rocznik, wersja, budżet<textarea data-tresc="Podobne do {e(a["nazwa"])} {a["rok"]}" maxlength="1500"></textarea></label>', dzieki="Dziękujemy! Oddzwonimy z propozycjami aut z aukcji.") if sprzedane else
        formularz("powiadom" if w_drodze else "auto", baza, "Powiadomcie mnie" if w_drodze else "Proszę o telefon", "" if w_drodze else '<label>Pytanie<textarea data-tresc="" maxlength="1000"></textarea></label>', auto_id=a["id"],
