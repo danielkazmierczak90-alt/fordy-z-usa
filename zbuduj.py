@@ -3,6 +3,8 @@
 Auta z „Moich aut” (Supabase, funkcja oferta_publiczna: tylko „Na stronie”, bez VIN i kosztów), zdjęcia kopiowane do www/zdjecia
 (z miniaturami), każde auto i każdy model ma własną stronę z treścią w HTML – Google widzi ją bez JavaScriptu.
 Uruchom:  python zbuduj.py        (potem otwórz www/index.html)
+Opinie:   python zbuduj.py --opinie   (pobiera rekomendacje z fanpage'a do zrodla/opinie.json; token z FB_PAGE_TOKEN,
+          z ~/.fb-oferta/config.json albo wpisany ręcznie)
 """
 import datetime, html, io, json, os, pathlib, re, shutil, sys, urllib.request
 
@@ -33,8 +35,14 @@ FIRMA = {
     "whatsapp": "https://wa.me/48736768158",
 }
 MAPA = "https://www.google.com/maps/search/?api=1&query=" + urllib.request.quote("Ośno 48F, 87-700 Ośno")
-# Opinie klientów do pokazania na stronie (z Facebooka / Google): {"tekst": …, "kto": …, "gwiazdki": 5}. Pusta = tylko link.
-OPINIE = []
+# Opinie klientów: strona bierze je z zrodla/opinie.json – {"tekst": …, "kto": …, "data": "RRRR-MM-DD", "zrodlo": "facebook"}. Pusta = brak sekcji.
+# Plik odświeża ręcznie „python zbuduj.py --opinie” (Graph API, token strony – więc „me” to fanpage); token nie trafia na GitHuba.
+OPINIE = []  # wypełniane w main()
+OPINIE_WYNIK = None  # (ile poleca, ile wszystkich) – licznik „X% poleca” z zrodla/opinie.json
+FB_API = "v27.0"
+OPINIE_MAX = 4
+# Omnibus: trzeba podać, czy i jak sprawdzamy autorów opinii. Nie sprawdzamy, więc nie piszemy „opinie klientów”.
+OPINIE_INFORMACJA = "Rekomendacje z naszego fanpage'a – nie weryfikujemy ich autorów."
 
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
@@ -617,11 +625,135 @@ def sekcja_finansowania(baza):
 </div></section>"""
 
 
+def skroc_nazwisko(n):
+    """„Marek Kowalski” → „Marek K.” – repo jest publiczne, pełne nazwiska zostałyby w historii gita."""
+    czesci = str(n or "").split()
+    return f"{czesci[0]} {czesci[-1][0]}." if len(czesci) > 1 else " ".join(czesci)
+
+
+def opinie_z_facebooka(token):
+    """{"poleca": ile pozytywnych, "wszystkie": ile rekomendacji, "opinie": pozytywne z tekstem} z Graph API. Przy błędzie: None."""
+    ukryj = lambda s: str(s).replace(token, "<TOKEN>")
+    try:
+        adres = f"https://graph.facebook.com/{FB_API}/me/ratings?" + urllib.parse.urlencode(
+            {"fields": "created_time,recommendation_type,review_text,reviewer", "limit": 100, "access_token": token})
+        lista, poleca, wszystkie = [], 0, 0
+        for _ in range(20):  # najwyżej 20 stron po 100
+            odp = json.loads(urllib.request.urlopen(adres, timeout=30).read())
+            for r in odp.get("data") or []:
+                # licznik „X% poleca” liczy wszystkie rekomendacje, także bez tekstu i negatywne – jak na Facebooku
+                if r.get("recommendation_type") in ("positive", "negative"):
+                    wszystkie += 1
+                    poleca += r["recommendation_type"] == "positive"
+                tekst = r.get("review_text") or ""
+                if r.get("recommendation_type") == "positive" and tekst.strip():
+                    lista.append({"tekst": tekst.strip(), "kto": skroc_nazwisko((r.get("reviewer") or {}).get("name", "")),
+                                  "data": (r.get("created_time") or "")[:10], "zrodlo": "facebook"})
+            adres = (odp.get("paging") or {}).get("next")
+            if not adres:
+                break
+        print(f"Opinie z Facebooka: {poleca} z {wszystkie} poleca, {len(lista)} pozytywnych z tekstem")
+        return {"poleca": poleca, "wszystkie": wszystkie, "opinie": lista}
+    except Exception as b:  # adresów nie wypisujemy – paging.next zawiera token
+        if isinstance(b, urllib.error.HTTPError):
+            try:
+                blad = json.loads(b.read()).get("error") or {}
+                opis = f"HTTP {b.code}, kod {blad.get('code')}: {blad.get('message')}"
+            except Exception:
+                opis = f"HTTP {b.code}"
+        else:
+            opis = f"{type(b).__name__}: {b}"
+        print(f"Opinie z Facebooka: nie udało się ({ukryj(opis)})")
+        return None
+
+
+def zapisz_opinie_z_facebooka():
+    """--opinie: pobiera rekomendacje i nadpisuje zrodla/opinie.json. Przy błędzie albo braku opinii plik zostaje bez zmian."""
+    import getpass
+    token = os.environ.get("FB_PAGE_TOKEN", "").strip()
+    fb_oferta = pathlib.Path.home() / ".fb-oferta" / "config.json"  # token strony zapisany przez skill fb-oferta (setup)
+    if not token and fb_oferta.exists():
+        try:
+            cfg = json.loads(fb_oferta.read_text(encoding="utf-8"))
+            token = cfg.get("page_token", "").strip()
+            print(f"Token z {fb_oferta} (strona: {cfg.get('page_name', '?')})")
+        except Exception as b:
+            print(f"Nie odczytałem {fb_oferta} ({type(b).__name__})")
+    if not token:
+        token = getpass.getpass("Token strony (EAA…, niewidoczny przy wpisywaniu): ").strip()
+    if not token:
+        sys.exit("Brak tokenu – zrodla/opinie.json bez zmian.")
+    wynik = opinie_z_facebooka(token)
+    if wynik is None:
+        sys.exit("zrodla/opinie.json bez zmian.")
+    if not wynik["opinie"]:
+        print("Facebook nie zwrócił żadnej pozytywnej opinii z tekstem – zrodla/opinie.json bez zmian.")
+        return
+    wynik["opinie"].sort(key=lambda o: o["data"], reverse=True)
+    (ZRODLA / "opinie.json").write_text(json.dumps(wynik, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Zapisano {len(wynik['opinie'])} opinii w zrodla/opinie.json – sprawdź je i wyślij (git commit, git push).")
+
+
+def wczytaj_opinie():
+    """Opinie do pokazania; przy okazji ustawia OPINIE_WYNIK (poleca, wszystkie) do licznika „X% poleca”."""
+    global OPINIE_WYNIK
+    OPINIE_WYNIK = None
+    try:
+        dane = json.loads((ZRODLA / "opinie.json").read_text(encoding="utf-8"))
+        lista = dane.get("opinie") if isinstance(dane, dict) else dane  # sama lista = plik wpisany ręcznie
+        if not isinstance(lista, list) or not all(isinstance(o, dict) for o in lista):
+            raise ValueError("to nie jest lista opinii")
+        if isinstance(dane, dict) and isinstance(dane.get("poleca"), int) and isinstance(dane.get("wszystkie"), int) and 0 <= dane["poleca"] <= dane["wszystkie"] > 0:
+            OPINIE_WYNIK = (dane["poleca"], dane["wszystkie"])
+    except Exception as b:  # zły plik nie może zatrzymać budowania strony
+        print(f"Opinie: brak zrodla/opinie.json albo zły plik ({type(b).__name__}) – bez opinii")
+        lista = []
+    dobre = []
+    for o in lista:
+        if not str(o.get("tekst") or "").strip():
+            continue
+        if RESZTKI_KODU.search(str(o.get("tekst") or "")) or RESZTKI_KODU.search(str(o.get("kto") or "")):
+            print("Opinie: pomijam jedną opinię – jej tekst wygląda dla kontroli strony jak kod (np. słowo True/None)")
+            continue
+        dobre.append(o)
+    # najnowsze najpierw; bez daty – na końcu
+    dobre.sort(key=lambda o: str(o.get("data") or ""), reverse=True)
+    return dobre[:OPINIE_MAX]
+
+
+IKONA_POLECA = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'
+
+
 def sekcja_opinii():
-    lista = "".join(f'<blockquote class="opinia"><div class="gwiazdki">{"★" * o.get("gwiazdki", 5)}</div><p>{e(o["tekst"])}</p><footer>{e(o["kto"])}</footer></blockquote>' for o in OPINIE)
-    return f"""<section id="opinie"><div class="sec-head"><h2>Opinie klientów</h2><p>Sprowadziliśmy już kilkadziesiąt aut w tym roku.</p></div>
-  {f'<div class="opinie">{lista}</div>' if lista else ''}
-  <div class="actions" style="margin-top:14px;max-width:560px"><a class="btn btn-line" href="{FIRMA['fb']}/reviews" target="_blank" rel="noopener">Opinie na Facebooku</a>
+    """Ciemny pas jak baner: równe karty w rzędzie, na telefonie przewijane w bok."""
+    def opinia(o):
+        tekst, kto, zrodlo = str(o.get("tekst") or "").strip(), str(o.get("kto") or "").strip(), str(o.get("zrodlo") or "facebook")
+        if len(" ".join(tekst.split())) <= 220:
+            tresc = f"<p>{e(tekst)}</p>"
+        else:
+            tresc = f'<details><summary><span class="skrot">{e(skroc(tekst, 170))}</span> <span class="wiecej">więcej</span></summary><p>{e(tekst)}</p></details>'
+        kto_ladnie = kto or ("Rekomendacja na Facebooku" if zrodlo == "facebook" else "Opinia klienta")
+        kiedy = "" if zrodlo == "facebook" else e(zrodlo)
+        try:
+            d = datetime.date.fromisoformat(str(o.get("data") or ""))
+            kiedy = f'<time datetime="{d.isoformat()}">{data_pl(d)} {d.year}</time>' + (f", {kiedy}" if kiedy else "")
+        except ValueError:
+            pass
+        awatar = e(kto[0].upper()) if kto else "✓"
+        return (f'<blockquote class="opinia"><span class="poleca">{IKONA_POLECA}Poleca</span>' + tresc
+                + f'<footer class="autor"><span class="awatar" aria-hidden="true">{awatar}</span><span><b>{e(kto_ladnie)}</b>{f"<small>{kiedy}</small>" if kiedy else ""}</span></footer></blockquote>')
+    if OPINIE_WYNIK:
+        poleca, wszystkie = OPINIE_WYNIK
+        proc = poleca * 100 // wszystkie  # w dół: 99,6% to nie 100%
+        ile = "opinia" if wszystkie == 1 else "opinie" if 2 <= wszystkie % 10 <= 4 and not 12 <= wszystkie % 100 <= 14 else "opinii"
+        naglowek = (f'<a class="wynik" href="{FIRMA["fb"]}/reviews" target="_blank" rel="noopener"><b>{proc}%</b>'
+                    f'<span><strong>poleca nas na Facebooku</strong>{wszystkie} {ile}</span></a>')
+    else:
+        naglowek = "<p>Sprowadziliśmy już kilkadziesiąt aut w tym roku.</p>"
+    return f"""<section id="opinie" class="band opinie-pas"><div class="sec-head"><h2>Opinie z Facebooka</h2>{naglowek}</div>
+  <div class="opinie">{"".join(opinia(o) for o in OPINIE)}</div>
+  <p class="opinie-info">{e(OPINIE_INFORMACJA)}</p>
+  <div class="actions" style="margin-top:14px;max-width:560px"><a class="btn btn-line" href="{FIRMA['fb']}/reviews" target="_blank" rel="noopener">Zobacz wszystkie opinie na Facebooku</a>
     <a class="btn btn-line" href="{FIRMA['fb']}" target="_blank" rel="noopener">Odebrane auta na Facebooku</a></div></section>"""
 
 
@@ -658,13 +790,13 @@ def glowna(auta, licytacje):
 <div class="wrap">
   <section id="oferta"><div class="sec-head"><h2 id="oferta-tytul">Wszystkie auta</h2><p>Kliknij auto, żeby zobaczyć wszystkie zdjęcia i szczegóły.</p></div>
     <div class="grid" id="lista">{lista}</div></section>
+  {sekcja_opinii() if OPINIE else ""}
   {f'<section id="sprzedane"><div class="sec-head"><h2>Ostatnio sprzedane</h2><p>Te auta już mają nowych właścicieli. Szukasz podobnego? <a href="#zamowienie">Sprowadzimy je dla Ciebie</a>.</p></div><div class="grid">{"".join(karta(a, baza) for a in sprzedane)}</div></section>' if sprzedane else ""}
   <section id="ceny"><div class="sec-head"><h2>Co zawiera cena</h2><p>Ceny brutto, z cłem, akcyzą i transportem. Przy każdym aucie podajemy, czy jest na fakturę VAT 23%, czy na umowę kupna-sprzedaży.</p></div>{co_zawiera_cena()}</section>
   <section id="licytacje"><div class="sec-head"><h2>Okazje z licytacji</h2><p>Auta z aukcji w USA, które możemy dla Ciebie kupić. <a href="kalkulator-importu-z-usa/">Policz koszt sam</a>.</p></div>
     <div class="grid" id="licytacje-lista" data-limit="6">{"".join(karta_licytacji(l, baza) for l in licytacje) or f'<p class="empty">Aktualne auta z licytacji publikujemy na bieżąco na <a href="{FIRMA["fb"]}" target="_blank" rel="noopener">naszym Facebooku</a>.</p>'}</div></section>
   {sekcja_zamowienia(baza)}
   {sekcja_modeli(baza)}
-  {sekcja_opinii() if OPINIE else ""}
   {sekcja_finansowania(baza)}
   <section id="faq"><div class="sec-head"><h2>Najczęstsze pytania</h2></div>{faq_html(baza)}</section>
 </div></main>"""
@@ -954,6 +1086,8 @@ def zapisz(sciezka, tresc):
 
 
 def main():
+    if "--opinie" in sys.argv:
+        return zapisz_opinie_z_facebooka()
     auta = pobierz_auta()
     WWW.mkdir(exist_ok=True)
     zapisz_zdjecia(auta)
@@ -966,6 +1100,8 @@ def main():
     licytacje = wczytaj_licytacje()
     global DOMYSLNY_OBRAZ
     DOMYSLNY_OBRAZ = next((f"zdjecia/{a['zdjecia'][0]['plik']}" for a in auta if a["zdjecia"]), None)
+    global OPINIE
+    OPINIE = wczytaj_opinie()
     zapisz("index.html", glowna(auta, licytacje))
     for m in MODELE:
         zapisz(f"{m['slug']}/index.html", strona_modelu(m, auta, licytacje))
