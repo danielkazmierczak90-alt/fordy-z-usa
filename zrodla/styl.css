@@ -149,6 +149,7 @@ section { padding-block: 44px 8px; }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
 .photo svg { width: 78%; height: auto; color: var(--ink); }
 .photo .note { position: absolute; bottom: 10px; right: 12px; font-size: .78rem; color: var(--muted); }
+.photo .z-aukcji { position: absolute; bottom: 13px; left: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: .78rem; padding: 2px 8px; border-radius: 4px; }  /* okładka ze zdjęć z aukcji (bez zdjęć z Polski) */
 .photo .n { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: .8rem; padding: 2px 8px; border-radius: 4px; }
 .chipy { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 .postep { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
@@ -170,8 +171,11 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .ceny { display: grid; gap: 2px; align-self: end; }
 .cena { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .cena span { color: var(--muted); font-size: .9rem; }
-.cena b { font: 700 1.4rem var(--display); font-variant-numeric: tabular-nums; }
-.ceny small { color: var(--muted); font-size: .82rem; }
+.cena b { font: 700 1.55rem var(--display); font-variant-numeric: tabular-nums; }
+.ceny .cena.drugi b { font-size: 1.2rem; color: var(--muted); }  /* do naprawy: druga, mniejsza; na gotowo główna */
+.cena-pyt { position: relative; z-index: 1; font: 700 1.3rem var(--display); color: var(--accent); text-decoration: none; }  /* nad linkiem karty */
+.cena-pyt:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ceny small { color: var(--muted); font-size: .85rem; }
 .cena-tel { font: 700 1.15rem var(--display); color: var(--muted); }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .actions .btn { flex: 1; }
