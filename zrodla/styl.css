@@ -231,7 +231,7 @@ dialog img { width: 100%; max-height: 86vh; object-fit: contain; }
 .opinie-pas { margin-top: 36px; padding-block: 40px 36px; border-image: conic-gradient(var(--band) 0 0) fill 0 / / 0 100vmax; }
 .opinie-pas .sec-head p { color: var(--band-muted); }
 .opinie { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
-@media (min-width: 900px) { .opinie { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); overflow: visible; padding-bottom: 0; } }
+@media (min-width: 900px) { .opinie { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; padding-bottom: 0; } }
 .opinia { flex: 0 0 84%; scroll-snap-align: start; position: relative; display: flex; flex-direction: column; gap: 14px; margin: 0; padding: 20px 18px 18px;
   background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 10px; overflow-wrap: anywhere; }
 .opinia::before { content: "”"; position: absolute; top: -6px; right: 14px; font: 700 4.5rem/1 var(--display); color: rgba(127,209,163,.35); pointer-events: none; }

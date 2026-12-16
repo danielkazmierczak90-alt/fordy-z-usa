@@ -40,7 +40,7 @@ MAPA = "https://www.google.com/maps/search/?api=1&query=" + urllib.request.quote
 OPINIE = []  # wypełniane w main()
 OPINIE_WYNIK = None  # (ile poleca, ile wszystkich) – licznik „X% poleca” z zrodla/opinie.json
 FB_API = "v27.0"
-OPINIE_MAX = 6
+OPINIE_MAX = 4
 # Omnibus: trzeba podać, czy i jak sprawdzamy autorów opinii. Nie sprawdzamy, więc nie piszemy „opinie klientów”.
 OPINIE_INFORMACJA = "Rekomendacje z naszego fanpage'a – nie weryfikujemy ich autorów."
 
