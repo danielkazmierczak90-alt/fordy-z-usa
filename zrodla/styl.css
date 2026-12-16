@@ -167,6 +167,7 @@ section { padding-block: 44px 8px; }
 .chip { padding: 4px 10px; border-radius: 4px; font: 600 .82rem var(--body); background: var(--surface); color: var(--c); border: 1px solid var(--c); }
 .s-na-miejscu { --c: var(--ok); } .s-przygotowanie { --c: var(--warn); } .s-transport { --c: var(--info); } .s-rezerwacja { --c: var(--hold); } .s-sprzedane { --c: var(--muted); }
 .s-licytacja { --c: var(--warn); background: var(--c); color: var(--surface); }  /* okazje z licytacji: pełny chip, odróżnia je od naszych aut w drodze */
+.s-licytacja.dzis { --c: var(--bad); font-weight: 700; box-shadow: 0 0 0 3px color-mix(in srgb, var(--bad) 30%, transparent); }  /* „Licytacja · dziś” (strona.js) */
 .car-body { padding: 16px 18px 18px; display: grid; gap: 12px; flex: 1; grid-template-rows: auto 1fr auto auto; }
 .car-body > dl { align-self: start; }
 .car h3 { font-size: 1.55rem; }
@@ -190,6 +191,7 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .actions .btn { flex: 1; }
 .empty { background: var(--surface); border: 1px dashed var(--line); border-radius: 10px; padding: 24px; color: var(--muted); }
 .empty a { color: var(--accent); font-weight: 600; }
+.pokaz-wszystkie { display: flex; width: min(100%, 360px); margin: 18px auto 0; }  /* „Pokaż wszystkie (N)” pod okazjami z licytacji (strona.js) */
 
 /* ---------- strona auta ---------- */
 .auto { display: grid; gap: 24px; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); align-items: start; padding-top: 14px; }
@@ -226,6 +228,7 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 @media (min-width: 901px) { .dwie.opis-maly { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
 .opis-krotki { padding: 4px 2px; }
 .opis-krotki p { margin: 0 0 10px; }
+.fin-opis { align-self: center; } .fin-opis .lista-ok { font-size: 1.05rem; gap: 10px; }  /* leasing i kredyt: tekst wyśrodkowany obok formularza */
 .lista-ok { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .lista-ok li { padding-left: 1.5em; text-indent: -1.5em; }
 .lista-ok li::before { content: "✓"; display: inline-block; width: 1.5em; text-indent: 0; color: var(--ok); font-weight: 700; }
@@ -242,8 +245,13 @@ dialog img { width: 100%; max-height: 86vh; object-fit: contain; }
 .steps h3 { font-size: 1.35rem; margin: 4px 0 6px; }
 .steps p { margin: 0; color: var(--muted); }
 .modele { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
-.modele a { display: block; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
-.modele b { display: block; font: 700 1.25rem var(--display); }
+#modele .modele { grid-template-columns: repeat(4, 1fr); }  /* 8 modeli = 2 pełne rzędy */
+@media (max-width: 900px) { #modele .modele { grid-template-columns: repeat(2, 1fr); } }
+.modele a { position: relative; display: block; padding: 14px 40px 14px 16px; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 8px; text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.modele a::after { content: "→"; position: absolute; top: 12px; right: 14px; font: 700 1.25rem var(--display); color: var(--accent); transition: transform .15s; }
+@media (hover: hover) { .modele a:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(16,26,43,.1); } .modele a:hover::after { transform: translateX(4px); } }
+.modele b { display: block; font: 700 1.25rem var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 560px) { .modele a { padding: 12px 32px 12px 12px; } .modele a::after { top: 10px; right: 10px; } .modele b { font-size: 1.1rem; white-space: normal; } }
 .modele span { color: var(--muted); font-size: .9rem; }
 .opinie { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
 .opinia { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 0; }
@@ -251,8 +259,13 @@ dialog img { width: 100%; max-height: 86vh; object-fit: contain; }
 .opinia footer { color: var(--muted); font-size: .9rem; }
 .gwiazdki { color: #e0a100; letter-spacing: 2px; }
 .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 8px; }
-.faq summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style-position: inside; }
-.faq details > div { padding: 0 16px 14px; color: var(--muted); }
+.faq summary { cursor: pointer; padding: 17px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; border-radius: 7px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: translateY(-3px) rotate(45deg); transition: transform .2s; }  /* strzałka w dół, po otwarciu w górę */
+.faq details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+@media (hover: hover) { .faq summary:hover { color: var(--accent); } }
+.faq details[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.faq details > div { padding: 0 18px 16px; color: var(--muted); }
 .faq details > div p:last-child { margin: 0; }
 
 /* ---------- formularze ---------- */
@@ -293,8 +306,14 @@ dialog img { width: 100%; max-height: 86vh; object-fit: contain; }
 .contact .formularz [aria-invalid="true"]:focus-visible { outline-color: var(--band-ink); }
 .contact .formularz select option { color: #101a2b; }
 .contact .formularz .zgoda { color: var(--band-muted); }
-.contact .wrap.stopka { display: flex; padding-block: 18px 90px; font-size: .85rem; color: var(--band-muted); border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; gap: 6px 18px; }
-.stopka a { color: var(--band-muted); }
+.contact .wrap.stopka { display: grid; grid-template-columns: 1fr 1fr; padding-block: 24px 90px; font-size: .9rem; color: var(--band-muted); border-top: 1px solid rgba(255,255,255,.12); gap: 20px 26px; }
+.stopka b { display: block; margin-bottom: 6px; font: 600 .78rem var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--band-ink); }
+.stopka ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 26px; }
+.stopka .stopka-modele { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.stopka a { display: inline-flex; align-items: center; min-height: 32px; color: var(--band-muted); text-decoration: none; }
+.stopka a:hover { color: var(--band-ink); text-decoration: underline; text-underline-offset: 3px; }
+.stopka-prawa { grid-column: 1 / -1; margin: 0; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); font-size: .82rem; }
+@media (max-width: 560px) { .contact .wrap.stopka { grid-template-columns: 1fr; } .stopka .stopka-modele { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 761px) { .contact .wrap.stopka { padding-bottom: 18px; } }
 
 /* pasek z telefonem na dole ekranu telefonu */
