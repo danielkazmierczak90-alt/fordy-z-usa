@@ -40,8 +40,8 @@ MAPA = "https://www.google.com/maps/search/?api=1&query=" + urllib.request.quote
 OPINIE = []  # wypełniane w main()
 FB_API = "v27.0"
 OPINIE_MAX = 6
-# TODO przed scaleniem: potwierdzić z właścicielem, czy to zgodne z prawdą (Omnibus)
-OPINIE_INFORMACJA = "Opinie pochodzą z naszego fanpage'a na Facebooku – to rekomendacje wystawione przez użytkowników Facebooka. Nie weryfikujemy, czy autor kupił u nas auto."
+# Omnibus: trzeba podać, czy i jak sprawdzamy autorów opinii. Nie sprawdzamy, więc nie piszemy „opinie klientów”.
+OPINIE_INFORMACJA = "Rekomendacje z naszego fanpage'a. Nie sprawdzamy, czy autor kupił u nas auto."
 
 e = lambda s: html.escape(str(s if s is not None else ""), quote=True)
 
@@ -624,6 +624,12 @@ def sekcja_finansowania(baza):
 </div></section>"""
 
 
+def skroc_nazwisko(n):
+    """„Marek Kowalski” → „Marek K.” – repo jest publiczne, pełne nazwiska zostałyby w historii gita."""
+    czesci = str(n or "").split()
+    return f"{czesci[0]} {czesci[-1][0]}." if len(czesci) > 1 else " ".join(czesci)
+
+
 def opinie_z_facebooka(token):
     """Pozytywne rekomendacje fanpage'a z tekstem (Graph API). Przy błędzie: None."""
     ukryj = lambda s: str(s).replace(token, "<TOKEN>")
@@ -636,7 +642,7 @@ def opinie_z_facebooka(token):
             for r in odp.get("data") or []:
                 tekst = r.get("review_text") or ""
                 if r.get("recommendation_type") == "positive" and tekst.strip():
-                    lista.append({"tekst": tekst.strip(), "kto": (r.get("reviewer") or {}).get("name", ""),
+                    lista.append({"tekst": tekst.strip(), "kto": skroc_nazwisko((r.get("reviewer") or {}).get("name", "")),
                                   "data": (r.get("created_time") or "")[:10], "zrodlo": "facebook"})
             adres = (odp.get("paging") or {}).get("next")
             if not adres:
@@ -720,7 +726,7 @@ def sekcja_opinii():
         except ValueError:
             pass
         return f'<blockquote class="opinia">{tresc}<footer>{" · ".join(czesci)}</footer></blockquote>'
-    return f"""<section id="opinie"><div class="sec-head"><h2>Opinie klientów</h2><p>Sprowadziliśmy już kilkadziesiąt aut w tym roku.</p></div>
+    return f"""<section id="opinie"><div class="sec-head"><h2>Opinie z Facebooka</h2><p>Sprowadziliśmy już kilkadziesiąt aut w tym roku.</p></div>
   <div class="opinie">{"".join(opinia(o) for o in OPINIE)}</div>
   <p class="opinie-info">{e(OPINIE_INFORMACJA)}</p>
   <div class="actions" style="margin-top:14px;max-width:560px"><a class="btn btn-line" href="{FIRMA['fb']}/reviews" target="_blank" rel="noopener">Zobacz wszystkie opinie na Facebooku</a>
