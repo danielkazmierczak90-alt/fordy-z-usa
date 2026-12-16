@@ -763,8 +763,7 @@ def sekcja_opinii():
     return f"""<section id="opinie" class="band opinie-pas"><div class="sec-head"><h2>Opinie z Facebooka</h2>{naglowek}</div>
   <div class="opinie">{"".join(opinia(o) for o in OPINIE)}</div>
   <p class="opinie-info">{e(OPINIE_INFORMACJA)}</p>
-  <div class="actions" style="margin-top:14px;max-width:560px"><a class="btn btn-line" href="{FIRMA['fb']}/reviews" target="_blank" rel="noopener">Zobacz wszystkie opinie na Facebooku</a>
-    <a class="btn btn-line" href="{FIRMA['fb']}" target="_blank" rel="noopener">Odebrane auta na Facebooku</a></div></section>"""
+  <div class="actions" style="margin-top:14px;max-width:560px"><a class="btn btn-line" href="{FIRMA['fb']}/reviews" target="_blank" rel="noopener">Zobacz wszystkie opinie na Facebooku</a></div></section>"""
 
 
 def sekcja_modeli(baza):
