@@ -101,19 +101,6 @@ p { margin: 0 0 .8em; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; column-gap: 48px; }
   .hero .atuty { grid-column: 1 / -1; }
 }
-/* zdjęcie auta gotowego w Polsce jako tło prawej kolumny banera, pod trasą – tylko na komputerze (na telefonie baner ma być niski).
-   Ramka ma szerokość kolumny treści (≤ ~620 px) i proporcje ~2:1, więc zdjęcie 1600 px nie jest powiększane ani cięte do paska na szerokich ekranach. */
-.hero-prawa.z-foto { position: relative; align-self: stretch; display: grid; align-content: center; padding-block: 12px 30px; }
-.hero-prawa.z-foto .trasa { position: relative; z-index: 1; }
-.hero-tlo { position: absolute; top: -28px; bottom: 0; left: -48px; right: 0; border-radius: 0 0 12px 0; overflow: hidden; }
-.hero-tlo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
-.hero-tlo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--band) 0%, color-mix(in srgb, var(--band) 70%, transparent) 22%, color-mix(in srgb, var(--band) 40%, transparent) 60%, color-mix(in srgb, var(--band) 25%, transparent) 100%), linear-gradient(0deg, var(--band) 0%, transparent 35%); }
-.z-foto .trasa p, .z-foto .przystanek:disabled { text-shadow: 0 1px 3px rgba(0,0,0,.9); }
-.z-foto .przystanek:not(:disabled) { background: color-mix(in srgb, var(--band) 72%, transparent); border-color: rgba(255,255,255,.28); }
-.z-foto .przystanek[aria-pressed="true"] { background: color-mix(in srgb, var(--band) 55%, rgba(255,255,255,.3)); border-color: rgba(238,242,248,.8); }
-.hero-podpis { position: absolute; z-index: 1; right: 12px; bottom: 6px; font-size: .8rem; font-weight: 500; color: var(--band-ink); text-decoration: none; text-shadow: 0 1px 3px rgba(0,0,0,.8); opacity: .85; }
-.hero-podpis:hover { opacity: 1; text-decoration: underline; }
-@media (max-width: 899px) { .hero-tlo, .hero-podpis { display: none; } .hero-prawa.z-foto { padding-block: 0; } }
 .hero .atuty { margin: 0; }
 .hero .trasa p { margin: 0 0 6px; font-size: .9rem; color: var(--band-muted); }
 .trasa ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }

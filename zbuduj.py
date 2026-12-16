@@ -789,23 +789,12 @@ def glowna(auta, licytacje):
     trasa = "".join(f'<li><button type="button" class="przystanek" data-e="{i}" data-tytul="{TYTUL_ETAPU[i]}" aria-pressed="false"{"" if n else " disabled"}>'
                     f'<b>{n}</b><i></i><span>{nazwa}</span>{f"<small>pierwsze ok. {data_pl(najblizej).replace(' ', chr(160))}</small>" if i == len(ETAPY) - 1 and not n and najblizej else ""}</button></li>'
                     for i, (nazwa, n) in enumerate(zip(ETAPY, na_etapie)))
-    # zdjęcie w banerze (tylko komputer): okładka auta gotowego w Polsce, z naszych zdjęć (nie z aukcji).
-    # Tło prawej kolumny banera (pod trasą): ramka nie szersza niż kolumna treści (~620 px), więc zdjęcie 1600 px
-    # nigdy nie jest powiększane i nie tnie się do paska na szerokich ekranach; baner nie robi się wyższy.
-    gotowe = next((a for a in auta if a["etap"] == "gotowe" and a["zdjecia"] and a["zdjecia"][0]["grupa"] == "wlasne"), None)
-    if gotowe:
-        z = gotowe["zdjecia"][0]
-        foto = (f'<div class="hero-tlo" aria-hidden="true"><img src="{baza}zdjecia/{z["plik"].replace(".jpg", "-m.jpg")}" '
-                f'srcset="{baza}zdjecia/{z["plik"].replace(".jpg", "-m.jpg")} {z["mw"]}w, {baza}zdjecia/{z["plik"]} {z["w"]}w" sizes="620px" alt=""></div>'
-                f'<a class="hero-podpis" href="{baza}auto/{gotowe["slug"]}/">{e(gotowe["nazwa"])} {gotowe["rok"]} · w Polsce, gotowe do odbioru →</a>')
-    else:
-        foto = ""
     tresc = f"""<main id="tresc"><div class="band"><div class="wrap hero">
-  <div><h1>Auta z USA – naprawione i gotowe do rejestracji{f'<small>{podtytul}</small>' if auta else ''}</h1>
+  <div><h1>Auta z USA – w drodze i na miejscu w Polsce{f'<small>{podtytul}</small>' if auta else ''}</h1>
     <p>{"Auta z aukcji w USA. Przy każdym widzisz, gdzie teraz jest i kiedy będzie w Polsce – możesz je zarezerwować, zanim przypłynie." if auta else "Sprowadzamy auta z aukcji w USA na zamówienie – z naprawą i przygotowaniem do rejestracji."}</p>
     <div class="actions"><a class="btn btn-ghost" href="#oferta">Zobacz auta</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj na WhatsApp</a></div>
   </div>
-  {f'<div class="hero-prawa{" z-foto" if foto else ""}">{foto}<div class="trasa"><p id="trasa-tytul">Gdzie są teraz nasze auta <span class="trasa-wskazowka">· kliknij etap, żeby filtrować</span></p><ol id="trasa" aria-labelledby="trasa-tytul">{trasa}</ol></div></div>' if auta else ""}
+  {f'<div class="hero-prawa"><div class="trasa"><p id="trasa-tytul">Gdzie są teraz nasze auta <span class="trasa-wskazowka">· kliknij etap, żeby filtrować</span></p><ol id="trasa" aria-labelledby="trasa-tytul">{trasa}</ol></div></div>' if auta else ""}
   <ul class="atuty"><li>Faktura VAT 23%</li><li>Cena ze wszystkimi opłatami</li><li>Naprawa i przygotowanie do rejestracji</li><li>Leasing i kredyt</li></ul>
 </div></div>
 <div class="wrap">
