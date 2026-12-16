@@ -207,11 +207,14 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .miniatury { grid-template-columns: repeat(4, 1fr); } }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; display: grid; gap: 14px; position: sticky; top: 76px; }
 @media (max-width: 900px) { .panel { position: static; } }
+/* telefon: cena zaraz pod tytułem (kolejność tylko wizualna, treść jest w HTML raz) */
+@media (max-width: 900px) { .panel > * { order: 2; } .panel > .chipy, .panel > .tytul { order: 0; } .panel > .ceny, .panel > .cena-tel { order: 1; } }
 .panel h1 { font-size: clamp(2rem, 5vw, 2.6rem); }
 .panel .chipy { position: static; }
 .panel .cena b { font-size: 1.8rem; }
+.btn-tel { border-color: var(--accent); color: var(--accent); background: var(--surface); }  /* Zadzwoń drugorzędnie: główny jest WhatsApp */
 .etapy { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; font-size: .78rem; }
-.etapy li { border-top: 4px solid var(--line); padding-top: 6px; color: var(--muted); line-height: 1.25; }
+.etapy li { border-top: 4px solid var(--line); padding-top: 6px; color: var(--muted); line-height: 1.25; white-space: nowrap; }
 .etapy li.zrobione { border-color: var(--accent); color: var(--ink); }
 .etapy li.teraz { border-color: var(--accent); color: var(--ink); font-weight: 600; }
 .ramka { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
@@ -220,6 +223,9 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 .linki { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 0; font-size: .92rem; }
 .linki a, .linki button { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .dwie { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); align-items: start; }
+@media (min-width: 901px) { .dwie.opis-maly { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); } }
+.opis-krotki { padding: 4px 2px; }
+.opis-krotki p { margin: 0 0 10px; }
 .lista-ok { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .lista-ok li { padding-left: 1.5em; text-indent: -1.5em; }
 .lista-ok li::before { content: "✓"; display: inline-block; width: 1.5em; text-indent: 0; color: var(--ok); font-weight: 700; }
