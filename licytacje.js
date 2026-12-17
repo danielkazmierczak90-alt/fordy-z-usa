@@ -1,37 +1,5 @@
-// Plik generowany automatycznie (2026-12-16 13:48) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-17 09:00) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
- {
-  "rok": "2022",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "ST",
-  "silnik": "2.7 V6",
-  "naped": "4x4",
-  "przebieg": 114,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "biały",
-  "lokalizacja": "Flint, Michigan",
-  "licytacja": "2026-12-16",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/6a2abd79cc684a0689df4b828abc547d_ful.jpg",
-  "cena": "68–85 tys. zł"
- },
- {
-  "rok": "2022",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 101,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "biały",
-  "lokalizacja": "Davenport, Iowa",
-  "licytacja": "2026-12-16",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/01cf7fa0a3ae4fdba4d9e41832c9613e_ful.jpg",
-  "cena": "62–77 tys. zł"
- },
  {
   "rok": "2020",
   "marka": "Ford",
@@ -76,7 +44,7 @@ const LICYTACJE = [
   "lokalizacja": "Des Moines, Iowa",
   "licytacja": "2026-12-18",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/bb148bebad8a42c1aade64af00040b60_ful.jpg",
-  "cena": "73–91 tys. zł"
+  "cena": "74–91 tys. zł"
  },
  {
   "rok": "2019",
@@ -108,7 +76,39 @@ const LICYTACJE = [
   "lokalizacja": "Albuquerque, Nowy Meksyk",
   "licytacja": "2026-12-21",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/392154e224284f4d9121b02565c9f7fc_ful.jpg",
-  "cena": "49–58 tys. zł"
+  "cena": "49–59 tys. zł"
+ },
+ {
+  "rok": "2022",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "SEL",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 123,
+  "uszkodzenie": "bok",
+  "stan": "odpala i jedzie",
+  "kolor": "biały",
+  "lokalizacja": "St. Cloud, Minnesota",
+  "licytacja": "2026-12-21",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/99e2740f7b6f481c876ea4eb9752a4ed_ful.jpg",
+  "cena": "61–76 tys. zł"
+ },
+ {
+  "rok": "2022",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 139,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Houston East, Texas",
+  "licytacja": "2026-12-21",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/211d04068209446f9902083e43627bcc_ful.jpg",
+  "cena": "56–69 tys. zł"
  },
  {
   "rok": "2020",
@@ -143,38 +143,6 @@ const LICYTACJE = [
   "cena": "56–69 tys. zł"
  },
  {
-  "rok": "2022",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 139,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "czarny",
-  "lokalizacja": "Houston East, Texas",
-  "licytacja": "2026-12-21",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/211d04068209446f9902083e43627bcc_ful.jpg",
-  "cena": "56–69 tys. zł"
- },
- {
-  "rok": "2022",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "SEL",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 123,
-  "uszkodzenie": "bok",
-  "stan": "odpala i jedzie",
-  "kolor": "biały",
-  "lokalizacja": "St. Cloud, Minnesota",
-  "licytacja": "2026-12-21",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/99e2740f7b6f481c876ea4eb9752a4ed_ful.jpg",
-  "cena": "61–75 tys. zł"
- },
- {
   "rok": "2016",
   "marka": "Volvo",
   "model": "XC60",
@@ -204,6 +172,38 @@ const LICYTACJE = [
   "licytacja": "2026-12-22",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/3c11eb45c4d7419eb86b97adbe8c8813_ful.jpg",
   "cena": "77–95 tys. zł"
+ },
+ {
+  "rok": "2022",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "ST",
+  "silnik": "2.7 V6",
+  "naped": "4x4",
+  "przebieg": 139,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "szary",
+  "lokalizacja": "Calgary, Kanada",
+  "licytacja": "2026-12-22",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/9a466523159d4f1d9adbb975fbf8026a_ful.jpg",
+  "cena": "89–111 tys. zł"
+ },
+ {
+  "rok": "2023",
+  "marka": "Ford",
+  "model": "Bronco",
+  "wersja": "Raptor",
+  "silnik": "3.0 V6",
+  "naped": "4x4",
+  "przebieg": 86,
+  "uszkodzenie": "tył",
+  "stan": "odpala i jedzie",
+  "kolor": "szary",
+  "lokalizacja": "Phoenix North, Arizona",
+  "licytacja": "2026-12-22",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/70d1677c06c04625b9d21bf24053cc0c_ful.jpg",
+  "cena": "138–178 tys. zł"
  },
  {
   "rok": "2024",
