@@ -155,7 +155,7 @@ def pobierz_auta():
     return wynik
 
 
-WERSJA_ZDJEC = "2: 1600/800/320, jakość 86/84/80"
+WERSJA_ZDJEC = "3: 1600/800/320, jakość 86/84/80"
 
 
 def zapisz_zdjecia(auta):
