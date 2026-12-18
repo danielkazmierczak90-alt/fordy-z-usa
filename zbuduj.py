@@ -16,7 +16,7 @@ ZRODLA = TU / "zrodla"
 WWW = TU / "www"
 
 # Adres strony – do linków kanonicznych, mapy strony, strony 404 i podglądu linków na Facebooku.
-# Na razie GitHub Pages; po kupnie domeny ustawić STRONA_ADRES (np. "https://fordyzusa.pl") i STRONA_INDEKSUJ=1.
+# Domena fordy-z-usa.pl (2026-12-18): STRONA_ADRES i STRONA_INDEKSUJ=1 ustawione w .github/workflows/strona.yml.
 ADRES = os.environ.get("STRONA_ADRES", "https://danielkazmierczak90-alt.github.io/fordy-z-usa").rstrip("/")
 # Dopóki strona jest pod adresem tymczasowym, Google ma jej nie indeksować (inaczej zapamięta github.io zamiast domeny).
 INDEKSUJ = os.environ.get("STRONA_INDEKSUJ") == "1"
@@ -29,7 +29,7 @@ FIRMA = {
     "adres": "87-700 Aleksandrów Kujawski, Ośno 48F",  # od użytkownika (2026-12-15)
     "godziny": "pon.–pt. 9:00–17:00, sob. 10:00–13:00",
     "nip": "891-164-01-45", "krs": "0001082100", "regon": "527515928",
-    "tel": "+48736768158", "tel_ladny": "736 768 158", "osoba": "Daniel",
+    "tel": "+48736768158", "tel_ladny": "736 768 158", "osoba": "Daniel", "email": "kontakt@fordy-z-usa.pl",
     "fb": "https://www.facebook.com/importautzameryki",
     "messenger": "https://m.me/importautzameryki",
     "whatsapp": "https://wa.me/48736768158",
@@ -372,7 +372,7 @@ def ld(obj):
 
 
 def sprzedawca():
-    return {"@type": "AutoDealer", **({"@id": ADRES + "/#firma"} if ADRES else {}), "name": "Fordy z USA", "legalName": FIRMA["nazwa"], "telephone": FIRMA["tel"],
+    return {"@type": "AutoDealer", **({"@id": ADRES + "/#firma"} if ADRES else {}), "name": "Fordy z USA", "legalName": FIRMA["nazwa"], "telephone": FIRMA["tel"], "email": FIRMA["email"],
             "address": {"@type": "PostalAddress", "streetAddress": "Ośno 48F", "postalCode": "87-700", "addressLocality": "Aleksandrów Kujawski", "addressCountry": "PL"},
             "openingHoursSpecification": [
                 {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"},
@@ -453,7 +453,7 @@ def kontakt(baza):
     <div class="actions"><a class="btn btn-wa" href="{FIRMA['whatsapp']}" target="_blank" rel="noopener">{IKONA_CZAT}WhatsApp</a>
       <a class="btn btn-ghost" href="{FIRMA['messenger']}" target="_blank" rel="noopener">Messenger</a>
       <a class="btn btn-ghost" href="{FIRMA['fb']}" target="_blank" rel="noopener">Facebook</a></div>
-    <address><b>{FIRMA['nazwa']}</b><br><a href="{MAPA}" target="_blank" rel="noopener">{FIRMA['adres']}</a><br>Otwarte: {FIRMA['godziny']} (oglądanie aut po umówieniu)<br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}</address>
+    <address><b>{FIRMA['nazwa']}</b><br><a href="{MAPA}" target="_blank" rel="noopener">{FIRMA['adres']}</a><br><a href="mailto:{FIRMA['email']}">{FIRMA['email']}</a><br>Otwarte: {FIRMA['godziny']} (oglądanie aut po umówieniu)<br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}</address>
   </div>
   <div>
     <h3 style="font-size:1.5rem;text-transform:uppercase;margin-bottom:8px">Oddzwonimy</h3>
@@ -1067,7 +1067,7 @@ def strona_o_nas():
   <h2>Dane firmy</h2>
   <p>{FIRMA['nazwa']}<br>{FIRMA['adres']}<br>NIP {FIRMA['nip']} · KRS {FIRMA['krs']} · REGON {FIRMA['regon']}<br>
     Otwarte: {FIRMA['godziny']}. Auta na miejscu można obejrzeć po wcześniejszym umówieniu się.</p>
-  <p>Kontakt: {FIRMA['osoba']}, <a href="tel:{FIRMA['tel']}">{FIRMA['tel_ladny']}</a>, <a href="{FIRMA['fb']}" target="_blank" rel="noopener">Facebook</a>.</p>
+  <p>Kontakt: {FIRMA['osoba']}, <a href="tel:{FIRMA['tel']}">{FIRMA['tel_ladny']}</a>, <a href="mailto:{FIRMA['email']}">{FIRMA['email']}</a>, <a href="{FIRMA['fb']}" target="_blank" rel="noopener">Facebook</a>.</p>
 </section></main>"""
     return strona("o-nas/", "O nas – Fordy z USA, Ośno k. Aleksandrowa Kujawskiego",
                   "Fordy z USA sp. z o.o. – sprowadzamy auta z aukcji Copart i IAAI, naprawiamy i sprzedajemy na fakturę VAT. 87-700 Aleksandrów Kujawski, Ośno 48F.",
@@ -1077,7 +1077,7 @@ def strona_o_nas():
 def strona_prywatnosci():
     baza = "../"
     tresc = f"""<main class="wrap" id="tresc"><section class="tekst"><h1 style="font-size:2.6rem;text-transform:uppercase">Polityka prywatności</h1>
-  <p>Administratorem danych podanych w formularzach na tej stronie jest {FIRMA['nazwa']}, {FIRMA['adres']}, NIP {FIRMA['nip']}, tel. {FIRMA['tel_ladny']}.</p>
+  <p>Administratorem danych podanych w formularzach na tej stronie jest {FIRMA['nazwa']}, {FIRMA['adres']}, NIP {FIRMA['nip']}, tel. {FIRMA['tel_ladny']}, e-mail <a href="mailto:{FIRMA['email']}">{FIRMA['email']}</a>.</p>
   <p>Zbieramy tylko to, co wpiszesz w formularz (imię, numer telefonu, treść zapytania) oraz skrót adresu IP, który służy wyłącznie do ochrony formularzy przed spamem. Dane wykorzystujemy wyłącznie, żeby odpowiedzieć na zapytanie
     lub przygotować ofertę (art. 6 ust. 1 lit. b i f RODO). Danych nie sprzedajemy ani nie przekazujemy innym firmom, poza dostawcą bazy danych, na której działa formularz.</p>
   <p>Zapytania przechowujemy do 12 miesięcy, chyba że zawrzemy umowę – wtedy tak długo, jak wymagają przepisy. Masz prawo dostępu do swoich danych,

@@ -30,6 +30,9 @@ jobs:
           key: zdjecia-${{ github.run_id }}
           restore-keys: zdjecia-
       - run: python zbuduj.py
+        env:
+          STRONA_ADRES: https://fordy-z-usa.pl
+          STRONA_INDEKSUJ: "1"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
