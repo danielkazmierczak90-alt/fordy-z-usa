@@ -16,7 +16,7 @@ ZRODLA = TU / "zrodla"
 WWW = TU / "www"
 
 # Adres strony – do linków kanonicznych, mapy strony, strony 404 i podglądu linków na Facebooku.
-# Domena fordy-z-usa.pl (2026-12-18): STRONA_ADRES i STRONA_INDEKSUJ=1 ustawione w .github/workflows/strona.yml.
+# Domena fordyzusa.com (główna od 2026-12-18; fordy-z-usa.pl przekierowuje): STRONA_ADRES i STRONA_INDEKSUJ=1 ustawione w .github/workflows/strona.yml.
 ADRES = os.environ.get("STRONA_ADRES", "https://danielkazmierczak90-alt.github.io/fordy-z-usa").rstrip("/")
 # Dopóki strona jest pod adresem tymczasowym, Google ma jej nie indeksować (inaczej zapamięta github.io zamiast domeny).
 INDEKSUJ = os.environ.get("STRONA_INDEKSUJ") == "1"
