@@ -1,5 +1,34 @@
-// Plik generowany automatycznie (2026-12-18 13:07) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-18 13:53) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
+ {
+  "rok": "2023",
+  "marka": "Ford",
+  "model": "Escape",
+  "wersja": "Platinum",
+  "silnik": "2.5",
+  "moc": 163,
+  "naped": "4x4",
+  "przebieg": 91,
+  "uszkodzenie": "prawy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "biały",
+  "lokalizacja": "Fletcher, Karolina Północna",
+  "licytacja": "2026-12-18",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47124796~SID~I1&width=800&height=600",
+  "cena": "70–88 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "ASHEVILLE - North Carolina",
+   "t": "suv",
+   "ak": 9.3,
+   "c": 7872,
+   "h": [
+    "4adc51ada9d2c6d3",
+    "de306c744f32455e",
+    "a6544c130712ed41"
+   ]
+  }
+ },
  {
   "rok": "2023",
   "marka": "Ford",
@@ -25,6 +54,64 @@ const LICYTACJE = [
     "963a944ba57f2533",
     "4eb9a7c82ec06959",
     "d60bb9a4690e88b3"
+   ]
+  }
+ },
+ {
+  "rok": "2021",
+  "marka": "Ford",
+  "model": "Explorer",
+  "wersja": "ST",
+  "silnik": "3.0 V6",
+  "moc": 400,
+  "naped": "4x4",
+  "przebieg": 120,
+  "uszkodzenie": "lewy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czerwony",
+  "lokalizacja": "Fort Wayne, Indiana",
+  "licytacja": "2026-12-18",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46664261~SID~I1&width=800&height=600",
+  "cena": "81–101 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "Fort Wayne  - Indiana",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 8801,
+   "h": [
+    "00ecde5cbd2be334",
+    "35080c8c7a59e051",
+    "a9d8ec7018f2123d"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Hyundai",
+  "model": "Kona",
+  "wersja": "SEL",
+  "silnik": "2.0",
+  "moc": 147,
+  "naped": "napęd na przód",
+  "przebieg": 86,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "pomarańczowy",
+  "lokalizacja": "Rosharon, Texas",
+  "licytacja": "2026-12-18",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46962335~SID~I1&width=800&height=600",
+  "cena": "53–65 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "HOUSTON SOUTH - Texas",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 5502,
+   "h": [
+    "b3878c0f24c7f49b",
+    "1496afa976821a71",
+    "77d173933fdbb647"
    ]
   }
  },
@@ -109,6 +196,33 @@ const LICYTACJE = [
    "h": [
     "ed7e64b9c0046b75",
     "c90671ab436e6ae9"
+   ]
+  }
+ },
+ {
+  "rok": "2023",
+  "marka": "Ford",
+  "model": "Escape",
+  "wersja": "ST Line",
+  "silnik": "1.5",
+  "naped": "4x4",
+  "przebieg": 61,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "niebieski",
+  "lokalizacja": "Des Moines, Iowa",
+  "licytacja": "2026-12-18",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/f2285e7ad5a941c2817d61fe2deb1d6c_ful.jpg",
+  "cena": "62–76 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "DES MOINES - Iowa",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 6670,
+   "h": [
+    "d629b5e55b718772",
+    "b3d785a3c62e9c3e"
    ]
   }
  },
@@ -956,93 +1070,6 @@ const LICYTACJE = [
     "73073b2307d777e9",
     "ce8f948a2230422d",
     "dd8f9b12c4e04b0b"
-   ]
-  }
- },
- {
-  "rok": "2015",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Sport",
-  "silnik": "2.7 V6",
-  "moc": 315,
-  "naped": "napęd na przód",
-  "przebieg": 195,
-  "uszkodzenie": "lewy bok",
-  "stan": "odpala i jedzie",
-  "kolor": "czerwony",
-  "lokalizacja": "Lexington, Karolina Południowa",
-  "licytacja": "2026-12-23",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46534770~SID~I1&width=800&height=600",
-  "cena": "45–55 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "Lexington - South Carolina",
-   "t": "suv",
-   "ak": 18.6,
-   "c": 3823,
-   "h": [
-    "d242af7918485afd",
-    "8370980a7d499027",
-    "68e9cf3d12ce2110"
-   ]
-  }
- },
- {
-  "rok": "2019",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "moc": 250,
-  "naped": "4x4",
-  "przebieg": 75,
-  "uszkodzenie": "lewy przód",
-  "stan": "odpala i jedzie",
-  "kolor": "biały",
-  "lokalizacja": "Kansas City, Kansas",
-  "licytacja": "2026-12-23",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47078415~SID~I1&width=800&height=600",
-  "cena": "53–64 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "KANSAS CITY - Kansas",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 5104,
-   "h": [
-    "188993032e01ea6f",
-    "7b87a68260a8b9d1",
-    "a473432dcbd6e52b"
-   ]
-  }
- },
- {
-  "rok": "2023",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "moc": 250,
-  "naped": "4x4",
-  "przebieg": 55,
-  "uszkodzenie": "lewy przód",
-  "stan": "odpala i jedzie",
-  "kolor": "czerwony",
-  "lokalizacja": "Kansas City, Kansas",
-  "licytacja": "2026-12-23",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47065218~SID~I1&width=800&height=600",
-  "cena": "71–88 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "KANSAS CITY - Kansas",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 8124,
-   "h": [
-    "784bece9537f0856",
-    "8acb353705e02e54",
-    "666530fedd3bd55f"
    ]
   }
  },
