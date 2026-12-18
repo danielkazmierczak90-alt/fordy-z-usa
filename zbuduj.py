@@ -148,7 +148,9 @@ def pobierz_auta():
             "w_polsce": w_polsce, "przebieg": round(a["przebieg_km"] / 1000) if a.get("przebieg_km") else None,
             "uszkodzenie": "" if etap == "gotowe" else tlumacz(a.get("uszkodzenie"), USZKODZENIA),
             "stan": tlumacz(a.get("stan_auta"), STANY_AUTA) if transport else "",
-            "cena": a.get("cena"), "do_naprawy": a.get("cena_do_naprawy"), "rezerwacja": a.get("zarezerwowane") and etap != "sprzedane", "ks": a.get("umowa_ks"),
+            # zarezerwowane: cena ukryta wszędzie (karta, opis, schema.org, „ceny od”)
+            "cena": None if a.get("zarezerwowane") else a.get("cena"), "do_naprawy": None if a.get("zarezerwowane") else a.get("cena_do_naprawy"),
+            "rezerwacja": a.get("zarezerwowane") and etap != "sprzedane", "ks": a.get("umowa_ks"),
             "spec": a.get("spec") or {}, "usa": a.get("z_usa", True), "opis": (a.get("opis") or "").strip(),
             "zdjecia": zdj, "slug": f"{slug(nazwa)}-{rok}-{a['id'][:6]}" if rok else f"{slug(nazwa)}-{a['id'][:6]}",
         })
@@ -465,6 +467,8 @@ def kontakt(baza):
 
 
 def ceny(a, duze=False):
+    if a["rezerwacja"]:
+        return '<div class="cena-tel">Zarezerwowane</div>'
     if not a["cena"] and not a["do_naprawy"]:
         # bez ceny: zamiast szarego „Cena na telefon” wezwanie do pytania (link obok, nie w linku karty)
         wa = urllib.request.quote(f"Dzień dobry, pytam o cenę: {a['nazwa']} {a['rok']} {ADRES}/auto/{a['slug']}/")
