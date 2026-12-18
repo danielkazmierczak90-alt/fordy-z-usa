@@ -29,7 +29,7 @@ FIRMA = {
     "adres": "87-700 Aleksandrów Kujawski, Ośno 48F",  # od użytkownika (2026-12-15)
     "godziny": "pon.–pt. 9:00–17:00, sob. 10:00–13:00",
     "nip": "891-164-01-45", "krs": "0001082100", "regon": "527515928",
-    "tel": "+48736768158", "tel_ladny": "736 768 158", "osoba": "Daniel", "email": "kontakt@fordy-z-usa.pl",
+    "tel": "+48736768158", "tel_ladny": "736 768 158", "osoba": "Daniel", "email": "kontakt@fordyzusa.com",
     "fb": "https://www.facebook.com/importautzameryki",
     "messenger": "https://m.me/importautzameryki",
     "whatsapp": "https://wa.me/48736768158",
