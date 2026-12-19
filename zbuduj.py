@@ -414,6 +414,7 @@ def strona(sciezka, tytul, opis, tresc, baza, aktywny=None, obraz=None, dane=(),
 <link rel="preload" href="{baza}fonty/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{baza}styl.css">
 {"".join(ld(d) for d in dane)}
+<script data-goatcounter="https://licznik.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -1082,7 +1083,8 @@ def strona_prywatnosci():
     lub przygotować ofertę (art. 6 ust. 1 lit. b i f RODO). Danych nie sprzedajemy ani nie przekazujemy innym firmom, poza dostawcą bazy danych, na której działa formularz.</p>
   <p>Zapytania przechowujemy do 12 miesięcy, chyba że zawrzemy umowę – wtedy tak długo, jak wymagają przepisy. Masz prawo dostępu do swoich danych,
     ich poprawienia, usunięcia, ograniczenia przetwarzania oraz skargi do Prezesa UODO. Wystarczy zadzwonić lub napisać na Messengerze.</p>
-  <p>Strona nie używa plików cookie do śledzenia ani reklam.</p></section></main>"""
+  <p>Strona nie używa plików cookie do śledzenia ani reklam.</p>
+  <p>Liczymy odwiedziny strony za pomocą usługi GoatCounter, która nie używa plików cookie i nie zapisuje adresów IP ani danych pozwalających Cię rozpoznać – widzimy tylko łączne statystyki (np. które podstrony są oglądane, z jakiej strony ktoś trafił, rodzaj urządzenia).</p></section></main>"""
     return strona("polityka-prywatnosci/", "Polityka prywatności | Fordy z USA", "Polityka prywatności strony Fordy z USA.", tresc, baza)
 
 
