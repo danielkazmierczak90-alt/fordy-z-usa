@@ -928,6 +928,8 @@ def strona_auta(a, auta):
         car["offers"] |= {"priceCurrency": "PLN", "availability": dostepnosc, "seller": {"@id": ADRES + "/#firma", "@type": "AutoDealer", "name": "Fordy z USA"} if ADRES else sprzedawca(),
                          "priceValidUntil": (datetime.date.today() + datetime.timedelta(days=30)).isoformat(),
                          **({"url": f"{ADRES}/auto/{a['slug']}/"} if ADRES else {})}
+    else:
+        car["@type"] = "Car"  # Product bez offers/review = błąd krytyczny w Search Console
     okruszki = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, **({"item": f"{ADRES}/{u}"} if ADRES else {})}
         for i, (n, u) in enumerate([("Oferta", "")] + ([(f"{m['nazwa']} z USA", m["slug"] + "/")] if m else []) + [(f"{a['nazwa']} {a['rok']}", f"auto/{a['slug']}/")])]}
