@@ -1090,6 +1090,12 @@ def strona_prywatnosci():
     return strona("polityka-prywatnosci/", "Polityka prywatności | Fordy z USA", "Polityka prywatności strony Fordy z USA.", tresc, baza)
 
 
+def strona_klienta():
+    """Prywatna strona klienta z jego autem: adres z tajnym kodem (#kod) + PIN; treść rysuje klient.js. Poza mapą strony i Google."""
+    tresc = '<main class="wrap kl" id="tresc"><section id="klient"><noscript>Ta strona działa z włączonym JavaScriptem.</noscript></section></main>'
+    return strona("moje-auto/", "Moje auto | Fordy z USA", "Status transportu Twojego auta.", tresc, "../", skrypty=["klient.js"], indeksuj=False)
+
+
 # Kontrola przed zapisem: w widocznej treści strony nie może być kodu Pythona (np. niewykonany warunek w zwykłym napisie,
 # jak 2026-12-15 w „Co zawiera cena”). Gdy coś znajdzie, przebudowa się zatrzymuje i na stronie zostaje poprzednia wersja.
 RESZTKI_KODU = re.compile(r"\{[^{}<]{0,60}\bif\b[^{}<]{0,60}\}|'{3}|\x22{3}|\{(?:e|a|m|l|z|FIRMA)\[|\{e\(|\b(?:None|True|False)\b")
@@ -1128,9 +1134,10 @@ def main():
     zapisz("kalkulator-importu-z-usa/index.html", strona_kalkulatora())
     zapisz("polityka-prywatnosci/index.html", strona_prywatnosci())
     zapisz("o-nas/index.html", strona_o_nas())
+    zapisz("moje-auto/index.html", strona_klienta())
     zapisz("404.html", strona("404.html", "Nie ma takiej strony | Fordy z USA", "Nie ma takiej strony.",
                               '<main class="wrap" id="tresc"><section><h1>Nie ma takiej strony</h1><p>To auto mogło się już sprzedać. <a href="' + ADRES + '/">Zobacz aktualną ofertę</a>.</p></section></main>', ADRES + "/", indeksuj=False))
-    for plik in ["styl.css", "strona.js"]:
+    for plik in ["styl.css", "strona.js", "klient.js"]:
         shutil.copy(ZRODLA / plik, WWW / plik)
     shutil.copytree(ZRODLA / "fonty", WWW / "fonty", dirs_exist_ok=True)  # Barlow z własnego serwera (bez Google Fonts)
     for plik in ["licytacje.js", "kalkulator-dane.js", "obliczenia.js"]:  # generowane przez kalkulator (serwer.py, zbuduj.py)

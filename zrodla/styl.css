@@ -386,3 +386,40 @@ dialog img { width: 100%; max-height: 86vh; object-fit: contain; }
 .kalk .celna-zamknij:hover { background: var(--line); }
 .kalk .celna p { margin: 6px 0 0; color: var(--muted); font-size: .85rem; }
 .kalk .celna.glosna { border: 1px solid var(--accent); }
+
+/* strona klienta „Moje auto” (klient.js) */
+.kl { max-width: 760px; padding-top: 28px; padding-bottom: 40px; min-height: 50vh; }
+.kl h1 { font-size: clamp(2rem, 6vw, 2.8rem); text-transform: uppercase; margin: 0 0 4px; line-height: 1.05; }
+.kl h1 span { color: var(--muted); }
+.kl h2 { font-size: 1.4rem; text-transform: uppercase; margin: 28px 0 10px; }
+.kl[aria-busy="true"] { opacity: .55; }
+.kl-nad { margin: 0; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.kl-pin { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 16px; }
+.kl-pin label { display: grid; gap: 4px; font-weight: 600; }
+.kl-pin input { width: 8ch; font: 600 1.6rem/1 var(--body); letter-spacing: .3em; padding: 8px 10px; border: 1px solid var(--field); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.kl-blad { color: var(--bad); min-height: 1.5em; }
+.kl-eta { display: grid; gap: 2px; margin: 18px 0; padding: 14px 16px; border-radius: 10px; background: var(--band); color: var(--band-ink); }
+.kl-eta span, .kl-eta small { color: var(--band-muted); }
+.kl-eta b { font: 700 1.9rem/1.1 var(--display); text-transform: uppercase; }
+.kl-etapy { list-style: none; margin: 18px 0; padding: 0; }
+.kl-etapy li { position: relative; display: grid; grid-template-columns: 22px 1fr auto; gap: 4px 12px; align-items: center; padding: 10px 0; color: var(--muted); }
+.kl-etapy li:not(:last-child)::after { content: ""; position: absolute; left: 7px; top: 30px; bottom: -10px; width: 2px; background: var(--line); }
+.kl-etapy li.ok:not(:last-child)::after { background: var(--ok); }
+.kl-etapy i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); z-index: 1; }
+.kl-etapy li.ok { color: var(--ink); }
+.kl-etapy li.ok i { background: var(--ok); border-color: var(--ok); }
+.kl-etapy li.teraz i { box-shadow: 0 0 0 5px color-mix(in srgb, var(--ok) 25%, transparent); }
+.kl-etapy li.teraz b { color: var(--ok); }
+.kl-etapy span { font-size: .92rem; text-align: right; }
+.kl-dane { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.kl-dane dt { color: var(--muted); }
+.kl-dane dd { margin: 0; overflow-wrap: anywhere; }
+.kl-galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.kl-galeria button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: zoom-in; background: var(--stage); aspect-ratio: 4 / 3; }
+.kl-galeria img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kl-podglad { position: relative; }
+.kl-podglad button { position: absolute; border: 0; background: rgba(0,0,0,.55); color: #fff; font-size: 2rem; line-height: 1; width: 48px; height: 48px; border-radius: 50%; cursor: pointer; }
+.kl-zamknij { top: 8px; right: 8px; }
+.kl-wstecz, .kl-dalej { top: calc(50% - 24px); }
+.kl-wstecz { left: 8px; } .kl-dalej { right: 8px; }
+@media (max-width: 520px) { .kl-etapy li { grid-template-columns: 22px 1fr; } .kl-etapy span { grid-column: 2; text-align: left; } }
