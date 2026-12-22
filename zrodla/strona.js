@@ -123,7 +123,7 @@ for (const f of $$("form[data-typ]")) f.addEventListener("submit", async e => {
 // Klientom sprowadzamy tylko przez Rotterdam (decyzja użytkownika 2026-12-15): te same obliczenia co zakładka „Dla klienta”
 // w panelu kosztów (obliczRotterdamKlient i stawki KLIENT_NL z obliczenia.js). Cło 10% i VAT 21% od wartości celnej
 // (Razem w USA) oraz odprawa 500 € pokazane w euro; akcyza i tłumaczenie do zaznaczenia.
-const DILER = 150, CLO = 10, VAT = 23, ODPRAWA_EUR = 500;
+const CLO = 10, VAT = 23, ODPRAWA_EUR = 500;
 const kalk = $("#kalkulator");
 if (kalk && typeof KALK !== "undefined") {
   const pole = n => kalk.elements[n];
@@ -158,11 +158,11 @@ if (kalk && typeof KALK !== "undefined") {
       wyn.innerHTML = `<p class="muted">${!cena ? "Wpisz cenę auta na aukcji albo wyszukaj auto." : transport == null ? "Dla tej placówki i typu auta nie mamy ceny transportu – zadzwoń, wycenimy." : "Wpisz kursy dolara i euro."}</p>`;
       return;
     }
-    const zAkcyza = pole("z_akcyza").checked, zTlum = pole("z_tlum").checked;
+    const zAkcyza = pole("z_akcyza").checked, zTlum = pole("z_tlum").checked, zPrzeglad = pole("z_przeglad").checked;
     const oplaty = oplatyAukcyjne(KALK.oplaty[pole("aukcja").value], cena, "live");
-    const t = obliczRotterdamKlient({ cena, oplaty, diler: DILER + KLIENT_NL.oplaty + KLIENT_NL.transport, ladowy: transport, morski: 0,
+    const t = obliczRotterdamKlient({ cena, oplaty, diler: KLIENT_NL.diler + KLIENT_NL.transport, ladowy: transport, morski: 0,
       kurs, kursEur, cloPct: CLO, akcyzaPct: parseFloat(pole("akcyza").value), vatPct: VAT, transportPl: KLIENT_NL.transportPl,
-      tlumaczenie: zTlum ? KLIENT_NL.tlumaczenie : 0, przeglad: 0, prowizja: prowizjaKlientaNl(), naprawa: 0, ...(zAkcyza ? {} : { akcyzaKwota: 0 }),
+      tlumaczenie: zTlum ? KLIENT_NL.tlumaczenie : 0, przeglad: zPrzeglad ? KLIENT_NL.przeglad : 0, prowizja: prowizjaKlientaNl(), naprawa: 0, ...(zAkcyza ? {} : { akcyzaKwota: 0 }),
       ...(wcReczna != null ? { wartoscCelnaUsd: wcReczna } : {}) });
     const sumaOplat = oplaty.reduce((s, [, k]) => s + k, 0);
     const [cloE, vatE] = [t.clo / kursEur, t.vat / kursEur];
@@ -172,8 +172,8 @@ if (kalk && typeof KALK !== "undefined") {
     wyn.innerHTML = `<table class="tabela">
       ${naglowek("W USA")}
       ${w("Cena auta na aukcji", cena, "$")}
-      ${w("Opłaty aukcyjne i obsługa w USA", sumaOplat + DILER + KLIENT_NL.oplaty, "$")}
-      ${w(p ? "Transport do portu w USA i statkiem do Rotterdamu" : "Transport do Rotterdamu (przybliżony – wybierz placówkę)", transport + KLIENT_NL.transport, "$")}
+      ${w("Opłaty aukcyjne w USA", sumaOplat, "$")}
+      ${w(p ? "Transport do portu w USA i statkiem do Rotterdamu" : "Transport do Rotterdamu (przybliżony – wybierz placówkę)", transport + KLIENT_NL.diler + KLIENT_NL.transport, "$")}
       <tr class="pod"><td>Razem w USA</td><td>${zl(t.sumaUsd)} $ · ${zl(t.usaPln)} zł</td></tr>
       ${naglowek("Odprawa celna w Holandii")}
       <tr class="wc"><td><span class="wc-etykieta"><label for="kalk-wc">Wartość celna</label>${info("Co składa się na wartość celną", WC_OPIS)}</span></td>
@@ -185,6 +185,7 @@ if (kalk && typeof KALK !== "undefined") {
       ${naglowek("W Polsce")}
       ${w("Transport z Rotterdamu pod dom", KLIENT_NL.transportPl)}
       ${zTlum ? w("Tłumaczenie dokumentów", KLIENT_NL.tlumaczenie) : ""}
+      ${zPrzeglad ? w("Przegląd rozszerzony", KLIENT_NL.przeglad) : ""}
       ${zAkcyza ? w("Akcyza (szacunek – kwotę ustala urząd skarbowy)", t.akcyza) : ""}
       ${w(`Nasza prowizja (${zl(KLIENT_NL.prowizjaNetto)} zł netto + VAT 23%)`, t.prowizja)}
     </table>

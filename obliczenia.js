@@ -68,10 +68,11 @@ function obliczRotterdam(w) {
 // (Razem w USA + cło), odprawa ODPRAWA_NL_EUR € jako stały koszt; akcyza w PL jak w obliczRotterdam (albo akcyzaKwota).
 // wartoscCelnaUsd: wartość celna wpisana ręcznie (USD) zamiast Razem w USA — podstawa cła i VAT.
 const VAT_NL = 21;
-// Stawki dla klienta (sprowadzamy mu tylko przez Rotterdam; ustalenia użytkownika 2026-12-15): dopłaty +50 $ do opłat i +350 $
-// do transportu (w Razem w USA, więc i w wartości celnej), transport NL → PL 2400 zł, prowizja 2500 zł netto + VAT 23%,
-// tłumaczenie 400 zł na życzenie. Wspólne dla panelu (zakładka „Dla klienta”), okazji na stronie i kalkulatora na stronie.
-const KLIENT_NL = { oplaty: 50, transport: 350, transportPl: 2400, prowizjaNetto: 2500, tlumaczenie: 400 };
+// Stawki dla klienta (sprowadzamy mu tylko przez Rotterdam; ustalenia użytkownika 2026-12-15, zmiana 2026-12-22): do transportu
+// z tabeli diler 300 $ + dopłata 400 $ (osobnego dilera w opłatach klient nie ma; w Razem w USA, więc i w wartości celnej),
+// transport NL → PL 2400 zł, prowizja 2500 zł netto + VAT 23%, tłumaczenie dokumentów 450 zł i przegląd rozszerzony 300 zł na życzenie
+// (w panelu jednym zaznaczeniem, na stronie jako osobne opcje dodatkowe). Wspólne dla panelu (zakładka „Dla klienta”), okazji na stronie i kalkulatora na stronie.
+const KLIENT_NL = { diler: 300, transport: 400, transportPl: 2400, prowizjaNetto: 2500, tlumaczenie: 450, przeglad: 300 };
 const prowizjaKlientaNl = () => Math.round(KLIENT_NL.prowizjaNetto * 1.23);
 function obliczRotterdamKlient(w) {
   const t = obliczTrase({ ...w, cloPct: 0, vatPct: 0, akcyzaKwota: 0, odprawa: 0, vatOdprawyPct: 0 });

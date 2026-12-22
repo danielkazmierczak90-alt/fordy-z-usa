@@ -1014,8 +1014,10 @@ def strona_kalkulatora():
       <datalist id="placowki"></datalist>
       <div class="pola"><label>Typ auta<select name="typ"><option value="car">osobowe</option><option value="suv">SUV</option><option value="pickup">pickup</option></select></label>
         <label>Silnik<select name="akcyza">{"".join(f'<option value="{v}">{n}</option>' for v, n in akcyzy)}</select></label></div>
-      <div class="pola"><label class="zaz"><input type="checkbox" name="z_akcyza" checked> Dolicz akcyzę</label>
-        <label class="zaz"><input type="checkbox" name="z_tlum"> Tłumaczenie dokumentów</label></div>
+      <div class="pola"><label class="zaz"><input type="checkbox" name="z_akcyza" checked> Dolicz akcyzę</label></div>
+      <fieldset class="opcje"><legend>Opcje dodatkowe</legend>
+        <div class="pola"><label class="zaz"><input type="checkbox" name="z_tlum"> Tłumaczenie dokumentów (450 zł)</label>
+          <label class="zaz"><input type="checkbox" name="z_przeglad"> Przegląd rozszerzony (300 zł)</label></div></fieldset>
       <div class="pola"><label>Kurs dolara (NBP)<input name="kurs_usd" inputmode="decimal"></label>
         <label>Kurs euro (NBP)<input name="kurs_eur" inputmode="decimal"></label></div>
     </form>
