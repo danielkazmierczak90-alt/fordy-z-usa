@@ -1,4 +1,4 @@
-// Plik generowany automatycznie (2026-12-22 09:45) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-22 11:34) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
  {
   "rok": "2022",
@@ -15,7 +15,7 @@ const LICYTACJE = [
   "lokalizacja": "Dayton, Ohio",
   "licytacja": "2026-12-22",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47294027~SID~I1&width=800&height=600",
-  "cena": "62–76 tys. zł",
+  "cena": "62–77 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "DAYTON - Ohio",
@@ -43,7 +43,7 @@ const LICYTACJE = [
   "lokalizacja": "Culpeper, Wirginia",
   "licytacja": "2026-12-22",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47090569~SID~I1&width=800&height=600",
-  "cena": "25–26 tys. zł",
+  "cena": "26–27 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "CULPEPER - Virginia",
@@ -72,7 +72,7 @@ const LICYTACJE = [
   "lokalizacja": "Vermilion, Ohio",
   "licytacja": "2026-12-22",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47020702~SID~I1&width=800&height=600",
-  "cena": "57–71 tys. zł",
+  "cena": "58–71 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "CLEVELAND - Ohio",
@@ -83,6 +83,35 @@ const LICYTACJE = [
     "5b62c2104e14c39f",
     "5fc2febe0502fc7d",
     "02f9a21c0c1e5ce0"
+   ]
+  }
+ },
+ {
+  "rok": "2019",
+  "marka": "Volvo",
+  "model": "S60",
+  "wersja": "T6 Momentum",
+  "silnik": "2.0",
+  "moc": 316,
+  "naped": "4x4",
+  "przebieg": 117,
+  "uszkodzenie": "przód",
+  "stan": "nie odpala",
+  "kolor": "czarny",
+  "lokalizacja": "Medford, Nowy Jork",
+  "licytacja": "2026-12-22",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46487345~SID~I1&width=800&height=600",
+  "cena": "52–63 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "LONG ISLAND - New York",
+   "t": "car",
+   "ak": 3.1,
+   "c": 5173,
+   "h": [
+    "399dbe8f0fa5c34e",
+    "30efc57a2f5c50b0",
+    "b7de54e359a68016"
    ]
   }
  },
@@ -101,7 +130,7 @@ const LICYTACJE = [
   "lokalizacja": "De Soto, Iowa",
   "licytacja": "2026-12-22",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47219682~SID~I1&width=800&height=600",
-  "cena": "69–86 tys. zł",
+  "cena": "70–86 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "DES MOINES - Iowa",
@@ -130,7 +159,7 @@ const LICYTACJE = [
   "lokalizacja": "Headland, Alabama",
   "licytacja": "2026-12-22",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47028922~SID~I1&width=800&height=600",
-  "cena": "46–56 tys. zł",
+  "cena": "47–57 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "DOTHAN - Alabama",
@@ -159,7 +188,7 @@ const LICYTACJE = [
   "lokalizacja": "De Soto, Iowa",
   "licytacja": "2026-12-22",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47019361~SID~I1&width=800&height=600",
-  "cena": "47–57 tys. zł",
+  "cena": "48–58 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "DES MOINES - Iowa",
@@ -188,7 +217,7 @@ const LICYTACJE = [
   "lokalizacja": "Rice, Minnesota",
   "licytacja": "2026-12-22",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46957045~SID~I1&width=800&height=600",
-  "cena": "53–65 tys. zł",
+  "cena": "54–66 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "ST. CLOUD  - Minnesota",
@@ -199,6 +228,60 @@ const LICYTACJE = [
     "798dc06d9673df2e",
     "36921bc7e8828161",
     "0c9cc391768a92b9"
+   ]
+  }
+ },
+ {
+  "rok": "2021",
+  "marka": "Volvo",
+  "model": "S60",
+  "wersja": "T5 Momentum",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 110,
+  "uszkodzenie": "prawy tył",
+  "stan": "odpala i jedzie",
+  "kolor": "niebieski",
+  "lokalizacja": "Phoenix, Arizona",
+  "licytacja": "2026-12-22",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46937375~SID~I1&width=800&height=600",
+  "cena": "64–78 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "PHOENIX - Arizona",
+   "t": "car",
+   "ak": 3.1,
+   "c": 6657,
+   "h": [
+    "c5e1d4164094244b",
+    "41f9d5b87d5cb6ed",
+    "81db4db83d6c468f"
+   ]
+  }
+ },
+ {
+  "rok": "2022",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "ST",
+  "silnik": "2.7 V6",
+  "naped": "4x4",
+  "uszkodzenie": "przód",
+  "kolor": "czarny",
+  "lokalizacja": "Hartford, Connecticut",
+  "licytacja": "2026-12-22",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/dd3057861dd24a429ac26e0d83c959cb_ful.jpg",
+  "cena": "80–100 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "HARTFORD - Connecticut",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 8725,
+   "h": [
+    "8dabc38014b5eb19",
+    "9de4db95b264b65d"
    ]
   }
  },
@@ -216,7 +299,7 @@ const LICYTACJE = [
   "lokalizacja": "Eugene, Oregon",
   "licytacja": "2026-12-22",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/3c11eb45c4d7419eb86b97adbe8c8813_ful.jpg",
-  "cena": "77–95 tys. zł",
+  "cena": "78–96 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "EUGENE - Oregon",
@@ -243,7 +326,7 @@ const LICYTACJE = [
   "lokalizacja": "Calgary, Kanada",
   "licytacja": "2026-12-22",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/9a466523159d4f1d9adbb975fbf8026a_ful.jpg",
-  "cena": "89–110 tys. zł",
+  "cena": "90–111 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "CALGARY - Alberta",
@@ -270,7 +353,7 @@ const LICYTACJE = [
   "lokalizacja": "Phoenix North, Arizona",
   "licytacja": "2026-12-22",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/70d1677c06c04625b9d21bf24053cc0c_ful.jpg",
-  "cena": "151–177 tys. zł",
+  "cena": "152–178 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "Phoenix North - Arizona",
@@ -326,7 +409,7 @@ const LICYTACJE = [
   "lokalizacja": "Ashland, Wirginia",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47244116~SID~I1&width=800&height=600",
-  "cena": "64–80 tys. zł",
+  "cena": "65–81 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "RICHMOND - Virginia",
@@ -355,7 +438,7 @@ const LICYTACJE = [
   "lokalizacja": "Indianapolis, Indiana",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47037128~SID~I1&width=800&height=600",
-  "cena": "64–79 tys. zł",
+  "cena": "65–80 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "INDIANAPOLIS - Indiana",
@@ -384,7 +467,7 @@ const LICYTACJE = [
   "lokalizacja": "Shady Spring, Wirginia Zachodnia",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47026414~SID~I1&width=800&height=600",
-  "cena": "82–102 tys. zł",
+  "cena": "83–103 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "SHADY SPRING - West Virginia",
@@ -413,7 +496,7 @@ const LICYTACJE = [
   "lokalizacja": "Indianapolis, Indiana",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46918545~SID~I1&width=800&height=600",
-  "cena": "53–64 tys. zł",
+  "cena": "53–65 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "INDIANAPOLIS - Indiana",
@@ -442,7 +525,7 @@ const LICYTACJE = [
   "lokalizacja": "Columbus, Ohio",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46663990~SID~I1&width=800&height=600",
-  "cena": "61–76 tys. zł",
+  "cena": "62–76 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "COLUMBUS - Ohio",
@@ -471,7 +554,7 @@ const LICYTACJE = [
   "lokalizacja": "Lexington, Karolina Południowa",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46534770~SID~I1&width=800&height=600",
-  "cena": "45–55 tys. zł",
+  "cena": "46–56 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "Lexington - South Carolina",
@@ -500,7 +583,7 @@ const LICYTACJE = [
   "lokalizacja": "Kansas City, Kansas",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47078415~SID~I1&width=800&height=600",
-  "cena": "53–64 tys. zł",
+  "cena": "54–65 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "KANSAS CITY - Kansas",
@@ -529,7 +612,7 @@ const LICYTACJE = [
   "lokalizacja": "Kansas City, Kansas",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47065218~SID~I1&width=800&height=600",
-  "cena": "71–88 tys. zł",
+  "cena": "72–89 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "KANSAS CITY - Kansas",
@@ -558,7 +641,7 @@ const LICYTACJE = [
   "lokalizacja": "St Paul, Minnesota",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46918269~SID~I1&width=800&height=600",
-  "cena": "48–59 tys. zł",
+  "cena": "49–59 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "MINNEAPOLIS/ST. PAUL - Minnesota",
@@ -587,7 +670,7 @@ const LICYTACJE = [
   "lokalizacja": "Meridian, Idaho",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47033465~SID~I1&width=800&height=600",
-  "cena": "75–92 tys. zł",
+  "cena": "76–93 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "BOISE - Idaho",
@@ -616,7 +699,7 @@ const LICYTACJE = [
   "lokalizacja": "Carson, Kalifornia",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47062709~SID~I1&width=800&height=600",
-  "cena": "83–103 tys. zł",
+  "cena": "83–104 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "ACE - Carson - California",
@@ -644,7 +727,7 @@ const LICYTACJE = [
   "lokalizacja": "Las Vegas, Nevada",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47245233~SID~I1&width=800&height=600",
-  "cena": "32–37 tys. zł",
+  "cena": "33–37 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "LAS VEGAS - Nevada",
@@ -672,7 +755,7 @@ const LICYTACJE = [
   "lokalizacja": "Los Angeles, Kalifornia",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47056092~SID~I1&width=800&height=600",
-  "cena": "57–70 tys. zł",
+  "cena": "58–71 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "NORTH HOLLYWOOD - California",
@@ -700,7 +783,7 @@ const LICYTACJE = [
   "lokalizacja": "Wilmington, Kalifornia",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46935635~SID~I1&width=800&height=600",
-  "cena": "48–57 tys. zł",
+  "cena": "48–58 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "Los Angeles South - California",
@@ -729,7 +812,7 @@ const LICYTACJE = [
   "lokalizacja": "Los Angeles, Kalifornia",
   "licytacja": "2026-12-23",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46926680~SID~I1&width=800&height=600",
-  "cena": "70–87 tys. zł",
+  "cena": "71–88 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "NORTH HOLLYWOOD - California",
@@ -757,7 +840,7 @@ const LICYTACJE = [
   "lokalizacja": "Wichita, Kansas",
   "licytacja": "2026-12-23",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0926/280458ae477148a991cca15d6723d52f_ful.jpg",
-  "cena": "75–94 tys. zł",
+  "cena": "76–95 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "WICHITA - Kansas",
@@ -767,6 +850,33 @@ const LICYTACJE = [
    "h": [
     "e80e9a15e7533bea",
     "b3b8f4dd35309c52"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 48,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "biały",
+  "lokalizacja": "Atlanta East, Georgia",
+  "licytacja": "2026-12-23",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/cfd0b68ee7494ce983e1555ae60c5ad9_ful.jpg",
+  "cena": "76–95 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "ATLANTA EAST - Georgia",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 9195,
+   "h": [
+    "365215fbfeb5de41",
+    "462d31a4d991eb00"
    ]
   }
  },
@@ -784,7 +894,7 @@ const LICYTACJE = [
   "lokalizacja": "Gastonia, Karolina Północna",
   "licytacja": "2026-12-23",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/a44edd00ea0949459764303c44a4032f_ful.jpg",
-  "cena": "54–67 tys. zł",
+  "cena": "55–68 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "GASTONIA - North Carolina",
@@ -794,90 +904,6 @@ const LICYTACJE = [
    "h": [
     "9259d606505b47ba",
     "f5eec46675a5ceb8"
-   ]
-  }
- },
- {
-  "rok": "2021",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 134,
-  "uszkodzenie": "podwozie",
-  "stan": "odpala i jedzie",
-  "kolor": "złoty",
-  "lokalizacja": "Cedar Rapids, Iowa",
-  "licytacja": "2026-12-23",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/8d330b3e03014e4a96ff8815761dd0e7_ful.jpg",
-  "cena": "56–69 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "CEDAR RAPIDS - Iowa",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 5711,
-   "h": [
-    "1d0b971907a8bfe7",
-    "6f1a566e74750ffc"
-   ]
-  }
- },
- {
-  "rok": "2022",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "moc": 250,
-  "naped": "4x4",
-  "uszkodzenie": "lewy bok",
-  "stan": "nie odpala",
-  "kolor": "srebrny",
-  "lokalizacja": "Detroit, Michigan",
-  "licytacja": "2026-12-24",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47176225~SID~I1&width=800&height=600",
-  "cena": "62–76 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "DETROIT - Michigan",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 6544,
-   "h": [
-    "7a57a26340f5dac8",
-    "e904afa10f9eb0c1",
-    "f580db54151f8fe7"
-   ]
-  }
- },
- {
-  "rok": "2021",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "SEL",
-  "silnik": "2.0",
-  "moc": 250,
-  "naped": "4x4",
-  "przebieg": 115,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "czarny",
-  "lokalizacja": "Detroit, Michigan",
-  "licytacja": "2026-12-24",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46982321~SID~I1&width=800&height=600",
-  "cena": "54–66 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "DETROIT - Michigan",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 5285,
-   "h": [
-    "595a061ab66a0de2",
-    "9267427f10bb879c",
-    "0b12e0b1fbbdf1a4"
    ]
   }
  },
@@ -895,7 +921,7 @@ const LICYTACJE = [
   "lokalizacja": "Minneapolis North, Minnesota",
   "licytacja": "2026-12-24",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/d96472b07dea4694aa29439439f04747_ful.jpg",
-  "cena": "71–87 tys. zł",
+  "cena": "72–88 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MINNEAPOLIS NORTH - Minnesota",
@@ -937,7 +963,7 @@ const LICYTACJE = [
   "lokalizacja": "Concord, Karolina Północna",
   "licytacja": "2026-12-24",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/9ecaf10f19544ad7b37dd79a5b12b7aa_ful.jpg",
-  "cena": "58–71 tys. zł",
+  "cena": "59–72 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "CONCORD - North Carolina",
@@ -964,7 +990,7 @@ const LICYTACJE = [
   "lokalizacja": "Oklahoma City, Oklahoma",
   "licytacja": "2026-12-24",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/2ede5dfe2b874ae4810f1b20607d04a4_ful.jpg",
-  "cena": "59–73 tys. zł",
+  "cena": "60–74 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "OKLAHOMA CITY - Oklahoma",
@@ -991,7 +1017,7 @@ const LICYTACJE = [
   "lokalizacja": "El Paso, Texas",
   "licytacja": "2026-12-28",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0926/d2ad35449d52485c995d15e8c4b09a2a_ful.jpg",
-  "cena": "47–56 tys. zł",
+  "cena": "48–57 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "EL PASO - Texas",
@@ -1018,7 +1044,7 @@ const LICYTACJE = [
   "lokalizacja": "Des Moines, Iowa",
   "licytacja": "2026-12-28",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/f2285e7ad5a941c2817d61fe2deb1d6c_ful.jpg",
-  "cena": "62–76 tys. zł",
+  "cena": "63–77 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "DES MOINES - Iowa",
@@ -1045,7 +1071,7 @@ const LICYTACJE = [
   "lokalizacja": "Fayetteville, Arkansas",
   "licytacja": "2026-12-28",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/206d62f2f4d44a158b15c8a67df6b152_ful.jpg",
-  "cena": "71–88 tys. zł",
+  "cena": "72–89 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "FAYETTEVILLE - Arkansas",
@@ -1072,7 +1098,7 @@ const LICYTACJE = [
   "lokalizacja": "Houston East, Texas",
   "licytacja": "2026-12-28",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/211d04068209446f9902083e43627bcc_ful.jpg",
-  "cena": "56–69 tys. zł",
+  "cena": "57–70 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "HOUSTON EAST - Texas",
@@ -1099,7 +1125,7 @@ const LICYTACJE = [
   "lokalizacja": "Lansing, Michigan",
   "licytacja": "2026-12-28",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/fa413c03d69442a4b5991c3a3b3b70dd_ful.jpg",
-  "cena": "66–82 tys. zł",
+  "cena": "67–83 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "LANSING - Michigan",
@@ -1125,7 +1151,7 @@ const LICYTACJE = [
   "lokalizacja": "Ionia, Michigan",
   "licytacja": "2026-12-28",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/d190140be5cc4326a6beca0f80fc88f5_ful.jpg",
-  "cena": "53–65 tys. zł",
+  "cena": "54–66 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "IONIA - Michigan",
@@ -1135,33 +1161,6 @@ const LICYTACJE = [
    "h": [
     "9ceda21ee3a6db1a",
     "18067c7c319326f6"
-   ]
-  }
- },
- {
-  "rok": "2017",
-  "marka": "Volvo",
-  "model": "XC60",
-  "wersja": "T5 Inscription",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 123,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "beżowy",
-  "lokalizacja": "Colorado Springs, Colorado",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/fb3e13b8124c4128a43f12e66e02a075_ful.jpg",
-  "cena": "45–54 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "COLORADO SPRINGS - Colorado",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 3787,
-   "h": [
-    "58072f43b56a1617",
-    "125c32d72686647c"
    ]
   }
  },
@@ -1179,7 +1178,7 @@ const LICYTACJE = [
   "lokalizacja": "Minneapolis North, Minnesota",
   "licytacja": "2026-12-29",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0626/2b1710ac784e40f8b89459ae4bd1b450_ful.jpg",
-  "cena": "58–71 tys. zł",
+  "cena": "59–72 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MINNEAPOLIS NORTH - Minnesota",
@@ -1206,7 +1205,7 @@ const LICYTACJE = [
   "lokalizacja": "Mobile South, Alabama",
   "licytacja": "2026-12-29",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/346e1d0107704bdb92837e541ddbbaad_ful.jpg",
-  "cena": "47–57 tys. zł",
+  "cena": "48–58 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MOBILE SOUTH - Alabama",
@@ -1232,7 +1231,7 @@ const LICYTACJE = [
   "lokalizacja": "Minneapolis North, Minnesota",
   "licytacja": "2027-01-14",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/3d8e4e255ef04c63b0e29c9129fad369_ful.jpg",
-  "cena": "80–101 tys. zł",
+  "cena": "81–101 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MINNEAPOLIS NORTH - Minnesota",
