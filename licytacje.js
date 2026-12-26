@@ -1,4 +1,4 @@
-// Plik generowany automatycznie (2026-12-25 09:06) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-26 22:10) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
  {
   "rok": "2019",
@@ -24,6 +24,33 @@ const LICYTACJE = [
    "h": [
     "d00a05a38ce37b98",
     "003bedd77b3df2fa"
+   ]
+  }
+ },
+ {
+  "rok": "2019",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "ST",
+  "silnik": "2.7 V6",
+  "naped": "4x4",
+  "przebieg": 166,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "niebieski",
+  "lokalizacja": "Denver South, Colorado",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/74c7b7a545c84360921ce2a03e9de49c_ful.jpg",
+  "cena": "54–65 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "DENVER SOUTH - Colorado",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 4492,
+   "h": [
+    "75d2d37e323d936e",
+    "7a3d442d757cb788"
    ]
   }
  },
@@ -82,33 +109,6 @@ const LICYTACJE = [
   }
  },
  {
-  "rok": "2024",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 71,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "czarny",
-  "lokalizacja": "Fayetteville, Arkansas",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/206d62f2f4d44a158b15c8a67df6b152_ful.jpg",
-  "cena": "72–89 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "FAYETTEVILLE - Arkansas",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 8236,
-   "h": [
-    "324e3930def277c2",
-    "5751f2dcda8abef6"
-   ]
-  }
- },
- {
   "rok": "2022",
   "marka": "Ford",
   "model": "Edge",
@@ -132,33 +132,6 @@ const LICYTACJE = [
    "h": [
     "80a56dda51554de9",
     "e5090e6b01ba2f53"
-   ]
-  }
- },
- {
-  "rok": "2024",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 69,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "srebrny",
-  "lokalizacja": "Lansing, Michigan",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/fa413c03d69442a4b5991c3a3b3b70dd_ful.jpg",
-  "cena": "68–83 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "LANSING - Michigan",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 7552,
-   "h": [
-    "d055e63df8f7d293",
-    "85c2f6be7b3752f7"
    ]
   }
  },
@@ -212,33 +185,6 @@ const LICYTACJE = [
    "h": [
     "58072f43b56a1617",
     "125c32d72686647c"
-   ]
-  }
- },
- {
-  "rok": "2022",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 31,
-  "uszkodzenie": "tył",
-  "stan": "odpala i jedzie",
-  "kolor": "szary",
-  "lokalizacja": "Minneapolis North, Minnesota",
-  "licytacja": "2026-12-29",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/d96472b07dea4694aa29439439f04747_ful.jpg",
-  "cena": "72–89 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "MINNEAPOLIS NORTH - Minnesota",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 8072,
-   "h": [
-    "d454c85b549db743",
-    "f8db199f726c43eb"
    ]
   }
  },
@@ -350,6 +296,60 @@ const LICYTACJE = [
   }
  },
  {
+  "rok": "2022",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 31,
+  "uszkodzenie": "tył",
+  "stan": "odpala i jedzie",
+  "kolor": "szary",
+  "lokalizacja": "Minneapolis North, Minnesota",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/d96472b07dea4694aa29439439f04747_ful.jpg",
+  "cena": "72–89 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "MINNEAPOLIS NORTH - Minnesota",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 8072,
+   "h": [
+    "d454c85b549db743",
+    "f8db199f726c43eb"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 71,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Fayetteville, Arkansas",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/206d62f2f4d44a158b15c8a67df6b152_ful.jpg",
+  "cena": "72–89 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "FAYETTEVILLE - Arkansas",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 8236,
+   "h": [
+    "324e3930def277c2",
+    "5751f2dcda8abef6"
+   ]
+  }
+ },
+ {
   "rok": "2021",
   "marka": "Ford",
   "model": "Edge",
@@ -373,6 +373,33 @@ const LICYTACJE = [
    "h": [
     "9259d606505b47ba",
     "f5eec46675a5ceb8"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 69,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "srebrny",
+  "lokalizacja": "Lansing, Michigan",
+  "licytacja": "2027-01-04",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/fa413c03d69442a4b5991c3a3b3b70dd_ful.jpg",
+  "cena": "68–83 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "LANSING - Michigan",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 7552,
+   "h": [
+    "d055e63df8f7d293",
+    "85c2f6be7b3752f7"
    ]
   }
  },
