@@ -1,4 +1,4 @@
-// Plik generowany automatycznie (2026-12-26 22:10) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-28 07:19) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
  {
   "rok": "2019",
@@ -109,6 +109,33 @@ const LICYTACJE = [
   }
  },
  {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 77,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Springfield, Missouri",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/ce4c52216dca4a9db49a0bb13576d790_ful.jpg",
+  "cena": "72–88 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "SPRINGFIELD - Missouri",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 8056,
+   "h": [
+    "030c4cecf280d72f",
+    "75ce1f345a13f92e"
+   ]
+  }
+ },
+ {
   "rok": "2022",
   "marka": "Ford",
   "model": "Edge",
@@ -158,33 +185,6 @@ const LICYTACJE = [
    "h": [
     "9ceda21ee3a6db1a",
     "18067c7c319326f6"
-   ]
-  }
- },
- {
-  "rok": "2017",
-  "marka": "Volvo",
-  "model": "XC60",
-  "wersja": "T5 Inscription",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 123,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "beżowy",
-  "lokalizacja": "Colorado Springs, Colorado",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/fb3e13b8124c4128a43f12e66e02a075_ful.jpg",
-  "cena": "46–55 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "COLORADO SPRINGS - Colorado",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 3787,
-   "h": [
-    "58072f43b56a1617",
-    "125c32d72686647c"
    ]
   }
  },
@@ -296,6 +296,33 @@ const LICYTACJE = [
   }
  },
  {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "ST",
+  "silnik": "2.7 V6",
+  "naped": "4x4",
+  "przebieg": 79,
+  "uszkodzenie": "bok",
+  "stan": "odpala i jedzie",
+  "kolor": "szary",
+  "lokalizacja": "Detroit, Michigan",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/5273b1a933214668bed018fb4a34e35e_ful.jpg",
+  "cena": "88–111 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "DETROIT - Michigan",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 9678,
+   "h": [
+    "5a1bca7bf7a94aac",
+    "c06ce584f7d87479"
+   ]
+  }
+ },
+ {
   "rok": "2022",
   "marka": "Ford",
   "model": "Edge",
@@ -319,6 +346,33 @@ const LICYTACJE = [
    "h": [
     "d454c85b549db743",
     "f8db199f726c43eb"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 86,
+  "uszkodzenie": "tył",
+  "stan": "odpala i jedzie",
+  "kolor": "burgundowy",
+  "lokalizacja": "Minneapolis North, Minnesota",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/ff18a4f6805040d9b40d818388336dd7_ful.jpg",
+  "cena": "78–88 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "MINNEAPOLIS NORTH - Minnesota",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 9100,
+   "h": [
+    "4d377b68f2d64934",
+    "698133d49e246a9e"
    ]
   }
  },
@@ -373,6 +427,33 @@ const LICYTACJE = [
    "h": [
     "9259d606505b47ba",
     "f5eec46675a5ceb8"
+   ]
+  }
+ },
+ {
+  "rok": "2019",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "ST",
+  "silnik": "2.7 V6",
+  "naped": "4x4",
+  "przebieg": 81,
+  "uszkodzenie": "przód",
+  "stan": "odpala",
+  "kolor": "czarny",
+  "lokalizacja": "Philadelphia, Pensylwania",
+  "licytacja": "2026-12-31",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/fa9efb491d4e435b829024af110baa23_ful.jpg",
+  "cena": "62–77 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "PHILADELPHIA - Pennsylvania",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 6183,
+   "h": [
+    "825d46110c865fd9",
+    "827c7a3b11dbb21f"
    ]
   }
  },
@@ -452,79 +533,6 @@ const LICYTACJE = [
    "c": 5711,
    "h": [
     "6f1a566e74750ffc"
-   ]
-  }
- },
- {
-  "rok": "2022",
-  "marka": "Volkswagen",
-  "model": "Arteon",
-  "wersja": "SEL R-Line",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 114,
-  "uszkodzenie": "normalne zużycie",
-  "stan": "odpala i jedzie",
-  "kolor": "biały",
-  "lokalizacja": "North Boston, Massachusetts",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0926/1a3323e22f0947f99f2df82803b86ddd_ful.jpg",
-  "kalk": {
-   "a": "copart",
-   "p": "NORTH BOSTON - Massachusetts",
-   "t": "car",
-   "ak": 3.1,
-   "c": null,
-   "h": [
-    "6bbb8bc17dae2079"
-   ]
-  }
- },
- {
-  "rok": "1996",
-  "marka": "Mercedes-Benz",
-  "model": "SL",
-  "wersja": "600",
-  "silnik": "6.0 V12",
-  "naped": "napęd na tył",
-  "przebieg": 141,
-  "uszkodzenie": "drobne wgniecenia i rysy",
-  "kolor": "szary",
-  "lokalizacja": "Antelope, Kalifornia",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0826/59a81f9e0bac4fc695c0095d4d22a7a5_ful.jpg",
-  "cena": "62–76 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "ANTELOPE - California",
-   "t": "car",
-   "ak": 18.6,
-   "c": 5699,
-   "h": [
-    "0f6b6eb433539425"
-   ]
-  }
- },
- {
-  "rok": "1989",
-  "marka": "Mercedes-Benz",
-  "model": "560",
-  "wersja": "SL",
-  "silnik": "5.6 V8",
-  "naped": "napęd na tył",
-  "przebieg": 163,
-  "uszkodzenie": "dach",
-  "stan": "odpala i jedzie",
-  "kolor": "czerwony",
-  "lokalizacja": "Denver South, Colorado",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/1ac0a0e6be004ebfab1b4dfe6f983059_ful.jpg",
-  "cena": "143–185 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "DENVER SOUTH - Colorado",
-   "t": "car",
-   "ak": 18.6,
-   "c": 17813,
-   "h": [
-    "fd22f1463581a2de"
    ]
   }
  }
