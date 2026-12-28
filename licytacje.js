@@ -1,63 +1,5 @@
-// Plik generowany automatycznie (2026-12-28 10:25) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-28 16:46) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
- {
-  "rok": "2021",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "SEL",
-  "silnik": "2.0",
-  "moc": 250,
-  "naped": "4x4",
-  "przebieg": 149,
-  "uszkodzenie": "normal wear & tear",
-  "stan": "odpala i jedzie",
-  "kolor": "czarny",
-  "lokalizacja": "Avenel, New Jersey",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47416716~SID~I1&width=800&height=600",
-  "cena": "40–46 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "AVENEL NEW JERSEY - New Jersey",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 3250,
-   "h": [
-    "29609b6d6b2597a7",
-    "34b823607fd74947",
-    "2b52b8d4fe7bd34b"
-   ]
-  }
- },
- {
-  "rok": "2017",
-  "marka": "Ford",
-  "model": "Explorer",
-  "wersja": "XLT",
-  "silnik": "3.5 V6",
-  "moc": 290,
-  "naped": "4x4",
-  "przebieg": 170,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "szary",
-  "lokalizacja": "Charlotte, Karolina Północna",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47251630~SID~I1&width=800&height=600",
-  "cena": "49–59 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "CHARLOTTE - North Carolina",
-   "t": "suv",
-   "ak": 18.6,
-   "c": 4110,
-   "h": [
-    "f6c05b733fcee935",
-    "7bd2a63e8792fc11",
-    "918f1a79a63f46c5"
-   ]
-  }
- },
  {
   "rok": "2019",
   "marka": "Ford",
@@ -88,121 +30,6 @@ const LICYTACJE = [
   }
  },
  {
-  "rok": "2021",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "ST-Line",
-  "silnik": "2.0",
-  "moc": 250,
-  "naped": "4x4",
-  "przebieg": 168,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "czarny",
-  "lokalizacja": "Byron Center, Michigan",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47081711~SID~I1&width=800&height=600",
-  "cena": "56–69 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "GRAND RAPIDS - Michigan",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 5562,
-   "h": [
-    "a32817051097f8ab",
-    "168a3e2b0c8a702f",
-    "ea9bf73af62ce1d6"
-   ]
-  }
- },
- {
-  "rok": "2023",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "SEL",
-  "silnik": "2.0",
-  "moc": 250,
-  "naped": "4x4",
-  "przebieg": 84,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "biały",
-  "lokalizacja": "Elkton, Maryland",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47055575~SID~I1&width=800&height=600",
-  "cena": "66–82 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "Elkton  - Maryland",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 7345,
-   "h": [
-    "80122a42711ce9bb",
-    "58c12db2560d696f",
-    "bfaaa6863d6a8cc5"
-   ]
-  }
- },
- {
-  "rok": "2020",
-  "marka": "Ford",
-  "model": "Explorer",
-  "wersja": "Limited",
-  "silnik": "2.3",
-  "moc": 300,
-  "naped": "4x4",
-  "uszkodzenie": "przód",
-  "stan": "nie odpala",
-  "kolor": "czerwony",
-  "lokalizacja": "Concord, Karolina Północna",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46742761~SID~I1&width=800&height=600",
-  "cena": "72–89 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "CONCORD - North Carolina",
-   "t": "suv",
-   "ak": 18.6,
-   "c": 7452,
-   "h": [
-    "6617d2ab4c07c847",
-    "c5461f448a820733",
-    "ae96e49f037a9655"
-   ]
-  }
- },
- {
-  "rok": "2020",
-  "marka": "Ford",
-  "model": "Explorer",
-  "wersja": "XLT",
-  "silnik": "2.3",
-  "moc": 300,
-  "naped": "4x4",
-  "przebieg": 142,
-  "uszkodzenie": "prawy bok",
-  "stan": "odpala",
-  "kolor": "niebieski",
-  "lokalizacja": "Eminence, Kentucky",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46609647~SID~I1&width=800&height=600",
-  "cena": "64–79 tys. zł",
-  "kalk": {
-   "a": "iaai",
-   "p": "LOUISVILLE NORTH - Kentucky",
-   "t": "suv",
-   "ak": 18.6,
-   "c": 6107,
-   "h": [
-    "967775ef550bc202",
-    "374ec4fc94dfbefb",
-    "baa2b2e178b4cf7b"
-   ]
-  }
- },
- {
   "rok": "2025",
   "marka": "Ford",
   "model": "Bronco",
@@ -217,13 +44,13 @@ const LICYTACJE = [
   "lokalizacja": "Knoxville, Illinois",
   "licytacja": "2026-12-28",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47106582~SID~I1&width=800&height=600",
-  "cena": "241–247 tys. zł",
+  "cena": "258–259 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "KNOXVILLE - Tennessee",
    "t": "suv",
    "ak": 18.6,
-   "c": 32250,
+   "c": 34750,
    "h": [
     "76e212322cbf034d",
     "d9a4d5f11fd7f705",
@@ -336,32 +163,6 @@ const LICYTACJE = [
    "h": [
     "030c4cecf280d72f",
     "75ce1f345a13f92e"
-   ]
-  }
- },
- {
-  "rok": "2020",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "ST",
-  "silnik": "2.7 V6",
-  "naped": "4x4",
-  "przebieg": 131,
-  "uszkodzenie": "przód",
-  "kolor": "biały",
-  "lokalizacja": "Ionia, Michigan",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/d190140be5cc4326a6beca0f80fc88f5_ful.jpg",
-  "cena": "54–66 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "IONIA - Michigan",
-   "t": "suv",
-   "ak": 18.6,
-   "c": 4796,
-   "h": [
-    "9ceda21ee3a6db1a",
-    "18067c7c319326f6"
    ]
   }
  },
@@ -606,13 +407,13 @@ const LICYTACJE = [
   "lokalizacja": "Minneapolis North, Minnesota",
   "licytacja": "2026-12-29",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/3d8e4e255ef04c63b0e29c9129fad369_ful.jpg",
-  "cena": "82–102 tys. zł",
+  "cena": "67–83 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MINNEAPOLIS NORTH - Minnesota",
    "t": "suv",
    "ak": 3.1,
-   "c": 9750,
+   "c": 7356,
    "h": [
     "c5095c9978d3320b",
     "d35dba683e6e1df9"
@@ -741,13 +542,13 @@ const LICYTACJE = [
   "lokalizacja": "Minneapolis North, Minnesota",
   "licytacja": "2026-12-29",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/ff18a4f6805040d9b40d818388336dd7_ful.jpg",
-  "cena": "81–88 tys. zł",
+  "cena": "85–88 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MINNEAPOLIS NORTH - Minnesota",
    "t": "suv",
    "ak": 3.1,
-   "c": 9600,
+   "c": 10300,
    "h": [
     "4d377b68f2d64934",
     "698133d49e246a9e"
@@ -1073,6 +874,35 @@ const LICYTACJE = [
  },
  {
   "rok": "2024",
+  "marka": "Volvo",
+  "model": "S60",
+  "wersja": "B5 Core Dark Theme",
+  "silnik": "2.0",
+  "moc": 247,
+  "naped": "napęd na przód",
+  "przebieg": 106,
+  "uszkodzenie": "lewy przód",
+  "stan": "nie odpala",
+  "kolor": "czarny",
+  "lokalizacja": "Los Angeles, Kalifornia",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=45931399~SID~I1&width=800&height=600",
+  "cena": "63–77 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "NORTH HOLLYWOOD - California",
+   "t": "car",
+   "ak": 3.1,
+   "c": 6623,
+   "h": [
+    "60dbd699306c5059",
+    "afa551264617dd57",
+    "cd3935f962ee7dfa"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
   "marka": "Ford",
   "model": "Edge",
   "wersja": "Titanium",
@@ -1122,6 +952,93 @@ const LICYTACJE = [
    "h": [
     "9259d606505b47ba",
     "f5eec46675a5ceb8"
+   ]
+  }
+ },
+ {
+  "rok": "2021",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "SEL",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 115,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Detroit, Michigan",
+  "licytacja": "2026-12-31",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46982321~SID~I1&width=800&height=600",
+  "cena": "55–67 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "DETROIT - Michigan",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 5285,
+   "h": [
+    "595a061ab66a0de2",
+    "9267427f10bb879c",
+    "0b12e0b1fbbdf1a4"
+   ]
+  }
+ },
+ {
+  "rok": "2018",
+  "marka": "Volvo",
+  "model": "XC60 Hybrid",
+  "wersja": "T8 Inscription",
+  "silnik": "2.0",
+  "moc": 313,
+  "naped": "4x4",
+  "przebieg": 121,
+  "uszkodzenie": "prawy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "biały",
+  "lokalizacja": "Nashville, Tennessee",
+  "licytacja": "2026-12-31",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47333675~SID~I1&width=800&height=600",
+  "cena": "54–66 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "NASHVILLE - Tennessee",
+   "t": "suv",
+   "ak": 1.55,
+   "c": 5473,
+   "h": [
+    "2fdaa440c716716d",
+    "7d008b6909bc0b29",
+    "7eb166765f2ff6c7"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "SE",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 114,
+  "uszkodzenie": "tył",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Tucson, Arizona",
+  "licytacja": "2026-12-31",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46978227~SID~I1&width=800&height=600",
+  "cena": "66–80 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "TUCSON - Arizona",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 6758,
+   "h": [
+    "f7ee388b09e662b3",
+    "582b1a4c2bafdf5c",
+    "01cbc37c7cb08d93"
    ]
   }
  },
@@ -1180,6 +1097,63 @@ const LICYTACJE = [
   }
  },
  {
+  "rok": "2021",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "ST-Line",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 168,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Byron Center, Michigan",
+  "licytacja": "2027-01-04",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47081711~SID~I1&width=800&height=600",
+  "cena": "56–69 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "GRAND RAPIDS - Michigan",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 5562,
+   "h": [
+    "a32817051097f8ab",
+    "168a3e2b0c8a702f",
+    "ea9bf73af62ce1d6"
+   ]
+  }
+ },
+ {
+  "rok": "2020",
+  "marka": "Ford",
+  "model": "Explorer",
+  "wersja": "Limited",
+  "silnik": "2.3",
+  "moc": 300,
+  "naped": "4x4",
+  "uszkodzenie": "przód",
+  "stan": "nie odpala",
+  "kolor": "czerwony",
+  "lokalizacja": "Concord, Karolina Północna",
+  "licytacja": "2027-01-04",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46742761~SID~I1&width=800&height=600",
+  "cena": "72–89 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "CONCORD - North Carolina",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 7452,
+   "h": [
+    "6617d2ab4c07c847",
+    "c5461f448a820733",
+    "ae96e49f037a9655"
+   ]
+  }
+ },
+ {
   "rok": "2024",
   "marka": "Ford",
   "model": "Edge",
@@ -1230,6 +1204,30 @@ const LICYTACJE = [
    "h": [
     "642d5d744cb9c5ae",
     "22ef00daab94933c"
+   ]
+  }
+ },
+ {
+  "rok": "1979",
+  "marka": "Chevrolet",
+  "model": "Corvette",
+  "przebieg": 24,
+  "uszkodzenie": "bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Glassboro East, New Jersey",
+  "licytacja": "2027-01-05",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0726/03dad2c102b14ca291fc0311a2c2382a_ful.jpg",
+  "cena": "44–53 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "GLASSBORO EAST - New Jersey",
+   "t": "car",
+   "ak": null,
+   "c": 4020,
+   "h": [
+    "cb838e2b3e0243d9",
+    "ef64a6338368bf68"
    ]
   }
  },
