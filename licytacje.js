@@ -1,29 +1,233 @@
-// Plik generowany automatycznie (2026-12-28 07:19) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-28 10:25) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
+ {
+  "rok": "2021",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "SEL",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 149,
+  "uszkodzenie": "normal wear & tear",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Avenel, New Jersey",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47416716~SID~I1&width=800&height=600",
+  "cena": "40–46 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "AVENEL NEW JERSEY - New Jersey",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 3250,
+   "h": [
+    "29609b6d6b2597a7",
+    "34b823607fd74947",
+    "2b52b8d4fe7bd34b"
+   ]
+  }
+ },
+ {
+  "rok": "2017",
+  "marka": "Ford",
+  "model": "Explorer",
+  "wersja": "XLT",
+  "silnik": "3.5 V6",
+  "moc": 290,
+  "naped": "4x4",
+  "przebieg": 170,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "szary",
+  "lokalizacja": "Charlotte, Karolina Północna",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47251630~SID~I1&width=800&height=600",
+  "cena": "49–59 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "CHARLOTTE - North Carolina",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 4110,
+   "h": [
+    "f6c05b733fcee935",
+    "7bd2a63e8792fc11",
+    "918f1a79a63f46c5"
+   ]
+  }
+ },
  {
   "rok": "2019",
   "marka": "Ford",
   "model": "Edge",
-  "wersja": "Titanium",
+  "wersja": "SEL",
   "silnik": "2.0",
+  "moc": 250,
   "naped": "napęd na przód",
-  "przebieg": 99,
-  "uszkodzenie": "przód",
-  "stan": "odpala",
-  "kolor": "biały",
-  "lokalizacja": "El Paso, Texas",
+  "przebieg": 76,
+  "uszkodzenie": "lewy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Concord, Karolina Północna",
   "licytacja": "2026-12-28",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0926/d2ad35449d52485c995d15e8c4b09a2a_ful.jpg",
-  "cena": "48–57 tys. zł",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47107114~SID~I1&width=800&height=600",
+  "cena": "49–60 tys. zł",
   "kalk": {
-   "a": "copart",
-   "p": "EL PASO - Texas",
+   "a": "iaai",
+   "p": "CONCORD - North Carolina",
    "t": "suv",
    "ak": 3.1,
-   "c": 4296,
+   "c": 4649,
    "h": [
-    "d00a05a38ce37b98",
-    "003bedd77b3df2fa"
+    "b9884556ae7d3502",
+    "bba758ca01594985",
+    "6f4553bf92b738c8"
+   ]
+  }
+ },
+ {
+  "rok": "2021",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "ST-Line",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 168,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Byron Center, Michigan",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47081711~SID~I1&width=800&height=600",
+  "cena": "56–69 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "GRAND RAPIDS - Michigan",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 5562,
+   "h": [
+    "a32817051097f8ab",
+    "168a3e2b0c8a702f",
+    "ea9bf73af62ce1d6"
+   ]
+  }
+ },
+ {
+  "rok": "2023",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "SEL",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 84,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "biały",
+  "lokalizacja": "Elkton, Maryland",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47055575~SID~I1&width=800&height=600",
+  "cena": "66–82 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "Elkton  - Maryland",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 7345,
+   "h": [
+    "80122a42711ce9bb",
+    "58c12db2560d696f",
+    "bfaaa6863d6a8cc5"
+   ]
+  }
+ },
+ {
+  "rok": "2020",
+  "marka": "Ford",
+  "model": "Explorer",
+  "wersja": "Limited",
+  "silnik": "2.3",
+  "moc": 300,
+  "naped": "4x4",
+  "uszkodzenie": "przód",
+  "stan": "nie odpala",
+  "kolor": "czerwony",
+  "lokalizacja": "Concord, Karolina Północna",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46742761~SID~I1&width=800&height=600",
+  "cena": "72–89 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "CONCORD - North Carolina",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 7452,
+   "h": [
+    "6617d2ab4c07c847",
+    "c5461f448a820733",
+    "ae96e49f037a9655"
+   ]
+  }
+ },
+ {
+  "rok": "2020",
+  "marka": "Ford",
+  "model": "Explorer",
+  "wersja": "XLT",
+  "silnik": "2.3",
+  "moc": 300,
+  "naped": "4x4",
+  "przebieg": 142,
+  "uszkodzenie": "prawy bok",
+  "stan": "odpala",
+  "kolor": "niebieski",
+  "lokalizacja": "Eminence, Kentucky",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46609647~SID~I1&width=800&height=600",
+  "cena": "64–79 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "LOUISVILLE NORTH - Kentucky",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 6107,
+   "h": [
+    "967775ef550bc202",
+    "374ec4fc94dfbefb",
+    "baa2b2e178b4cf7b"
+   ]
+  }
+ },
+ {
+  "rok": "2025",
+  "marka": "Ford",
+  "model": "Bronco",
+  "wersja": "Raptor",
+  "silnik": "3.0 V6",
+  "moc": 418,
+  "naped": "4x4",
+  "przebieg": 22,
+  "uszkodzenie": "lewy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "zielony",
+  "lokalizacja": "Knoxville, Illinois",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47106582~SID~I1&width=800&height=600",
+  "cena": "241–247 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "KNOXVILLE - Tennessee",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 32250,
+   "h": [
+    "76e212322cbf034d",
+    "d9a4d5f11fd7f705",
+    "35e6f89c54838227"
    ]
   }
  },
@@ -136,33 +340,6 @@ const LICYTACJE = [
   }
  },
  {
-  "rok": "2022",
-  "marka": "Ford",
-  "model": "Edge",
-  "wersja": "Titanium",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 139,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "czarny",
-  "lokalizacja": "Houston East, Texas",
-  "licytacja": "2026-12-28",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1026/211d04068209446f9902083e43627bcc_ful.jpg",
-  "cena": "57–70 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "HOUSTON EAST - Texas",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 6054,
-   "h": [
-    "80a56dda51554de9",
-    "e5090e6b01ba2f53"
-   ]
-  }
- },
- {
   "rok": "2020",
   "marka": "Ford",
   "model": "Edge",
@@ -185,6 +362,207 @@ const LICYTACJE = [
    "h": [
     "9ceda21ee3a6db1a",
     "18067c7c319326f6"
+   ]
+  }
+ },
+ {
+  "rok": "2017",
+  "marka": "Volvo",
+  "model": "XC60",
+  "wersja": "T5 Inscription",
+  "silnik": "2.0",
+  "naped": "4x4",
+  "przebieg": 123,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "beżowy",
+  "lokalizacja": "Colorado Springs, Colorado",
+  "licytacja": "2026-12-28",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/fb3e13b8124c4128a43f12e66e02a075_ful.jpg",
+  "cena": "46–55 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "COLORADO SPRINGS - Colorado",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 3787,
+   "h": [
+    "58072f43b56a1617",
+    "125c32d72686647c"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Volvo",
+  "model": "S60",
+  "wersja": "B5 Plus Black Edition",
+  "silnik": "2.0",
+  "moc": 247,
+  "naped": "4x4",
+  "przebieg": 104,
+  "uszkodzenie": "przód",
+  "stan": "nie odpala",
+  "kolor": "czarny",
+  "lokalizacja": "Culpeper, Wirginia",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47318522~SID~I1&width=800&height=600",
+  "cena": "71–89 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "CULPEPER - Virginia",
+   "t": "car",
+   "ak": 3.1,
+   "c": 8381,
+   "h": [
+    "6788e78bc9c7b281",
+    "0c9fb5716c5f90af",
+    "9203f6608255b1ca"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "SEL",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 35,
+  "uszkodzenie": "prawy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Lorain, Ohio",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47138672~SID~I1&width=800&height=600",
+  "cena": "73–90 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "CLEVELAND - Ohio",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 8276,
+   "h": [
+    "234d10f4cb002dad",
+    "216b103c7ce03ec8",
+    "54f65cebb2a5e362"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 23,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Acworth, Georgia",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=45725040~SID~I1&width=800&height=600",
+  "cena": "85–107 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "ATLANTA NORTH - Georgia",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 10656,
+   "h": [
+    "68d52e758d7a59ca",
+    "6f7f0d0bd238210f",
+    "bc751be10a1c9175"
+   ]
+  }
+ },
+ {
+  "rok": "2020",
+  "marka": "Volvo",
+  "model": "S60",
+  "wersja": "T6 Inscription",
+  "silnik": "2.0",
+  "moc": 316,
+  "naped": "4x4",
+  "przebieg": 151,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "szary",
+  "lokalizacja": "Lubbock, Texas",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47141554~SID~I1&width=800&height=600",
+  "cena": "54–66 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "LUBBOCK - Texas",
+   "t": "car",
+   "ak": 3.1,
+   "c": 5323,
+   "h": [
+    "8ff23314011a3735",
+    "8f9c9daeecf187e9",
+    "75bc1ab6932ded6a"
+   ]
+  }
+ },
+ {
+  "rok": "2016",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Sport",
+  "silnik": "2.7 V6",
+  "moc": 315,
+  "naped": "4x4",
+  "przebieg": 150,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czerwony",
+  "lokalizacja": "De Soto, Iowa",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47019361~SID~I1&width=800&height=600",
+  "cena": "48–58 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "DES MOINES - Iowa",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 3845,
+   "h": [
+    "08b4e3ebd74e059d",
+    "29929eea72277b96",
+    "409f2836326ab14f"
+   ]
+  }
+ },
+ {
+  "rok": "2017",
+  "marka": "Ford",
+  "model": "Fusion",
+  "wersja": "Sport",
+  "silnik": "2.7 V6",
+  "moc": 325,
+  "naped": "4x4",
+  "przebieg": 129,
+  "uszkodzenie": "prawy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czerwony",
+  "lokalizacja": "Commerce City, Colorado",
+  "licytacja": "2026-12-29",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47111874~SID~I1&width=800&height=600",
+  "cena": "57–69 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "DENVER EAST - Colorado",
+   "t": "car",
+   "ak": 18.6,
+   "c": 5010,
+   "h": [
+    "12c38062d731c00b",
+    "15be23d40e1bf373",
+    "95343a1b8f46ead3"
    ]
   }
  },
@@ -363,16 +741,333 @@ const LICYTACJE = [
   "lokalizacja": "Minneapolis North, Minnesota",
   "licytacja": "2026-12-29",
   "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/ff18a4f6805040d9b40d818388336dd7_ful.jpg",
-  "cena": "78–88 tys. zł",
+  "cena": "81–88 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MINNEAPOLIS NORTH - Minnesota",
    "t": "suv",
    "ak": 3.1,
-   "c": 9100,
+   "c": 9600,
    "h": [
     "4d377b68f2d64934",
     "698133d49e246a9e"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 53,
+  "uszkodzenie": "przód i tył",
+  "stan": "odpala i jedzie",
+  "kolor": "srebrny",
+  "lokalizacja": "Ashland, Wirginia",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47244116~SID~I1&width=800&height=600",
+  "cena": "65–81 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "RICHMOND - Virginia",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 7329,
+   "h": [
+    "e75c34de59f4079b",
+    "eea48c9dd6b8d77c",
+    "7d7a41b497f6f9c3"
+   ]
+  }
+ },
+ {
+  "rok": "2021",
+  "marka": "Volvo",
+  "model": "S60",
+  "wersja": "T5 Momentum",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "napęd na przód",
+  "przebieg": 113,
+  "uszkodzenie": "prawy przód",
+  "stan": "odpala i jedzie",
+  "kolor": "biały",
+  "lokalizacja": "Lexington, Karolina Południowa",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47165806~SID~I1&width=800&height=600",
+  "cena": "54–66 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "Lexington - South Carolina",
+   "t": "car",
+   "ak": 3.1,
+   "c": 5549,
+   "h": [
+    "b8307c8b140b454e",
+    "36a71513fe17c3e3",
+    "ed8b7c5ed0e0daa6"
+   ]
+  }
+ },
+ {
+  "rok": "2024",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "SEL",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 93,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Indianapolis, Indiana",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47037128~SID~I1&width=800&height=600",
+  "cena": "65–80 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "INDIANAPOLIS - Indiana",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 7071,
+   "h": [
+    "032f74fc4b756b66",
+    "edf687cdf9866f95",
+    "0a517496832250a7"
+   ]
+  }
+ },
+ {
+  "rok": "2020",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 137,
+  "uszkodzenie": "prawy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Indianapolis, Indiana",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46918545~SID~I1&width=800&height=600",
+  "cena": "54–65 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "INDIANAPOLIS - Indiana",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 5211,
+   "h": [
+    "ee5eb0599d3ad605",
+    "fed8b4ac14b84d54",
+    "32e1e3b2ec23e686"
+   ]
+  }
+ },
+ {
+  "rok": "2015",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Sport",
+  "silnik": "2.7 V6",
+  "moc": 315,
+  "naped": "napęd na przód",
+  "przebieg": 195,
+  "uszkodzenie": "lewy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czerwony",
+  "lokalizacja": "Lexington, Karolina Południowa",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46534770~SID~I1&width=800&height=600",
+  "cena": "46–56 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "Lexington - South Carolina",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 3823,
+   "h": [
+    "d242af7918485afd",
+    "8370980a7d499027",
+    "68e9cf3d12ce2110"
+   ]
+  }
+ },
+ {
+  "rok": "2020",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "napęd na przód",
+  "przebieg": 105,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "bordowy",
+  "lokalizacja": "Houston, Texas",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47045922~SID~I1&width=800&height=600",
+  "cena": "49–60 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "HOUSTON - Texas",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 4710,
+   "h": [
+    "73c7698aac6fa259",
+    "2000ae91dd7ef467",
+    "0f3ab306078b963f"
+   ]
+  }
+ },
+ {
+  "rok": "2022",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 103,
+  "uszkodzenie": "lewy przód",
+  "stan": "odpala i jedzie",
+  "kolor": "szary",
+  "lokalizacja": "Corpus Christi, Texas",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47036741~SID~I1&width=800&height=600",
+  "cena": "57–70 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "CORPUS CHRISTI - Texas",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 5894,
+   "h": [
+    "d76d2b0dffc67548",
+    "dad7f0add3bbfd3a",
+    "9b2cd9f5993f0ebe"
+   ]
+  }
+ },
+ {
+  "rok": "2017",
+  "marka": "Chrysler",
+  "model": "Pacifica",
+  "wersja": "Limited",
+  "silnik": "3.6 V6",
+  "moc": 287,
+  "naped": "napęd na przód",
+  "przebieg": 174,
+  "uszkodzenie": "lewy bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "St Paul, Minnesota",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46918269~SID~I1&width=800&height=600",
+  "cena": "49–60 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "MINNEAPOLIS/ST. PAUL - Minnesota",
+   "t": "car",
+   "ak": 18.6,
+   "c": 4058,
+   "h": [
+    "85e3d6c514b45764",
+    "44bb90365b13b90a",
+    "0ef1797a449d0033"
+   ]
+  }
+ },
+ {
+  "rok": "2022",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "moc": 250,
+  "naped": "4x4",
+  "przebieg": 147,
+  "uszkodzenie": "przód",
+  "stan": "odpala i jedzie",
+  "kolor": "burgundowy",
+  "lokalizacja": "Carson, Kalifornia",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47324968~SID~I1&width=800&height=600",
+  "cena": "52–62 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "ACE - Carson - California",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 4672,
+   "h": [
+    "438b2dd518dcf2ce",
+    "b4e45fa49b903c16",
+    "1b640da51cd26a9f"
+   ]
+  }
+ },
+ {
+  "rok": "2017",
+  "marka": "Mercedes-Benz",
+  "model": "E 300",
+  "silnik": "2.0",
+  "moc": 241,
+  "naped": "napęd na tył",
+  "przebieg": 127,
+  "uszkodzenie": "prawy tył",
+  "stan": "odpala i jedzie",
+  "kolor": "czarny",
+  "lokalizacja": "Los Angeles, Kalifornia",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47056092~SID~I1&width=800&height=600",
+  "cena": "58–71 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "NORTH HOLLYWOOD - California",
+   "t": "car",
+   "ak": 3.1,
+   "c": 5878,
+   "h": [
+    "cb6d0836617072f4",
+    "ce96ed651012c214",
+    "8af1ed75a032f978"
+   ]
+  }
+ },
+ {
+  "rok": "2016",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Sport",
+  "silnik": "2.7 V6",
+  "naped": "4x4",
+  "przebieg": 190,
+  "uszkodzenie": "lewy przód",
+  "stan": "odpala i jedzie",
+  "kolor": "biały",
+  "lokalizacja": "Wilmington, Kalifornia",
+  "licytacja": "2026-12-30",
+  "zdjecie": "https://vis.iaai.com/resizer?imageKeys=46935635~SID~I1&width=800&height=600",
+  "cena": "48–58 tys. zł",
+  "kalk": {
+   "a": "iaai",
+   "p": "Los Angeles South - California",
+   "t": "suv",
+   "ak": 18.6,
+   "c": 3780,
+   "h": [
+    "47501d6a073fa2df",
+    "7715797b2466202d",
+    "2a6006497042f522"
    ]
   }
  },
@@ -427,6 +1122,33 @@ const LICYTACJE = [
    "h": [
     "9259d606505b47ba",
     "f5eec46675a5ceb8"
+   ]
+  }
+ },
+ {
+  "rok": "2019",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "napęd na przód",
+  "przebieg": 99,
+  "uszkodzenie": "przód",
+  "stan": "odpala",
+  "kolor": "biały",
+  "lokalizacja": "El Paso, Texas",
+  "licytacja": "2026-12-31",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/0926/d2ad35449d52485c995d15e8c4b09a2a_ful.jpg",
+  "cena": "48–57 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "EL PASO - Texas",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 4296,
+   "h": [
+    "d00a05a38ce37b98",
+    "003bedd77b3df2fa"
    ]
   }
  },
