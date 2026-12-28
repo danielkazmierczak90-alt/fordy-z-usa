@@ -1,4 +1,4 @@
-// Plik generowany automatycznie (2026-12-28 16:46) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-28 17:00) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
  {
   "rok": "2019",
@@ -44,13 +44,13 @@ const LICYTACJE = [
   "lokalizacja": "Knoxville, Illinois",
   "licytacja": "2026-12-28",
   "zdjecie": "https://vis.iaai.com/resizer?imageKeys=47106582~SID~I1&width=800&height=600",
-  "cena": "258–259 tys. zł",
+  "cena": "262–263 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "KNOXVILLE - Tennessee",
    "t": "suv",
    "ak": 18.6,
-   "c": 34750,
+   "c": 35250,
    "h": [
     "76e212322cbf034d",
     "d9a4d5f11fd7f705",
