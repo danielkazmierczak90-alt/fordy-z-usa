@@ -132,7 +132,9 @@ def pobierz_auta():
         rok = a.get("rok") or (re.match(r"\d{4}", a["nazwa"]) or [""])[0]
         transport = STATUS_ETAPU.get(etap, "transport") == "transport"
         w_polsce = None
-        if transport and a.get("eta"):
+        if transport and a.get("w_polsce"):  # ręczna data z Moich aut (dane.w_polsce), gdy ETA z Atlantic nie wystarcza
+            w_polsce = datetime.date.fromisoformat(a["w_polsce"])
+        elif transport and a.get("eta"):
             w_polsce = datetime.date.fromisoformat(a["eta"]) + datetime.timedelta(days=7 if a.get("port_ue") == "ROTTERDAM" else 4)
         zdj = []
         for z in a["zdjecia"]:
