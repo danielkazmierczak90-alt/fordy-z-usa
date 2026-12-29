@@ -154,9 +154,33 @@ def pobierz_auta():
             "cena": None if a.get("zarezerwowane") else a.get("cena"), "do_naprawy": None if a.get("zarezerwowane") else a.get("cena_do_naprawy"),
             "rezerwacja": a.get("zarezerwowane") and etap != "sprzedane", "ks": a.get("umowa_ks"),
             "spec": a.get("spec") or {}, "usa": a.get("z_usa", True), "opis": (a.get("opis") or "").strip(),
+            "wyposazenie": grupy_wyposazenia(a.get("wyposazenie")),
             "zdjecia": zdj, "slug": f"{slug(nazwa)}-{rok}-{a['id'][:6]}" if rok else f"{slug(nazwa)}-{a['id'][:6]}",
         })
     return wynik
+
+
+def grupy_wyposazenia(tekst):
+    """Pole „Wyposażenie” z Moich aut → [(grupa, [pozycje])]. Linia zakończona „:” zaczyna grupę."""
+    grupy = []
+    for l in (tekst or "").replace("\r", "").split("\n"):
+        l = l.strip().lstrip("-•").strip()
+        if not l:
+            continue
+        if l.endswith(":"):
+            grupy.append((l[:-1].strip(), []))
+        else:
+            if not grupy:
+                grupy.append(("", []))
+            grupy[-1][1].append(l)
+    return [g for g in grupy if g[1]]
+
+
+def wyposazenie_html(grupy):
+    if not grupy:
+        return ""
+    ramki = "".join(f'<div class="ramka">{f"<h3>{e(g)}</h3>" if g else ""}<ul class="lista-ok">{"".join(f"<li>{e(x)}</li>" for x in poz)}</ul></div>' for g, poz in grupy)
+    return f'<section><div class="sec-head"><h2>Wyposażenie</h2></div><div class="dwie">{ramki}</div></section>'
 
 
 WERSJA_ZDJEC = "3: 1600/800/320, jakość 86/84/80"
@@ -909,6 +933,7 @@ def strona_auta(a, auta):
        formularz("powiadom" if w_drodze else "auto", baza, "Powiadomcie mnie" if w_drodze else "Proszę o telefon", "" if w_drodze else '<label>Pytanie<textarea data-tresc="" maxlength="1000"></textarea></label>', auto_id=a["id"],
                  dzieki="Dziękujemy! Zadzwonimy, gdy auto będzie w Polsce." if w_drodze else None)}</div>
   </section>
+  {wyposazenie_html(a["wyposazenie"])}
   <section><div class="sec-head"><h2>Co zawiera cena</h2></div>{co_zawiera_cena(tylko_gotowe=not a["do_naprawy"])}</section>
   {"" if sprzedane or not a["nazwa"].upper().startswith("FORD") else pakiet_na_gotowo(a)}
   {f'<section><div class="sec-head"><h2>Inne nasze auta</h2><p><a href="{baza}">Cała oferta</a></p></div><div class="grid">{"".join(karta(x, baza) for x in inne)}</div></section>' if inne else ''}
