@@ -880,7 +880,9 @@ def strona_auta(a, auta):
     if a["uszkodzenie"]:
         opis.append(f"Uszkodzenie według aukcji: {a['uszkodzenie']}" + (f", stan: {a['stan']}." if a["stan"] else "."))
     # widoczny opis bez powtórzeń z tabeli w panelu (silnik, napęd, uszkodzenie, gdzie jest); pełny `opis` zostaje w meta description i schema.org
-    krotki = " ".join(e(x) for x in [opis[0]] + ([a["opis"]] if a["opis"] else []) + [stan_zd])
+    # opis z „Moich aut” zachowuje podział na linie: pusta linia = nowy akapit, pojedyncza = <br>
+    akapity = [opis[0]] + [x for x in re.split(r"\n\s*\n", (a["opis"] or "").replace("\r", "").strip()) if x.strip()] + [stan_zd]
+    krotki = "".join("<p>" + "<br>".join(e(l.strip()) for l in x.split("\n") if l.strip()) + "</p>" for x in akapity)
     dopis = ("" if sprzedane else "Numer VIN i raport historii auta wyślemy Ci na WhatsApp – kliknij „Raport historii”.") + (f' Więcej o tym modelu: <a href="{baza}{m["slug"]}/">{m["nazwa"]} z USA</a>.' if m else '')
     inne = [x for x in auta if x["id"] != a["id"] and x["status"] != "sprzedane"]
     inne = sorted(inne, key=lambda x: model_auta(x) is not m)[:3]
@@ -901,7 +903,7 @@ def strona_auta(a, auta):
     </div>
   </div>
   <section class="dwie{"" if a["opis"] else " opis-maly"}">
-    {f'<div class="ramka"><h2>Opis</h2><p>{krotki}</p><p class="muted">{dopis}</p></div>' if a["opis"] else f'<div class="opis-krotki"><p>{krotki}</p><p class="muted">{dopis}</p></div>'}
+    {f'<div class="ramka"><h2>Opis</h2>{krotki}<p class="muted">{dopis}</p></div>' if a["opis"] else f'<div class="opis-krotki">{krotki}<p class="muted">{dopis}</p></div>'}
     <div class="ramka"><h2>{"Szukam podobnego" if sprzedane else "Powiadom mnie o przyjeździe" if w_drodze else "Zapytaj o to auto"}</h2>
       {formularz("szukam", baza, "Znajdźcie mi podobne", f'<label>Rocznik, wersja, budżet<textarea data-tresc="Podobne do {e(a["nazwa"])} {a["rok"]}" maxlength="1500"></textarea></label>', dzieki="Dziękujemy! Oddzwonimy z propozycjami aut z aukcji.") if sprzedane else
        formularz("powiadom" if w_drodze else "auto", baza, "Powiadomcie mnie" if w_drodze else "Proszę o telefon", "" if w_drodze else '<label>Pytanie<textarea data-tresc="" maxlength="1000"></textarea></label>', auto_id=a["id"],
