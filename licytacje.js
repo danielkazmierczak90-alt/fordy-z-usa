@@ -1,4 +1,4 @@
-// Plik generowany automatycznie (2026-12-31 10:06) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-31 10:13) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
  {
   "rok": "2021",
@@ -28,6 +28,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46982321~SID~B516~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "53–58 tys. zł",
+  "oferta": 1100,
+  "cena_teraz": 28800,
+  "koniec": "2026-12-31T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "DETROIT - Michigan",
@@ -69,6 +72,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47333675~SID~B753~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "52–57 tys. zł",
+  "oferta": 4850,
+  "cena_teraz": 50900,
+  "koniec": "2026-12-31T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "NASHVILLE - Tennessee",
@@ -110,6 +116,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46987027~SID~B530~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "73–80 tys. zł",
+  "oferta": 5200,
+  "cena_teraz": 55100,
+  "koniec": "2026-12-31T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "Kansas City East - Missouri",
@@ -151,6 +160,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46786482~SID~B530~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "55–59 tys. zł",
+  "oferta": 925,
+  "cena_teraz": 27000,
+  "koniec": "2026-12-31T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "Kansas City East - Missouri",
@@ -192,6 +204,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46978227~SID~B424~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "64–69 tys. zł",
+  "oferta": 625,
+  "cena_teraz": 27500,
+  "koniec": "2026-12-31T16:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "TUCSON - Arizona",
@@ -232,6 +247,9 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/0926/61261099b23742cb9b196bdb780ece92_ful.jpg"
   ],
   "cena": "47–50 tys. zł",
+  "oferta": 2400,
+  "cena_teraz": 36400,
+  "koniec": "2026-12-31T19:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "EL PASO - Texas",
@@ -271,6 +289,9 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/080ab7413ad24f1483c39b44497175e3_ful.jpg"
   ],
   "cena": "53–57 tys. zł",
+  "oferta": 225,
+  "cena_teraz": 22100,
+  "koniec": "2026-12-31T17:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "ALBUQUERQUE - New Mexico",
@@ -310,6 +331,9 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/23e75f9a1dd24a198bf6a3454a0cf305_ful.jpg"
   ],
   "cena": "54–58 tys. zł",
+  "oferta": 60,
+  "cena_teraz": 19300,
+  "koniec": "2026-12-31T18:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "MONTGOMERY - Alabama",
@@ -349,6 +373,9 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/c6d55a38433c4e73bf0a15ff4e0910d6_ful.jpg"
   ],
   "cena": "51–55 tys. zł",
+  "oferta": 2100,
+  "cena_teraz": 34000,
+  "koniec": "2026-12-31T17:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "HARTFORD SPRINGFIELD - Connecticut",
@@ -388,6 +415,9 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1026/fc474cfcb02641eaaeecd88b9f12cce5_ful.jpg"
   ],
   "cena": "56–60 tys. zł",
+  "oferta": 1550,
+  "cena_teraz": 29500,
+  "koniec": "2026-12-31T18:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "SAN ANTONIO - Texas",
@@ -427,6 +457,9 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/b5bc547781ad40039880d079e4bcb2c3_ful.jpg"
   ],
   "cena": "46–50 tys. zł",
+  "oferta": 575,
+  "cena_teraz": 22800,
+  "koniec": "2026-12-31T18:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "DALLAS - Texas",
@@ -467,6 +500,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47251630~SID~B714~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "48–51 tys. zł",
+  "oferta": 325,
+  "cena_teraz": 21400,
+  "koniec": "2027-01-04T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "CHARLOTTE - North Carolina",
@@ -508,6 +544,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47081711~SID~B518~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "55–59 tys. zł",
+  "oferta": 225,
+  "cena_teraz": 22100,
+  "koniec": "2027-01-04T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "GRAND RAPIDS - Michigan",
@@ -548,6 +587,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46742761~SID~B746~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "70–75 tys. zł",
+  "oferta": 25,
+  "cena_teraz": 18500,
+  "koniec": "2027-01-04T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "CONCORD - North Carolina",
@@ -589,6 +631,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46609647~SID~B669~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "62–67 tys. zł",
+  "oferta": 25,
+  "cena_teraz": 19800,
+  "koniec": "2027-01-04T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "LOUISVILLE NORTH - Kentucky",
@@ -628,7 +673,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46982352~SID~B418~S0~I8~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46982352~SID~B418~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46982352~SID~B418~S0~I10~RW2576~H1932~TH0&width=800"
-  ]
+  ],
+  "oferta": 0,
+  "koniec": "2027-01-04T18:00:00.000Z"
  },
  {
   "rok": "2024",
@@ -657,6 +704,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/028b27ad3e9d42a0a9d9b0584d4323c2_ful.jpg"
   ],
   "cena": "70–76 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-04T18:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "SPRINGFIELD - Missouri",
@@ -696,6 +745,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/55d8057cef6f41b3902f3f342db84da0_ful.jpg"
   ],
   "cena": "48–52 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-04T18:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "DALLAS - Texas",
@@ -735,6 +786,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/9406dd7578f845fbae51c3e6f2953414_ful.jpg"
   ],
   "cena": "66–71 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-04T15:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "LANSING - Michigan",
@@ -774,6 +827,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1026/7c5019a64a38470da080f2b95234f5b3_ful.jpg"
   ],
   "cena": "49–53 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-04T15:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "DAYTON - Ohio",
@@ -813,6 +868,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/de16521b30194323983ab1b152737654_ful.jpg"
   ],
   "cena": "45–49 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-04T15:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "TALLAHASSEE - Florida",
@@ -853,6 +910,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=45725040~SID~B706~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "83–90 tys. zł",
+  "oferta": 25,
+  "cena_teraz": 18700,
+  "koniec": "2027-01-05T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "ATLANTA NORTH - Georgia",
@@ -894,6 +954,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47141554~SID~B402~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "52–57 tys. zł",
+  "oferta": 25,
+  "cena_teraz": 19300,
+  "koniec": "2027-01-05T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "LUBBOCK - Texas",
@@ -935,6 +998,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47019361~SID~B536~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "47–51 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-05T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "DES MOINES - Iowa",
@@ -976,6 +1041,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46838949~SID~B515~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "52–56 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-05T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "CHICAGO-SOUTH - Illinois",
@@ -1016,6 +1083,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/2d31470d498149a386440cea325d5f02_ful.jpg"
   ],
   "cena": "68–73 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-05T18:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "MINNEAPOLIS - Minnesota",
@@ -1055,6 +1124,9 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/e0ad291e0b754e8fb6ae530c453c9afa_ful.jpg"
   ],
   "cena": "67–72 tys. zł",
+  "oferta": 250,
+  "cena_teraz": 20800,
+  "koniec": "2027-01-05T17:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "MILWAUKEE SOUTH - Wisconsin",
@@ -1094,6 +1166,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/f29ae38408644320bc66f3ea1950786c_ful.jpg"
   ],
   "cena": "52–56 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-05T15:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "COLUMBUS - Ohio",
@@ -1130,6 +1204,9 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/0726/254d91006d4446d58fdfb9d220d6dab8_ful.jpg"
   ],
   "cena": "43–47 tys. zł",
+  "oferta": 500,
+  "cena_teraz": 21600,
+  "koniec": "2027-01-05T15:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "GLASSBORO EAST - New Jersey",
@@ -1170,6 +1247,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47165806~SID~B780~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "52–57 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-06T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "Lexington - South Carolina",
@@ -1211,6 +1290,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46918545~SID~B541~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "52–56 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-06T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "INDIANAPOLIS - Indiana",
@@ -1252,6 +1333,9 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46534770~SID~B780~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "45–48 tys. zł",
+  "oferta": 25,
+  "cena_teraz": 17900,
+  "koniec": "2027-01-06T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "Lexington - South Carolina",
@@ -1293,6 +1377,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47045922~SID~B456~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "48–52 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-06T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "HOUSTON - Texas",
@@ -1334,6 +1420,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46918269~SID~B526~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "48–52 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-06T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "MINNEAPOLIS/ST. PAUL - Minnesota",
@@ -1375,6 +1463,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47302639~SID~B111~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "52–56 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-06T17:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "NORTH HOLLYWOOD - California",
@@ -1415,6 +1505,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46935635~SID~B130~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "47–51 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-06T17:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "Los Angeles South - California",
@@ -1456,6 +1548,8 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46532110~SID~B331~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "58–62 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-06T17:30:00.000Z",
   "kalk": {
    "a": "iaai",
    "p": "SACRAMENTO - California",
@@ -1496,6 +1590,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/e5de26aeff344c20850ed7e714f5a1a8_ful.jpg"
   ],
   "cena": "54–58 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-06T15:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "GASTONIA - North Carolina",
@@ -1535,6 +1631,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/d786b600705c4a5cb27c695ebdfa2df7_ful.jpg"
   ],
   "cena": "60–65 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-08T15:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "PHILADELPHIA - Pennsylvania",
@@ -1574,6 +1672,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/0bb2dcf0be404403a59c9366a6f3eb77_ful.jpg"
   ],
   "cena": "64–69 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-25T19:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "OGDEN - Utah",
@@ -1613,6 +1713,8 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/6dc4b8b48d0842e18a75600847c150bd_ful.jpg"
   ],
   "cena": "51–55 tys. zł",
+  "oferta": 0,
+  "koniec": "2027-01-28T18:00:00.000Z",
   "kalk": {
    "a": "copart",
    "p": "CHICAGO NORTH - Illinois",
@@ -1652,6 +1754,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47408639~SID~B707~S1~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "55–59 tys. zł",
+  "oferta": 0,
   "kalk": {
    "a": "iaai",
    "p": "ATLANTA EAST - Georgia",
@@ -1692,6 +1795,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47398824~SID~B711~S0~I10~RW2576~H1932~TH0&width=800"
   ],
   "cena": "62–68 tys. zł",
+  "oferta": 0,
   "kalk": {
    "a": "iaai",
    "p": "RICHMOND - Virginia",
@@ -1731,6 +1835,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47319627~SID~B151~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47319627~SID~B151~S0~I10~RW2576~H1932~TH0&width=800"
   ],
+  "oferta": 0,
   "kalk": {
    "a": "iaai",
    "p": "PHOENIX - Arizona",
@@ -1770,6 +1875,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/38508d82659c4e4799616902584dbec1_ful.jpg"
   ],
   "cena": "55–60 tys. zł",
+  "oferta": 0,
   "kalk": {
    "a": "copart",
    "p": "CEDAR RAPIDS - Iowa",
