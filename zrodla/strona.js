@@ -353,6 +353,17 @@ if (kalk && typeof KALK !== "undefined") {
 const dzis = new Date().toLocaleDateString("sv-SE");
 const jutroD = new Date(); jutroD.setDate(jutroD.getDate() + 1);
 const jutro = jutroD.toLocaleDateString("sv-SE");
+// odliczanie do licytacji (termin z rozszerzenia; Copart: start aukcji na żywo, auto wchodzi w jej trakcie)
+const odliczanie = () => {
+  for (const el of $$(".odliczanie[data-koniec]")) {
+    const ms = Date.parse(el.dataset.koniec) - Date.now();
+    if (isNaN(ms)) continue;
+    const min = Math.floor(ms / 60000), d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), m = min % 60;
+    el.textContent = ms <= 0 ? " · trwa lub zakończona" : " · za " + (d ? `${d} d ${h} h` : h ? `${h} h ${m} min` : `${m} min`);
+    el.classList.toggle("blisko", ms > 0 && ms < 3 * 3600000);
+  }
+};
+odliczanie(); setInterval(odliczanie, 30000);
 for (const siatka of $$(".grid[data-limit]")) {
   const karty = $$(".car[data-licytacja]", siatka);
   for (const k of karty) if (k.dataset.licytacja && k.dataset.licytacja < dzis) k.remove();

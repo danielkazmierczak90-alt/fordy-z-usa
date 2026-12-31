@@ -558,9 +558,13 @@ def wczytaj_licytacje():
     plik = TU / "licytacje.js"
     if not plik.exists():
         return []
-    m = re.search(r"=\s*(\[.*\])\s*;", plik.read_text(encoding="utf-8"), re.S)
+    tekst = plik.read_text(encoding="utf-8")
+    m = re.search(r"=\s*(\[.*\])\s*;", tekst, re.S)
     dzis = datetime.date.today().isoformat()
     lista = [l for l in json.loads(m.group(1)) if not l.get("licytacja") or l["licytacja"] >= dzis] if m else []
+    stan = re.search(r"\((\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})\)", tekst)  # kiedy pobrano oferty (nagłówek pliku, czas polski)
+    for l in lista:
+        l["_stan"] = (stan.group(2) if stan.group(1) == dzis else f"{stan.group(1)[8:10]}.{stan.group(1)[5:7]} {stan.group(2)}") if stan else ""
     return sorted(lista, key=lambda l: (l.get("marka") != "Ford", l.get("licytacja") or "9999"))  # najpierw Fordy
 
 
@@ -570,6 +574,23 @@ def karta_licytacji(l, baza):
     kiedy = f"{DNI[d.weekday()]} {d.day} {MIES[d.month - 1]}" if d else ""
     spec = " · ".join(x for x in [l.get("rok", ""), " ".join(x for x in [l.get("silnik", ""), f"{l['moc']} KM" if l.get("moc") else ""] if x), l.get("naped", "")] if x)
     km = f"{l['przebieg']} tys. km" if l.get("przebieg") else ""
+    termin = ""  # dokładny termin (czas polski) + odliczanie w strona.js
+    if l.get("koniec"):
+        try:
+            from zoneinfo import ZoneInfo
+            t = datetime.datetime.fromisoformat(l["koniec"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Warsaw"))
+            termin = (f'<dt>Licytacja</dt><dd><time datetime="{e(l["koniec"])}">{DNI[t.weekday()]} {t.day} {MIES[t.month - 1]}, {t:%H:%M}</time>'
+                      f'<span class="odliczanie" data-koniec="{e(l["koniec"])}"></span></dd>')
+        except ValueError:
+            pass
+    if l.get("oferta"):
+        teraz = (f'<div class="cena drugi"><span>Aktualna oferta {l["oferta"]:,} $'.replace(",", " ")
+                 + (f'<br><small>stan z godz. {e(l["_stan"])}</small>' if l.get("_stan") else "") + "</span>"
+                 + (f'<b>{zl(l["cena_teraz"])}</b>' if l.get("cena_teraz") else "") + "</div>")
+    elif "oferta" in l:
+        teraz = '<div class="cena drugi"><span>Aktualna oferta</span><b>brak ofert</b></div>'
+    else:
+        teraz = ""
     opis = ", ".join(x for x in [" ".join(x for x in [nazwa, l.get("wersja", ""), str(l.get("rok", ""))] if x), km, l.get("lokalizacja", ""), f"licytacja {kiedy}" if kiedy else ""] if x)
     wa = urllib.request.quote(f"Dzień dobry, pytam o okazję z licytacji: {opis}")
     klasa = ' class="iaai"' if "vis.iaai.com" in (l.get("zdjecie") or "") else ""  # pasek z numerem auta na dole zdjęć IAAI: ucinany w CSS
@@ -583,8 +604,8 @@ def karta_licytacji(l, baza):
   <div class="photo">{foto}<div class="chipy"><span class="chip s-licytacja">Licytacja{(' · ' + kiedy) if kiedy else ''}</span></div></div>
   <div class="car-body">
     <div><h3>{e(" ".join(x for x in [nazwa, l.get('wersja', '')] if x))}</h3><div class="spec">{e(spec)}</div></div>
-    <dl>{wiersz("Przebieg", km)}{wiersz("Uszkodzenie", l.get("uszkodzenie"))}{wiersz("Stan", l.get("stan"))}{wiersz("Lokalizacja", l.get("lokalizacja"))}</dl>
-    {f'<div class="ceny"><div class="cena"><span>Szacunkowo</span><b>{e(l["cena"])}</b></div><small>pod domem: z akcyzą, wszystkimi opłatami i naszą prowizją, bez naprawy</small></div>' if l.get("cena") else '<div class="cena-tel">Cena po wycenie</div>'}
+    <dl>{termin}{wiersz("Przebieg", km)}{wiersz("Uszkodzenie", l.get("uszkodzenie"))}{wiersz("Stan", l.get("stan"))}{wiersz("Lokalizacja", l.get("lokalizacja"))}</dl>
+    {f'<div class="ceny"><div class="cena"><span>Szacunkowo</span><b>{e(l["cena"])}</b></div>{teraz}<small>pod domem: z akcyzą, wszystkimi opłatami i naszą prowizją, bez naprawy</small></div>' if l.get("cena") else (f'<div class="ceny">{teraz}</div>' if teraz else '<div class="cena-tel">Cena po wycenie</div>')}
     <div class="actions"><a class="btn btn-line" href="{baza}kalkulator-importu-z-usa/{('#okazja=' + l['kalk']['h'][0]) if (l.get('kalk') or {}).get('h') else ''}">Policz koszt</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={wa}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj</a></div>
   </div>
 </article>"""
