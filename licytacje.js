@@ -1,4 +1,4 @@
-// Plik generowany automatycznie (2026-12-31 09:26) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-31 10:06) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
  {
   "rok": "2021",
@@ -27,7 +27,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46982321~SID~B516~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46982321~SID~B516~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "55–67 tys. zł",
+  "cena": "53–58 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "DETROIT - Michigan",
@@ -68,7 +68,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47333675~SID~B753~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47333675~SID~B753~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "54–66 tys. zł",
+  "cena": "52–57 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "NASHVILLE - Tennessee",
@@ -109,7 +109,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46987027~SID~B530~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46987027~SID~B530~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "76–94 tys. zł",
+  "cena": "73–80 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "Kansas City East - Missouri",
@@ -150,7 +150,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46786482~SID~B530~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46786482~SID~B530~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "57–69 tys. zł",
+  "cena": "55–59 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "Kansas City East - Missouri",
@@ -191,7 +191,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46978227~SID~B424~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46978227~SID~B424~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "66–81 tys. zł",
+  "cena": "64–69 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "TUCSON - Arizona",
@@ -231,7 +231,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/0926/3734cb802a874c5a88e4791e6c5f77f6_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/0926/61261099b23742cb9b196bdb780ece92_ful.jpg"
   ],
-  "cena": "48–58 tys. zł",
+  "cena": "47–50 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "EL PASO - Texas",
@@ -270,7 +270,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/fa9a320edbbb4baa9ddd971e0a2555af_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/080ab7413ad24f1483c39b44497175e3_ful.jpg"
   ],
-  "cena": "54–66 tys. zł",
+  "cena": "53–57 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "ALBUQUERQUE - New Mexico",
@@ -309,7 +309,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/137b01e74b1f407f936d9e41176cd495_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/23e75f9a1dd24a198bf6a3454a0cf305_ful.jpg"
   ],
-  "cena": "55–67 tys. zł",
+  "cena": "54–58 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MONTGOMERY - Alabama",
@@ -348,7 +348,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/c605a7184cba4dd4b96595ac1edfdd22_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/c6d55a38433c4e73bf0a15ff4e0910d6_ful.jpg"
   ],
-  "cena": "52–64 tys. zł",
+  "cena": "51–55 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "HARTFORD SPRINGFIELD - Connecticut",
@@ -387,7 +387,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1026/e51226cc16bd43999bfa487039304cc5_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1026/fc474cfcb02641eaaeecd88b9f12cce5_ful.jpg"
   ],
-  "cena": "58–71 tys. zł",
+  "cena": "56–60 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "SAN ANTONIO - Texas",
@@ -426,7 +426,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/a17813b97b6e431393e132e2643e52c4_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/b5bc547781ad40039880d079e4bcb2c3_ful.jpg"
   ],
-  "cena": "47–57 tys. zł",
+  "cena": "46–50 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "DALLAS - Texas",
@@ -466,7 +466,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47251630~SID~B714~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47251630~SID~B714~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "49–59 tys. zł",
+  "cena": "48–51 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "CHARLOTTE - North Carolina",
@@ -507,7 +507,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47081711~SID~B518~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47081711~SID~B518~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "57–69 tys. zł",
+  "cena": "55–59 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "GRAND RAPIDS - Michigan",
@@ -547,7 +547,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46742761~SID~B746~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46742761~SID~B746~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "72–90 tys. zł",
+  "cena": "70–75 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "CONCORD - North Carolina",
@@ -588,7 +588,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46609647~SID~B669~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46609647~SID~B669~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "64–79 tys. zł",
+  "cena": "62–67 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "LOUISVILLE NORTH - Kentucky",
@@ -656,7 +656,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/e3528f16f67243978a08ac7d74b303b8_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/028b27ad3e9d42a0a9d9b0584d4323c2_ful.jpg"
   ],
-  "cena": "72–89 tys. zł",
+  "cena": "70–76 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "SPRINGFIELD - Missouri",
@@ -695,7 +695,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/f7a29f5c0af34d1b857f7dec220eb748_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/55d8057cef6f41b3902f3f342db84da0_ful.jpg"
   ],
-  "cena": "49–60 tys. zł",
+  "cena": "48–52 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "DALLAS - Texas",
@@ -734,7 +734,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/aac07a9f0e2847df8fc2070b8f3308d2_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/9406dd7578f845fbae51c3e6f2953414_ful.jpg"
   ],
-  "cena": "68–84 tys. zł",
+  "cena": "66–71 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "LANSING - Michigan",
@@ -773,7 +773,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1026/dfa1a8c18ad5489bb1521b701d86f19a_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1026/7c5019a64a38470da080f2b95234f5b3_ful.jpg"
   ],
-  "cena": "50–60 tys. zł",
+  "cena": "49–53 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "DAYTON - Ohio",
@@ -812,7 +812,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/a01f2c95e9a245589c0f31cb2ba8b4e2_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/de16521b30194323983ab1b152737654_ful.jpg"
   ],
-  "cena": "47–56 tys. zł",
+  "cena": "45–49 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "TALLAHASSEE - Florida",
@@ -822,45 +822,6 @@ const LICYTACJE = [
    "h": [
     "642d5d744cb9c5ae",
     "22ef00daab94933c"
-   ]
-  }
- },
- {
-  "rok": "2017",
-  "marka": "Volvo",
-  "model": "XC60",
-  "wersja": "T5 Inscription",
-  "silnik": "2.0",
-  "naped": "4x4",
-  "przebieg": 123,
-  "uszkodzenie": "przód",
-  "stan": "odpala i jedzie",
-  "kolor": "beżowy",
-  "lokalizacja": "Colorado Springs, Colorado",
-  "licytacja": "2027-01-04",
-  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1226/fb3e13b8124c4128a43f12e66e02a075_ful.jpg",
-  "zdjecia": [
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/fb3e13b8124c4128a43f12e66e02a075_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/16c1eeb13a314392bc91ca640469a4de_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/28381ec22cee4560b3f162ec71faf51f_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/5c8f6358656c41c5bc7d80cf762ba9c7_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/def69722780841f99e65d8c7d09a16a6_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/343284da081a4226978d332c4d63ec3a_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/44a3ed0b144b4209ae5f8f6ac21c7ebe_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/8befe070180d4df19c0726bd3a8c8c3c_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/50fde20b445a4ab3b623655f85ac77aa_ful.jpg",
-   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/e03d79acf48c48868958a6a9c33f8282_ful.jpg"
-  ],
-  "cena": "47–56 tys. zł",
-  "kalk": {
-   "a": "copart",
-   "p": "COLORADO SPRINGS - Colorado",
-   "t": "suv",
-   "ak": 3.1,
-   "c": 3787,
-   "h": [
-    "58072f43b56a1617",
-    "125c32d72686647c"
    ]
   }
  },
@@ -891,7 +852,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=45725040~SID~B706~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=45725040~SID~B706~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "86–108 tys. zł",
+  "cena": "83–90 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "ATLANTA NORTH - Georgia",
@@ -932,7 +893,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47141554~SID~B402~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47141554~SID~B402~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "54–66 tys. zł",
+  "cena": "52–57 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "LUBBOCK - Texas",
@@ -973,7 +934,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47019361~SID~B536~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47019361~SID~B536~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "48–58 tys. zł",
+  "cena": "47–51 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "DES MOINES - Iowa",
@@ -1014,7 +975,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46838949~SID~B515~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46838949~SID~B515~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "54–66 tys. zł",
+  "cena": "52–56 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "CHICAGO-SOUTH - Illinois",
@@ -1054,7 +1015,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/9fa0dc2a671e414b92e00cdba5196ac6_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/2d31470d498149a386440cea325d5f02_ful.jpg"
   ],
-  "cena": "70–86 tys. zł",
+  "cena": "68–73 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MINNEAPOLIS - Minnesota",
@@ -1093,7 +1054,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/7881f7b6d7fc4c53a45740f7842ed980_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/e0ad291e0b754e8fb6ae530c453c9afa_ful.jpg"
   ],
-  "cena": "69–85 tys. zł",
+  "cena": "67–72 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "MILWAUKEE SOUTH - Wisconsin",
@@ -1132,7 +1093,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/3684e21b7fe647da96072417c3ab83d2_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/f29ae38408644320bc66f3ea1950786c_ful.jpg"
   ],
-  "cena": "54–65 tys. zł",
+  "cena": "52–56 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "COLUMBUS - Ohio",
@@ -1168,7 +1129,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/0726/cef423d09aba4f9792d727f5c2d16b89_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/0726/254d91006d4446d58fdfb9d220d6dab8_ful.jpg"
   ],
-  "cena": "45–54 tys. zł",
+  "cena": "43–47 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "GLASSBORO EAST - New Jersey",
@@ -1208,7 +1169,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47165806~SID~B780~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47165806~SID~B780~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "54–66 tys. zł",
+  "cena": "52–57 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "Lexington - South Carolina",
@@ -1249,7 +1210,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46918545~SID~B541~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46918545~SID~B541~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "54–65 tys. zł",
+  "cena": "52–56 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "INDIANAPOLIS - Indiana",
@@ -1290,7 +1251,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46534770~SID~B780~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46534770~SID~B780~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "46–56 tys. zł",
+  "cena": "45–48 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "Lexington - South Carolina",
@@ -1331,7 +1292,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47045922~SID~B456~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47045922~SID~B456~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "49–60 tys. zł",
+  "cena": "48–52 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "HOUSTON - Texas",
@@ -1372,7 +1333,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46918269~SID~B526~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46918269~SID~B526~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "50–60 tys. zł",
+  "cena": "48–52 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "MINNEAPOLIS/ST. PAUL - Minnesota",
@@ -1413,7 +1374,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47302639~SID~B111~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47302639~SID~B111~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "54–65 tys. zł",
+  "cena": "52–56 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "NORTH HOLLYWOOD - California",
@@ -1453,7 +1414,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46935635~SID~B130~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46935635~SID~B130~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "49–59 tys. zł",
+  "cena": "47–51 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "Los Angeles South - California",
@@ -1494,7 +1455,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=46532110~SID~B331~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=46532110~SID~B331~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "59–72 tys. zł",
+  "cena": "58–62 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "SACRAMENTO - California",
@@ -1505,6 +1466,45 @@ const LICYTACJE = [
     "32bcd30eddc14c5e",
     "4ce4e7e085b0aba6",
     "a7e41bd12432043c"
+   ]
+  }
+ },
+ {
+  "rok": "2021",
+  "marka": "Ford",
+  "model": "Edge",
+  "wersja": "Titanium",
+  "silnik": "2.0",
+  "naped": "napęd na przód",
+  "przebieg": 110,
+  "uszkodzenie": "bok",
+  "stan": "odpala i jedzie",
+  "kolor": "czerwony",
+  "lokalizacja": "Gastonia, Karolina Północna",
+  "licytacja": "2027-01-06",
+  "zdjecie": "https://cs.copart.com/v1/AUTH_svc.pdoc00001/lpp/1126/a44edd00ea0949459764303c44a4032f_ful.jpg",
+  "zdjecia": [
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/a44edd00ea0949459764303c44a4032f_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/1e23f336c3c44e12b3bf644d549226f3_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/85d227c32d154fc99047b06b81db96b8_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/4c7f7586b2f64c088da2b458929493c7_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/572d317136f6471a8a6df8926883e069_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/7e86fd057e644b92aab344a0bf025d1b_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/142d19a039e84150ab5a41a79b722ab8_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/f572e2e94afa4bc980a0201a5aa83a0c_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/34c57ce44a8148e8a1b6bd832b571791_ful.jpg",
+   "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/e5de26aeff344c20850ed7e714f5a1a8_ful.jpg"
+  ],
+  "cena": "54–58 tys. zł",
+  "kalk": {
+   "a": "copart",
+   "p": "GASTONIA - North Carolina",
+   "t": "suv",
+   "ak": 3.1,
+   "c": 5663,
+   "h": [
+    "9259d606505b47ba",
+    "f5eec46675a5ceb8"
    ]
   }
  },
@@ -1534,7 +1534,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/de06aa43cdaf4103b47b150960da849d_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1126/d786b600705c4a5cb27c695ebdfa2df7_ful.jpg"
   ],
-  "cena": "62–77 tys. zł",
+  "cena": "60–65 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "PHILADELPHIA - Pennsylvania",
@@ -1573,7 +1573,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/21be172fb0074633802d5009083252c1_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/0bb2dcf0be404403a59c9366a6f3eb77_ful.jpg"
   ],
-  "cena": "66–80 tys. zł",
+  "cena": "64–69 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "OGDEN - Utah",
@@ -1612,7 +1612,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/9b2499adb7c147b1b423ceed95037ce7_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/6dc4b8b48d0842e18a75600847c150bd_ful.jpg"
   ],
-  "cena": "52–64 tys. zł",
+  "cena": "51–55 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "CHICAGO NORTH - Illinois",
@@ -1651,7 +1651,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47408639~SID~B707~S1~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47408639~SID~B707~S1~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "56–69 tys. zł",
+  "cena": "55–59 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "ATLANTA EAST - Georgia",
@@ -1691,7 +1691,7 @@ const LICYTACJE = [
    "https://vis.iaai.com/resizer?imageKeys=47398824~SID~B711~S0~I9~RW2576~H1932~TH0&width=800",
    "https://vis.iaai.com/resizer?imageKeys=47398824~SID~B711~S0~I10~RW2576~H1932~TH0&width=800"
   ],
-  "cena": "65–80 tys. zł",
+  "cena": "62–68 tys. zł",
   "kalk": {
    "a": "iaai",
    "p": "RICHMOND - Virginia",
@@ -1769,7 +1769,7 @@ const LICYTACJE = [
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/afe5096c6c7244ed80e4b41958717ed6_ful.jpg",
    "https://cs.copart.com/v1/AUTH_svc.pdoc00001/ids-c-prod-lpp/1226/38508d82659c4e4799616902584dbec1_ful.jpg"
   ],
-  "cena": "57–70 tys. zł",
+  "cena": "55–60 tys. zł",
   "kalk": {
    "a": "copart",
    "p": "CEDAR RAPIDS - Iowa",
