@@ -59,6 +59,52 @@ if (galeria) {
   }
 }
 
+// ---------- zdjęcia okazji z licytacji (karta: strzałki i przesuwanie palcem, kliknięcie = powiększenie) ----------
+let dlgOkazji = null;
+for (const img of $$(".photo img[data-zdjecia]")) {
+  const zdj = JSON.parse(img.dataset.zdjecia), foto = img.parentElement, licznik = $(".n", foto);
+  let nr = 0;
+  const pokaz = i => {
+    nr = (i + zdj.length) % zdj.length;
+    img.onerror = null; img.src = zdj[nr]; licznik.textContent = `${nr + 1} / ${zdj.length}`;
+    if (dlgOkazji && dlgOkazji.open && dlgOkazji.pokaz === pokaz) { $("img", dlgOkazji).src = zdj[nr]; $(".licznik", dlgOkazji).textContent = licznik.textContent; }
+  };
+  $(".poprz", foto).addEventListener("click", () => pokaz(nr - 1));
+  $(".nast", foto).addEventListener("click", () => pokaz(nr + 1));
+  let x0 = null, przesunieto = false;
+  foto.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  foto.addEventListener("touchend", e => {
+    if (x0 == null) return;
+    const d = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(d) > 50) { pokaz(nr + (d < 0 ? 1 : -1)); przesunieto = true; setTimeout(() => { przesunieto = false; }, 400); }
+  });
+  img.style.cursor = "zoom-in";
+  img.addEventListener("click", () => {
+    if (przesunieto) return;
+    if (!dlgOkazji) {
+      dlgOkazji = document.createElement("dialog");
+      dlgOkazji.setAttribute("aria-label", "Zdjęcia");
+      dlgOkazji.innerHTML = '<div class="dlg-pasek"><span class="licznik" aria-live="polite"></span><span><button class="btn" data-poprz aria-label="Poprzednie">‹</button> <button class="btn" data-nast aria-label="Następne">›</button> <button class="btn" data-zamknij>Zamknij</button></span></div><img alt="" referrerpolicy="no-referrer">';
+      document.body.append(dlgOkazji);
+      $("[data-poprz]", dlgOkazji).addEventListener("click", () => dlgOkazji.pokaz(dlgOkazji.nr() - 1));
+      $("[data-nast]", dlgOkazji).addEventListener("click", () => dlgOkazji.pokaz(dlgOkazji.nr() + 1));
+      $("[data-zamknij]", dlgOkazji).addEventListener("click", () => dlgOkazji.close());
+      dlgOkazji.addEventListener("click", e => { if (e.target === dlgOkazji) dlgOkazji.close(); });
+      dlgOkazji.addEventListener("keydown", e => { if (e.key === "ArrowLeft") dlgOkazji.pokaz(dlgOkazji.nr() - 1); if (e.key === "ArrowRight") dlgOkazji.pokaz(dlgOkazji.nr() + 1); });
+      let x1 = null;
+      dlgOkazji.addEventListener("touchstart", e => { x1 = e.touches[0].clientX; }, { passive: true });
+      dlgOkazji.addEventListener("touchend", e => {
+        if (x1 == null) return;
+        const d = e.changedTouches[0].clientX - x1; x1 = null;
+        if (Math.abs(d) > 50) dlgOkazji.pokaz(dlgOkazji.nr() + (d < 0 ? 1 : -1));
+      });
+    }
+    dlgOkazji.pokaz = pokaz; dlgOkazji.nr = () => nr;
+    $("img", dlgOkazji).alt = img.alt;
+    dlgOkazji.showModal(); pokaz(nr);
+  });
+}
+
 // udostępnianie linku do auta (telefon: menu systemu, komputer: kopiuj)
 for (const b of $$("[data-udostepnij]")) b.addEventListener("click", async () => {
   const dane = { title: document.title, url: location.href };

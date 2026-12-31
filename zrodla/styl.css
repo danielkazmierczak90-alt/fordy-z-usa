@@ -155,6 +155,9 @@ section { padding-block: 44px 8px; }
 .photo .note { position: absolute; bottom: 10px; right: 12px; font-size: .78rem; color: var(--muted); }
 .photo .z-aukcji { position: absolute; bottom: 13px; left: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: .78rem; padding: 2px 8px; border-radius: 4px; }  /* okładka ze zdjęć z aukcji (bez zdjęć z Polski) */
 .photo .n { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.6); color: #fff; font-size: .8rem; padding: 2px 8px; border-radius: 4px; }
+.photo .strz { position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(0,0,0,.5); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }  /* galeria okazji z licytacji */
+.photo .strz.poprz { left: 8px; } .photo .strz.nast { right: 8px; }
+.photo .strz:hover { background: rgba(0,0,0,.75); }
 .chipy { position: absolute; top: 10px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
 .postep { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
 .postep span { height: 5px; background: rgba(255,255,255,.6); }

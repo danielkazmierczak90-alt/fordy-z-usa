@@ -574,6 +574,10 @@ def karta_licytacji(l, baza):
     wa = urllib.request.quote(f"Dzień dobry, pytam o okazję z licytacji: {opis}")
     foto = (f'<img src="{e(l["zdjecie"])}" alt="{e(" ".join(x for x in [nazwa, l.get("wersja", ""), str(l.get("rok", "")), km] if x))} na aukcji w USA" loading="lazy" referrerpolicy="no-referrer" '
             f'onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{{className:\'note\',textContent:\'Zdjęcia wyślemy na WhatsApp\'}}))">') if l.get("zdjecie") else '<span class="note">Zdjęcia wyślemy na WhatsApp</span>'
+    zdj = [u for u in l.get("zdjecia") or [] if isinstance(u, str)][:10]
+    if l.get("zdjecie") and len(zdj) > 1:  # galeria z aukcji: strzałki, licznik i powiększenie (strona.js)
+        foto = (foto.replace("<img ", f'<img data-zdjecia="{e(json.dumps(zdj))}" ', 1)
+                + f'<button type="button" class="strz poprz" aria-label="Poprzednie zdjęcie">‹</button><button type="button" class="strz nast" aria-label="Następne zdjęcie">›</button><span class="n">1 / {len(zdj)}</span>')
     return f"""<article class="car" data-licytacja="{e(l.get('licytacja', ''))}">
   <div class="photo">{foto}<div class="chipy"><span class="chip s-licytacja">Licytacja{(' · ' + kiedy) if kiedy else ''}</span></div></div>
   <div class="car-body">
