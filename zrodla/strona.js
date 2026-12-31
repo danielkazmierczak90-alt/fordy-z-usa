@@ -8,6 +8,17 @@ const zl = x => Math.round(x).toLocaleString("pl-PL", { useGrouping: "always" })
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
+// ---------- menu ☰ (telefon): bez JS menu zostaje widoczne (klasa js ukrywa je w CSS) ----------
+document.documentElement.classList.add("js");
+const menuPrz = $(".menu-przycisk");
+if (menuPrz) {
+  const nag = menuPrz.closest(".naglowek");
+  const ustaw = otw => { nag.classList.toggle("otwarte", otw); menuPrz.setAttribute("aria-expanded", String(otw)); menuPrz.firstElementChild.textContent = otw ? "✕" : "☰"; };
+  menuPrz.addEventListener("click", () => ustaw(!nag.classList.contains("otwarte")));
+  $("#menu").addEventListener("click", e => { if (e.target.closest("a")) ustaw(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") ustaw(false); });
+}
+
 // ---------- trasa w banerze (strona główna): przystanek pokazuje tylko auta na tym etapie, drugie kliknięcie – wszystkie ----------
 // chip „Pokaż wszystkie ✕” przy nagłówku listy zdejmuje filtr (to samo co drugie kliknięcie przystanku)
 const trasa = $("#trasa"), filtrEtapu = $("#filtr-etapu");
@@ -16,7 +27,9 @@ if (trasa) trasa.addEventListener("click", e => {
   if (!b) return;
   const wlacz = b.getAttribute("aria-pressed") !== "true";
   for (const x of $$(".przystanek", trasa)) x.setAttribute("aria-pressed", String(wlacz && x === b));
-  for (const k of $$("#lista .car")) k.hidden = wlacz && k.dataset.etap !== b.dataset.e;
+  const wiecej = $("#lista + .pokaz-wszystkie"), limit = +$("#lista").dataset.limit || Infinity;
+  $$("#lista .car").forEach((k, i) => { k.hidden = wlacz ? k.dataset.etap !== b.dataset.e : !!wiecej && i >= limit; });
+  if (wiecej) wiecej.style.display = wlacz ? "none" : "";  // .btn ma display, więc samo hidden nie działa
   $("#oferta-tytul").textContent = wlacz ? b.dataset.tytul : "Wszystkie auta";
   filtrEtapu.hidden = !wlacz;
   filtrEtapu.setAttribute("aria-label", wlacz ? "Usuń filtr „" + b.dataset.tytul + "” i pokaż wszystkie auta" : "Pokaż wszystkie auta");
@@ -374,7 +387,7 @@ for (const siatka of $$(".grid[data-limit]")) {
     chip.classList.toggle("dzis", k.dataset.licytacja === dzis);
   }
   const zostaly = $$(".car", siatka), limit = +siatka.dataset.limit;
-  if (!zostaly.length) { siatka.closest("section").hidden = true; continue; }
+  if (!zostaly.length) { if (siatka.id !== "lista") siatka.closest("section").hidden = true; continue; }  // oferta zostaje z komunikatem
   if (zostaly.length <= limit) continue;
   zostaly.forEach((k, i) => { k.hidden = i >= limit; });
   const b = document.createElement("button");

@@ -65,6 +65,15 @@ p { margin: 0 0 .8em; }
 .naglowek .tel { white-space: nowrap; }
 @media (max-width: 860px) { .menu { order: 3; flex-basis: 100%; padding-bottom: 6px; padding-right: 32px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); } .naglowek .wrap { flex-wrap: wrap; gap: 6px 12px; padding-top: 6px; } .naglowek .tel { margin-left: auto; } }
 @media (max-width: 760px) { .naglowek .tel { display: none; } }
+.menu-przycisk { display: none; }
+@media (max-width: 760px) {  /* telefon: niski pasek, menu pod ☰ (tylko z JS) */
+  .js .menu-przycisk { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; background: transparent; color: var(--band-ink); font-size: 1.35rem; cursor: pointer; }
+  .js .naglowek .wrap { min-height: 52px; padding-block: 4px; flex-wrap: nowrap; }
+  .js .brand small { display: none; }
+  .js .menu { display: none; }
+  .js .naglowek.otwarte .menu { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; top: 100%; padding: 6px 12px 14px; background: var(--band); border-bottom: 1px solid rgba(255,255,255,.12); box-shadow: 0 12px 24px rgba(0,0,0,.35); -webkit-mask-image: none; mask-image: none; }
+  .js .naglowek.otwarte .menu a { padding: 12px 10px; font-size: 1.05rem; }
+}
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 18px; text-align: center; line-height: 1.25; border-radius: 6px; font: 600 .95rem var(--body); text-decoration: none; cursor: pointer; border: 1px solid transparent; }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
@@ -87,6 +96,16 @@ p { margin: 0 0 .8em; }
 .hero p { margin: 12px 0 0; max-width: 60ch; color: var(--band-muted); font-size: 1.08rem; }
 .atuty { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--band-ink); font-weight: 500; }
 .atuty li::before { content: "✓ "; color: #7fd1a3; font-weight: 700; }
+.hero-opinie { display: inline-block; margin-top: 12px; color: var(--band-ink); text-decoration: none; font-weight: 500; }
+.hero-opinie b { color: #7fd1a3; font: 700 1.25rem var(--display); }
+.hero-opinie span { color: var(--band-muted); }
+.hero-opinie:hover span { text-decoration: underline; }
+.skroty { display: none; }
+@media (max-width: 760px) {  /* telefon: 3 duże skróty zamiast przewijania całej strony */
+  .skroty { display: grid; gap: 8px; margin-top: 14px; }
+  .skroty a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 10px 16px; border: 1px solid rgba(238,242,248,.35); border-radius: 8px; color: var(--band-ink); text-decoration: none; font-weight: 600; }
+  .skroty a::after { content: "›"; font-size: 1.4rem; line-height: 1; }
+}
 /* telefon: niższy baner, żeby pierwsze auto było widać bez przewijania (Zadzwoń / WhatsApp są w pasku na dole) */
 @media (max-width: 760px) {
   .hero { padding-block: 18px 22px; }
@@ -102,6 +121,9 @@ p { margin: 0 0 .8em; }
   .hero .atuty { grid-column: 1 / -1; }
 }
 .hero .atuty { margin: 0; }
+.hero .hero-opinie, .hero .skroty { grid-column: 1 / -1; margin: 0; justify-self: start; }
+.hero .skroty { justify-self: stretch; }
+@media (max-width: 760px) { .hero { gap: 18px; } .hero .skroty { order: 1; } .hero .hero-prawa { order: 2; } .hero .atuty { order: 3; } .hero .hero-opinie { order: 4; margin-top: -8px; } }
 .hero .trasa p { margin: 0 0 6px; font-size: .9rem; color: var(--band-muted); }
 .trasa ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .trasa li { position: relative; padding-inline: 3px; }

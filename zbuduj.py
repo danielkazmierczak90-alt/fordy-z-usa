@@ -34,6 +34,7 @@ FIRMA = {
     "messenger": "https://m.me/importautzameryki",
     "whatsapp": "https://wa.me/48736768158",
 }
+OGLADANIE = "Ośno k. Aleksandrowa Kuj., po umówieniu"  # karta auta na miejscu (adres w FIRMA)
 MAPA = "https://www.google.com/maps/search/?api=1&query=" + urllib.request.quote("Ośno 48F, 87-700 Ośno")
 # Opinie klientów: strona bierze je z zrodla/opinie.json – {"tekst": …, "kto": …, "data": "RRRR-MM-DD", "zrodlo": "facebook"}. Pusta = brak sekcji.
 # Plik odświeża ręcznie „python zbuduj.py --opinie” (Graph API, token strony – więc „me” to fanpage); token nie trafia na GitHuba.
@@ -446,7 +447,8 @@ def strona(sciezka, tytul, opis, tresc, baza, aktywny=None, obraz=None, dane=(),
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="naglowek"><div class="wrap">
   <a class="brand" href="{baza or './'}">Fordy z USA<small>Import aut z USA – Aleksandrów Kujawski</small></a>
-  <nav class="menu" aria-label="Menu">{linki}</nav>
+  <button type="button" class="menu-przycisk" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span aria-hidden="true">☰</span></button>
+  <nav class="menu" id="menu" aria-label="Menu">{linki}</nav>
   <a class="btn btn-primary tel" href="tel:{FIRMA['tel']}">{IKONA_TEL}{FIRMA['tel_ladny']}</a>
 </div></header>
 {tresc}
@@ -535,6 +537,9 @@ def karta(a, baza, od_razu=False):
         foto += '<span class="z-aukcji">Zdjęcie z aukcji</span>' if z["grupa"] == "aukcja" else ""
     else:
         foto = SYLWETKA + '<span class="note">Zdjęcia wkrótce</span>'
+    na_miejscu = a["status"] == "na-miejscu" and not a["rezerwacja"]
+    umow = (f'<a class="btn btn-line" href="{FIRMA["whatsapp"]}?text={urllib.request.quote(f"Dzień dobry, chcę umówić oglądanie / jazdę próbną: {a["nazwa"]} {a["rok"]}{km} {ADRES}/auto/{a["slug"]}/")}" target="_blank" rel="noopener">'
+            f'Umów oglądanie<span class="sr">: {e(a["nazwa"])} {a["rok"]}{km}</span></a>') if na_miejscu else ""
     nr = NR_ETAPU.get(a["etap"], 0)
     postep = "" if a["status"] == "sprzedane" or not a["usa"] else ('<div class="postep" aria-hidden="true">'
               + "".join(f'<span{" class=z" if i <= nr else ""}></span>' for i in range(len(ETAPY))) + "</div>")
@@ -542,9 +547,9 @@ def karta(a, baza, od_razu=False):
   <div class="photo">{foto}{chipy(a)}{postep}</div>
   <div class="car-body">
     <div><h3><a href="{link}">{e(a['nazwa'])}<span class="sr"> {a['rok']}{km}</span></a></h3><div class="spec">{" · ".join(x for x in [a['rok'], f"{a['przebieg']} tys. km" if a['przebieg'] else "", a['spec'].get('silnik', ''), "4x4" if "4x4" in a['spec'].get('naped', '') else ""] if x)}</div></div>
-    <dl>{wiersz("Gdzie jest", a["gdzie"].split(" (statek ")[0])}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}{wiersz("W cenie", w_cenie)}</dl>
+    <dl>{wiersz("Gdzie jest", a["gdzie"].split(" (statek ")[0])}{wiersz("Obejrzysz", OGLADANIE) if na_miejscu else ""}{wiersz("W Polsce", "ok. " + data_pl(a["w_polsce"]) if a["w_polsce"] else "")}{wiersz("Uszkodzenie", a["uszkodzenie"])}{wiersz("Stan", a["stan"])}{wiersz("W cenie", w_cenie)}</dl>
     {ceny(a) if a["status"] != "sprzedane" else '<div class="cena-tel">Sprzedane – sprowadzimy podobne</div>'}
-    <div class="actions"><a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={urllib.request.quote(f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}{km} {ADRES}/auto/{a['slug']}/")}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj o to auto<span class="sr">: {e(a['nazwa'])} {a['rok']}{km}</span></a></div>
+    <div class="actions">{umow}<a class="btn btn-wa" href="{FIRMA['whatsapp']}?text={urllib.request.quote(f"Dzień dobry, pytam o {a['nazwa']} {a['rok']}{km} {ADRES}/auto/{a['slug']}/")}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj o to auto<span class="sr">: {e(a['nazwa'])} {a['rok']}{km}</span></a></div>
   </div>
 </article>"""
 
@@ -669,7 +674,13 @@ def sekcja_zamowienia(baza):
       <button type="button" role="tab" id="t-szukam" aria-selected="true" aria-controls="f-szukam">Szukam auta</button>
       <button type="button" role="tab" id="t-aukcja" aria-selected="false" aria-controls="f-aukcja">Mam link do aukcji</button></div>
     <div id="f-szukam" role="tabpanel" aria-labelledby="t-szukam">{formularz("szukam", baza, "Wyślij – oddzwonimy z propozycjami",
-        '<label>Jakiego auta szukasz?<textarea data-tresc="" maxlength="1500" placeholder="Model, rocznik, budżet, kolor, wyposażenie…"></textarea></label>')}</div>
+        '<label>Jakiego auta szukasz?<textarea data-tresc="" maxlength="1500" placeholder="Model, wersja, silnik, kolor, wyposażenie…"></textarea></label>'
+        '<div class="pola"><label>Budżet (zł)<input data-tresc="Budżet" inputmode="numeric" maxlength="40" placeholder="np. 70 000"></label>'
+        '<label>Roczniki<input data-tresc="Roczniki" maxlength="40" placeholder="np. 2020–2023"></label></div>'
+        '<div class="pola"><label>Stan auta<select data-tresc="Stan"><option value="">wybierz</option><option>na gotowo – naprawione, gotowe do rejestracji</option>'
+        '<option>do naprawy – naprawię sam</option><option>obojętnie, liczy się cena</option></select></label>'
+        '<label>Kiedy potrzebujesz auta?<select data-tresc="Kiedy"><option value="">wybierz</option><option>jak najszybciej</option>'
+        '<option>w ciągu 1–2 miesięcy</option><option>w ciągu 3 miesięcy</option><option>na razie się rozglądam</option></select></label></div>')}</div>
     <div id="f-aukcja" role="tabpanel" aria-labelledby="t-aukcja">{formularz("aukcja", baza, "Wyślij – wycenimy to auto",
         '<label>Link do auta na Copart lub IAAI *<input type="text" inputmode="url" required data-link data-tresc="" placeholder="https://www.copart.com/lot/…"></label>'
         '<label>Uwagi<textarea data-tresc="Uwagi" maxlength="1000" placeholder="np. maksymalny budżet"></textarea></label>',
@@ -823,6 +834,16 @@ def sekcja_opinii():
   <div class="actions" style="margin-top:14px;max-width:560px"><a class="btn btn-line" href="{FIRMA['fb']}/reviews" target="_blank" rel="noopener">Zobacz wszystkie opinie na Facebooku</a></div></section>"""
 
 
+def opinie_krotko():
+    """Pasek pod nagłówkiem strony głównej: wynik opinii z Facebooka, link do sekcji opinii."""
+    if not OPINIE_WYNIK:
+        return ""
+    poleca, wszystkie = OPINIE_WYNIK
+    ile = "opinia" if wszystkie == 1 else "opinie" if 2 <= wszystkie % 10 <= 4 and not 12 <= wszystkie % 100 <= 14 else "opinii"
+    return (f'<a class="hero-opinie" href="#opinie"><b>{poleca * 100 // wszystkie}%</b> poleca nas na Facebooku'
+            f' <span>· {wszystkie} {ile} →</span></a>')
+
+
 def sekcja_modeli(baza):
     return f"""<section id="modele"><div class="sec-head"><h2>Popularne Fordy z USA</h2><p>Wersje, silniki i akcyza – co warto wiedzieć przed zakupem.</p></div>
   <div class="modele">{"".join(f'<a href="{baza}{m["slug"]}/"><b>{m["nazwa"]} z USA</b><span>{m["silniki"][0][0]}, {male(m["silniki"][1][0])}</span></a>' for m in MODELE)}</div></section>"""
@@ -851,11 +872,13 @@ def glowna(auta, licytacje):
     <div class="actions"><a class="btn btn-ghost" href="#oferta">Zobacz auta</a><a class="btn btn-wa" href="{FIRMA['whatsapp']}" target="_blank" rel="noopener">{IKONA_CZAT}Zapytaj na WhatsApp</a></div>
   </div>
   {f'<div class="hero-prawa"><div class="trasa"><p id="trasa-tytul">Gdzie są teraz nasze auta <span class="trasa-wskazowka">· kliknij etap, żeby filtrować</span></p><ol id="trasa" aria-labelledby="trasa-tytul">{trasa}</ol></div></div>' if auta else ""}
-  <ul class="atuty"><li>Faktura VAT 23%</li><li>Cena ze wszystkimi opłatami</li><li>Naprawa i przygotowanie do rejestracji</li><li>Leasing i kredyt</li></ul>
+  <ul class="atuty"><li>Faktura VAT 23% (większość aut)</li><li>Cena ze wszystkimi opłatami</li><li>Naprawa i przygotowanie do rejestracji</li><li>Leasing i kredyt</li></ul>
+  {opinie_krotko()}
+  <nav class="skroty" aria-label="Na skróty"><a href="#oferta">Auta w Polsce i w drodze</a><a href="#licytacje">Okazje z licytacji</a><a href="#zamowienie">Sprowadź na zamówienie</a></nav>
 </div></div>
 <div class="wrap">
   <section id="oferta"><div class="sec-head"><h2 id="oferta-tytul">Wszystkie auta</h2><button type="button" class="filtr-etapu" id="filtr-etapu" hidden>Pokaż wszystkie <span aria-hidden="true">✕</span></button><p>Kliknij auto, żeby zobaczyć wszystkie zdjęcia i szczegóły.</p></div>
-    <div class="grid" id="lista">{lista}</div></section>
+    <div class="grid" id="lista" data-limit="6">{lista}</div></section>
   {sekcja_opinii() if OPINIE else ""}
   {f'<section id="sprzedane"><div class="sec-head"><h2>Ostatnio sprzedane</h2><p>Te auta już mają nowych właścicieli. Szukasz podobnego? <a href="#zamowienie">Sprowadzimy je dla Ciebie</a>.</p></div><div class="grid">{"".join(karta(a, baza) for a in sprzedane)}</div></section>' if sprzedane else ""}
   <section id="ceny"><div class="sec-head"><h2>Co zawiera cena</h2><p>Ceny brutto, z cłem, akcyzą i transportem. Przy każdym aucie podajemy, czy jest na fakturę VAT 23%, czy na umowę kupna-sprzedaży.</p></div>{co_zawiera_cena()}</section>
