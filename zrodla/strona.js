@@ -66,8 +66,9 @@ for (const img of $$(".photo img[data-zdjecia]")) {
   let nr = 0;
   const pokaz = i => {
     nr = (i + zdj.length) % zdj.length;
-    img.onerror = null; img.src = zdj[nr]; licznik.textContent = `${nr + 1} / ${zdj.length}`;
-    if (dlgOkazji && dlgOkazji.open && dlgOkazji.pokaz === pokaz) { $("img", dlgOkazji).src = zdj[nr]; $(".licznik", dlgOkazji).textContent = licznik.textContent; }
+    const iaai = zdj[nr].includes("vis.iaai.com");  // pasek z numerem auta na dole zdjęć IAAI: ucinany w CSS
+    img.onerror = null; img.src = zdj[nr]; img.classList.toggle("iaai", iaai); licznik.textContent = `${nr + 1} / ${zdj.length}`;
+    if (dlgOkazji && dlgOkazji.open && dlgOkazji.pokaz === pokaz) { const d = $("img", dlgOkazji); d.src = zdj[nr]; d.classList.toggle("iaai", iaai); $(".licznik", dlgOkazji).textContent = licznik.textContent; }
   };
   $(".poprz", foto).addEventListener("click", () => pokaz(nr - 1));
   $(".nast", foto).addEventListener("click", () => pokaz(nr + 1));

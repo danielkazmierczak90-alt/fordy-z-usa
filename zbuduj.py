@@ -572,7 +572,8 @@ def karta_licytacji(l, baza):
     km = f"{l['przebieg']} tys. km" if l.get("przebieg") else ""
     opis = ", ".join(x for x in [" ".join(x for x in [nazwa, l.get("wersja", ""), str(l.get("rok", ""))] if x), km, l.get("lokalizacja", ""), f"licytacja {kiedy}" if kiedy else ""] if x)
     wa = urllib.request.quote(f"Dzień dobry, pytam o okazję z licytacji: {opis}")
-    foto = (f'<img src="{e(l["zdjecie"])}" alt="{e(" ".join(x for x in [nazwa, l.get("wersja", ""), str(l.get("rok", "")), km] if x))} na aukcji w USA" loading="lazy" referrerpolicy="no-referrer" '
+    klasa = ' class="iaai"' if "vis.iaai.com" in (l.get("zdjecie") or "") else ""  # pasek z numerem auta na dole zdjęć IAAI: ucinany w CSS
+    foto = (f'<img{klasa} src="{e(l["zdjecie"])}" alt="{e(" ".join(x for x in [nazwa, l.get("wersja", ""), str(l.get("rok", "")), km] if x))} na aukcji w USA" loading="lazy" referrerpolicy="no-referrer" '
             f'onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{{className:\'note\',textContent:\'Zdjęcia wyślemy na WhatsApp\'}}))">') if l.get("zdjecie") else '<span class="note">Zdjęcia wyślemy na WhatsApp</span>'
     zdj = [u for u in l.get("zdjecia") or [] if isinstance(u, str)][:10]
     if l.get("zdjecie") and len(zdj) > 1:  # galeria z aukcji: strzałki, licznik i powiększenie (strona.js)
