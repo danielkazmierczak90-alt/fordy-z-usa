@@ -1,4 +1,4 @@
-// Plik generowany automatycznie (2026-12-31 10:13) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
+// Plik generowany automatycznie (2026-12-31 10:20) z obserwowanych na Copart i IAAI. Nie edytuj ręcznie.
 const LICYTACJE = [
  {
   "rok": "2021",
@@ -501,7 +501,6 @@ const LICYTACJE = [
   ],
   "cena": "48–51 tys. zł",
   "oferta": 325,
-  "cena_teraz": 21400,
   "koniec": "2027-01-04T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
@@ -545,7 +544,6 @@ const LICYTACJE = [
   ],
   "cena": "55–59 tys. zł",
   "oferta": 225,
-  "cena_teraz": 22100,
   "koniec": "2027-01-04T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
@@ -588,7 +586,6 @@ const LICYTACJE = [
   ],
   "cena": "70–75 tys. zł",
   "oferta": 25,
-  "cena_teraz": 18500,
   "koniec": "2027-01-04T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
@@ -632,7 +629,6 @@ const LICYTACJE = [
   ],
   "cena": "62–67 tys. zł",
   "oferta": 25,
-  "cena_teraz": 19800,
   "koniec": "2027-01-04T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
@@ -911,7 +907,6 @@ const LICYTACJE = [
   ],
   "cena": "83–90 tys. zł",
   "oferta": 25,
-  "cena_teraz": 18700,
   "koniec": "2027-01-05T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
@@ -955,7 +950,6 @@ const LICYTACJE = [
   ],
   "cena": "52–57 tys. zł",
   "oferta": 25,
-  "cena_teraz": 19300,
   "koniec": "2027-01-05T15:30:00.000Z",
   "kalk": {
    "a": "iaai",
@@ -1125,7 +1119,6 @@ const LICYTACJE = [
   ],
   "cena": "67–72 tys. zł",
   "oferta": 250,
-  "cena_teraz": 20800,
   "koniec": "2027-01-05T17:00:00.000Z",
   "kalk": {
    "a": "copart",
@@ -1205,7 +1198,6 @@ const LICYTACJE = [
   ],
   "cena": "43–47 tys. zł",
   "oferta": 500,
-  "cena_teraz": 21600,
   "koniec": "2027-01-05T15:00:00.000Z",
   "kalk": {
    "a": "copart",
@@ -1334,7 +1326,6 @@ const LICYTACJE = [
   ],
   "cena": "45–48 tys. zł",
   "oferta": 25,
-  "cena_teraz": 17900,
   "koniec": "2027-01-06T14:30:00.000Z",
   "kalk": {
    "a": "iaai",
